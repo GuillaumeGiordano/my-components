@@ -228,11 +228,13 @@ export const STYLES: Style[] = [
 		description: 'Interface spatiale : panneaux de verre sombre qui flottent en profondeur, grands rayons',
 		tokens: {
 			...radii(14, 20, 28, 36),
-			'--border': 'color-mix(in srgb, white 22%, transparent)',
+			// Light: white edges vanish on a light page, so a faint dark edge plus a soft drop
+			// shadow lift the panels. Dark keeps the white glass edges (see `dark`).
+			'--border': 'color-mix(in srgb, var(--text-base) 14%, transparent)',
 			'--surface-opacity': '70%',
 			'--surface-backdrop': 'blur(28px) saturate(150%)',
 			'--surface-highlight':
-				'inset 0 1px 0 color-mix(in srgb, white 40%, transparent), 0 0 0 1px color-mix(in srgb, white 8%, transparent)',
+				'inset 0 1px 0 color-mix(in srgb, white 60%, transparent), 0 10px 30px -14px rgba(0, 0, 0, 0.22)',
 			'--shadow-sm': '0 4px 12px rgba(0, 0, 0, 0.12)',
 			'--shadow-md': '0 18px 40px -8px rgba(0, 0, 0, 0.25)',
 			'--shadow-lg': '0 40px 80px -12px rgba(0, 0, 0, 0.35)',
