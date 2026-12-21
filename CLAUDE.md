@@ -123,55 +123,116 @@ Dark mode: overridden via `.dark` class on `<html>`. Applied automatically by `t
 
 ---
 
-## Theme setup in a consumer SvelteKit app
+## Using the library in a client project (registry)
 
-**Model:** a theme is just static CSS. You get the **blue** theme by default (it lives
-in `tokens.css`). To use another look, import **one** theme file — nothing else.
-The `theme` store only handles light/dark mode; no JS injects colors. The full
-28-theme catalog lives in the library (showroom), never in your app.
+**Model:** components are **copied** into the client project by the shadcn-svelte CLI, from the
+registry published at `https://guillaumegiordano.github.io/my-components/r/`. The copied code
+belongs to the client: no dependency on this repo, no forced updates. Only the components the
+project uses are copied, with their helpers and npm dependencies.
 
-### 1. `app.html` — anti-flash script (paste verbatim, dark-mode only)
+Item names = component folders (`button`, `select`, `date-picker`…), helpers (`id`, `calendar`,
+`theme`, `theme-studio`, `toast`), `tokens`, and themes (`theme-<id>`). Full list:
+`https://guillaumegiordano.github.io/my-components/r/index.json`.
+
+### 1. `components.json` at the project root
+
+Tells the CLI where to copy files. Write it by hand — do **not** run `shadcn-svelte init`, which
+overwrites the CSS with the shadcn theme. Keep `registry` on the official URL: with a custom URL the
+CLI looks for shadcn style folders and fails; our items are always added by full URL.
+
+SvelteKit 3 (`#lib` aliases, `sv create` default; CSS in `src/routes/layout.css`):
+```json
+{
+	"$schema": "https://shadcn-svelte.com/schema.json",
+	"tailwind": { "css": "src/routes/layout.css", "baseColor": "neutral" },
+	"aliases": {
+		"lib": "#lib",
+		"components": "#lib/components",
+		"ui": "#lib/components/ui",
+		"utils": "#lib/utils",
+		"hooks": "#lib/hooks"
+	},
+	"typescript": true,
+	"registry": "https://shadcn-svelte.com/registry"
+}
+```
+SvelteKit 2: same file with `$lib` instead of `#lib`, and `"css": "src/app.css"`. If the CLI says
+the alias is not in `tsconfig.json`, run `pnpm exec svelte-kit sync` first.
+
+### 2. Add the base items, then the components the project needs
+```bash
+R=https://guillaumegiordano.github.io/my-components/r
+pnpm dlx shadcn-svelte@latest add $R/tokens.json $R/theme.json $R/toaster.json $R/theme-toggle.json
+pnpm dlx shadcn-svelte@latest add $R/theme-tron.json             # optional — omit = blue
+pnpm dlx shadcn-svelte@latest add $R/input.json $R/select.json $R/modal.json   # …as needed
+```
+Registry dependencies follow automatically (`select` brings `id` and `tokens`, `theme-toggle`
+brings `button` and `theme`…). Re-run `add` with `--overwrite` to take a newer version of an item,
+then review the `git diff` (it replaces local edits).
+
+### 3. Global CSS (`src/routes/layout.css` on Kit 3, `src/app.css` on Kit 2)
+```css
+@import 'tailwindcss';
+@import '../lib/styles/tokens.css';          /* base + BLUE by default ('./lib/…' from src/app.css) */
+@import '../lib/styles/themes/tron.css';     /* optional — ONE theme to override the look */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+	font-family: var(--font-sans);
+	background-color: var(--bg-base);
+	color: var(--text-base);
+}
+```
+The `html` rule is required: `tokens.css` only defines variables, so without it the page
+background ignores the theme and dark mode. **Change the theme = add its item and change that one
+import line.** Available ids: `default`, `midnight`, `nature`, `corporate`, `warm`, `playful`,
+`dark-side`, `rebel`, `deadpool`, `man-of-steel`, `tron`, `delorean`, `gotham`, `versailles`,
+`barbie`, `matrix`, `alien`, `avatar`, `stranger-things`, `mandalorian`, `slytherin`, `art-deco`,
+`bauhaus`, `vaporwave`, `memphis`, `lave`, `abyssal`, `sakura`.
+
+### 4. `app.html` — anti-flash script in `<head>` (paste verbatim, dark-mode only)
 ```html
 <script>(function(){var d=document.documentElement,dark;try{var m=localStorage.getItem('theme');if(m)dark=m==='dark';}catch(e){}if(dark==null)dark=matchMedia('(prefers-color-scheme: dark)').matches;if(dark)d.classList.add('dark');})();</script>
 ```
 > Colors need no script — they come from the statically imported theme CSS.
 
-### 2. `app.css`
-```css
-@import "tailwindcss";
-@import "@guillaumeg/ui/styles/tokens.css";   /* base + BLUE by default */
-/* Optional — pick ONE theme to override the look (omit = blue):        */
-@import "@guillaumeg/ui/themes/tron.css";
-
-@custom-variant dark (&:where(.dark, .dark *));
-```
-Available ids (= filenames): `default`, `midnight`, `nature`, `corporate`, `warm`,
-`playful`, `dark-side`, `rebel`, `deadpool`, `man-of-steel`, `tron`, `delorean`,
-`gotham`, `versailles`, `barbie`, `matrix`, `alien`, `avatar`, `stranger-things`,
-`mandalorian`, `slytherin`, `art-deco`, `bauhaus`, `vaporwave`, `memphis`, `lave`,
-`abyssal`, `sakura`. **Change the theme = change that one import line.**
-
-### 3. Root `+layout.svelte`
+### 5. Root `+layout.svelte`
 ```svelte
-<script>
-  import { onMount } from 'svelte';
-  import { theme, Toaster } from '@guillaumeg/ui';
-  onMount(() => theme.init());  // light/dark only
+<script lang="ts">
+	import './layout.css'; // Kit 3 (Kit 2 imports '../app.css')
+	import { onMount } from 'svelte';
+	import { theme } from '#lib/theme.svelte.js';
+	import { Toaster } from '#lib/components/ui/toaster/index.js';
+	import { ThemeToggle } from '#lib/components/ui/theme-toggle/index.js';
+
+	let { children } = $props();
+	onMount(() => theme.init()); // light/dark only
 </script>
+
+<ThemeToggle />
 {@render children()}
 <Toaster />
 ```
 
-### 4. `ThemeToggle` anywhere in the UI
-```svelte
-import { ThemeToggle } from '@guillaumeg/ui';
-<ThemeToggle />
+### 6. Importing components
+One folder per component, imported through its `index.js` **with the extension** (`#lib` aliases
+do not guess it):
+```ts
+import { Button } from '#lib/components/ui/button/index.js';
+import { Grid, GridItem } from '#lib/components/ui/grid/index.js';
+import { toast } from '#lib/stores/toast.svelte.js';
 ```
+The props tables above are the same; only the import path changes.
 
-> **Runtime theme switching (optional):** to let end-users flip between all 28
-> themes live, import `{ ThemePicker, themeStudio }` and call `themeStudio.init()`
-> on mount + swap the anti-flash script for `THEME_STUDIO_INIT_SCRIPT`. This opts
-> the whole catalog into your bundle — most apps don't need it.
+> **Runtime theme switching (optional):** to let end-users flip between all 28 themes live, add
+> `theme-picker` (brings `theme-studio`), call `themeStudio.init()` on mount and swap the
+> anti-flash script for `THEME_STUDIO_INIT_SCRIPT`. This ships the whole catalog — most apps
+> don't need it.
+
+### Legacy: apps installed with `github:GuillaumeGiordano/my-components`
+Older apps still import from `@guillaumeg/ui`, served from the committed `package/` folder. They
+keep working until they are migrated to the copied components; `package/` stays in git until then.
 
 ---
 
@@ -216,16 +277,15 @@ says where it was hit and the workaround used there, so the workaround can be re
 
 ## Publishing workflow
 
+The registry is published by the GitHub Pages workflow on every merge to `main` — nothing to run.
+
+Legacy `package/` (only while older apps still install the library from GitHub):
 ```bash
-# In my-components
-npm run package
-npm version patch
+pnpm package
+npm version patch      # bumps the version and tags; installs nothing
 git push origin main --tags
 ```
-
-Consumer install: `npm install github:GuillaumeGiordano/my-components`
-
-After updating the library, consuming projects must run `npm update @guillaumeg/ui` (or `pnpm update`).
+Those apps then run `pnpm update @guillaumeg/ui`.
 
 ---
 
