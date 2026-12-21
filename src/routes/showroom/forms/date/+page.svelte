@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
 	import DatePicker from '$lib/components/ui/date-picker/DatePicker.svelte';
 	import DateRangePicker from '$lib/components/ui/date-range-picker/DateRangePicker.svelte';
 	import '$lib/showroom/demo-page.css';
@@ -29,78 +28,68 @@
 	<!-- DATE PICKER SIMPLE -->
 	<section class="variant">
 		<h2>DatePicker — simple</h2>
-		<ComponentPreview>
-			<div class="demo-col">
-				<DatePicker label="Date de naissance" bind:value={singleVal} placeholder="Sélectionner une date" />
-				<DatePicker label="Avec valeur" bind:value={prefilled} />
-				<DatePicker label="Avec aide" hint="Choisissez une date dans les 30 prochains jours." min={minISO} max={maxISO} />
-				<DatePicker label="En erreur" error="La date sélectionnée est invalide." />
-				<DatePicker label="Obligatoire" required />
-				<DatePicker label="Désactivé" value="2025-03-10" disabled />
-			</div>
-		</ComponentPreview>
+		<div class="demo-col">
+			<DatePicker label="Date de naissance" bind:value={singleVal} placeholder="Sélectionner une date" />
+			<DatePicker label="Avec valeur" bind:value={prefilled} />
+			<DatePicker label="Avec aide" hint="Choisissez une date dans les 30 prochains jours." min={minISO} max={maxISO} />
+			<DatePicker label="En erreur" error="La date sélectionnée est invalide." />
+			<DatePicker label="Obligatoire" required />
+			<DatePicker label="Désactivé" value="2025-03-10" disabled />
+		</div>
 	</section>
 
 	<!-- DATE PICKER AVEC MIN / MAX -->
 	<section class="variant">
 		<h2>DatePicker — avec min / max</h2>
-		<ComponentPreview>
-			<div class="demo-col">
-				<DatePicker
-					label="Disponibilité (30 jours)"
-					hint="Seules les dates dans les 30 prochains jours sont disponibles."
-					min={minISO}
-					max={maxISO}
-				/>
-			</div>
-		</ComponentPreview>
+		<div class="demo-col">
+			<DatePicker
+				label="Disponibilité (30 jours)"
+				hint="Seules les dates dans les 30 prochains jours sont disponibles."
+				min={minISO}
+				max={maxISO}
+			/>
+		</div>
 	</section>
 
 	<!-- DATE RANGE PICKER -->
 	<section class="variant">
 		<h2>DateRangePicker — plage de dates</h2>
-		<ComponentPreview>
-			<div class="demo-wide">
-				<DateRangePicker
-					label="Période de séjour"
-					bind:startValue={rangeStart}
-					bind:endValue={rangeEnd}
-				/>
-				<p class="range-info">
-					Début&nbsp;: <strong>{rangeStart || '—'}</strong>
-					&nbsp;·&nbsp;
-					Fin&nbsp;: <strong>{rangeEnd || '—'}</strong>
-				</p>
-			</div>
-		</ComponentPreview>
+		<div class="demo-wide">
+			<DateRangePicker
+				label="Période de séjour"
+				bind:startValue={rangeStart}
+				bind:endValue={rangeEnd}
+			/>
+			<p class="range-info">
+				Début&nbsp;: <strong>{rangeStart || '—'}</strong>
+				&nbsp;·&nbsp;
+				Fin&nbsp;: <strong>{rangeEnd || '—'}</strong>
+			</p>
+		</div>
 	</section>
 
 	<!-- DATE RANGE PICKER PRÉREMPLI -->
 	<section class="variant">
 		<h2>DateRangePicker — avec valeurs initiales</h2>
-		<ComponentPreview>
-			<div class="demo-wide">
-				<DateRangePicker
-					label="Période de formation"
-					bind:startValue={rangePreStart}
-					bind:endValue={rangePreEnd}
-					hint="Modifiez le début ou la fin de la plage."
-				/>
-			</div>
-		</ComponentPreview>
+		<div class="demo-wide">
+			<DateRangePicker
+				label="Période de formation"
+				bind:startValue={rangePreStart}
+				bind:endValue={rangePreEnd}
+				hint="Modifiez le début ou la fin de la plage."
+			/>
+		</div>
 	</section>
 
 	<!-- DATE RANGE PICKER EN ERREUR -->
 	<section class="variant">
 		<h2>DateRangePicker — état d'erreur</h2>
-		<ComponentPreview>
-			<div class="demo-wide">
-				<DateRangePicker
-					label="Période de location"
-					error="Veuillez sélectionner une plage de dates valide."
-				/>
-			</div>
-		</ComponentPreview>
+		<div class="demo-wide">
+			<DateRangePicker
+				label="Période de location"
+				error="Veuillez sélectionner une plage de dates valide."
+			/>
+		</div>
 	</section>
 
 	<div class="props-table">

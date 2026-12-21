@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
 	import Switch from '$lib/components/ui/switch/Switch.svelte';
 	import '$lib/showroom/demo-page.css';
 
@@ -17,35 +16,29 @@
 
 	<section class="variant">
 		<h2>États de base</h2>
-		<ComponentPreview>
-			<div class="demo-col">
-				<Switch label="Activer les notifications" bind:checked={notifications} />
-				<Switch label="Emails marketing" bind:checked={marketing} hint="Recevez nos offres et actualités." />
-				<Switch label="Mode maintenance" />
-			</div>
-		</ComponentPreview>
+		<div class="demo-col">
+			<Switch label="Activer les notifications" bind:checked={notifications} />
+			<Switch label="Emails marketing" bind:checked={marketing} hint="Recevez nos offres et actualités." />
+			<Switch label="Mode maintenance" />
+		</div>
 	</section>
 
 	<section class="variant">
 		<h2>Label à gauche</h2>
-		<ComponentPreview>
-			<div class="demo-col">
-				<Switch label="Notifications push" labelPosition="left" bind:checked={notifications} />
-				<Switch label="Synchronisation auto" labelPosition="left" />
-			</div>
-		</ComponentPreview>
+		<div class="demo-col">
+			<Switch label="Notifications push" labelPosition="left" bind:checked={notifications} />
+			<Switch label="Synchronisation auto" labelPosition="left" />
+		</div>
 	</section>
 
 	<section class="variant">
 		<h2>États spéciaux</h2>
-		<ComponentPreview>
-			<div class="demo-col">
-				<Switch label="Champ obligatoire" required />
-				<Switch label="Avec erreur" error="Ce paramètre est requis pour continuer." />
-				<Switch label="Désactivé (inactif)" disabled />
-				<Switch label="Désactivé (actif)" disabled checked />
-			</div>
-		</ComponentPreview>
+		<div class="demo-col">
+			<Switch label="Champ obligatoire" required />
+			<Switch label="Avec erreur" error="Ce paramètre est requis pour continuer." />
+			<Switch label="Désactivé (inactif)" disabled />
+			<Switch label="Désactivé (actif)" disabled checked />
+		</div>
 	</section>
 
 	<div class="props-table">

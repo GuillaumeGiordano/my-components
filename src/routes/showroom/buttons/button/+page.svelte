@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
 	import Button from '$lib/components/ui/button/Button.svelte';
 	import { Mail, ArrowRight, Trash2, Plus, Download } from '@lucide/svelte';
 	import '$lib/showroom/demo-page.css';
@@ -18,103 +17,87 @@
 	<!-- VARIANTS -->
 	<section class="variant">
 		<h2>Variants</h2>
-		<ComponentPreview>
-			<div class="demo-row">
-				<Button variant="primary">Primary</Button>
-				<Button variant="secondary">Secondary</Button>
-				<Button variant="outline">Outline</Button>
-				<Button variant="ghost">Ghost</Button>
-				<Button variant="danger">Danger</Button>
-			</div>
-		</ComponentPreview>
+		<div class="demo-row">
+			<Button variant="primary">Primary</Button>
+			<Button variant="secondary">Secondary</Button>
+			<Button variant="outline">Outline</Button>
+			<Button variant="ghost">Ghost</Button>
+			<Button variant="danger">Danger</Button>
+		</div>
 	</section>
 
 	<!-- SIZES -->
 	<section class="variant">
 		<h2>Tailles</h2>
-		<ComponentPreview>
-			<div class="demo-row demo-row--align-center">
-				<Button size="sm">Small</Button>
-				<Button size="md">Medium</Button>
-				<Button size="lg">Large</Button>
-			</div>
-		</ComponentPreview>
+		<div class="demo-row demo-row--align-center">
+			<Button size="sm">Small</Button>
+			<Button size="md">Medium</Button>
+			<Button size="lg">Large</Button>
+		</div>
 	</section>
 
 	<!-- ICONS LEFT -->
 	<section class="variant">
 		<h2>Icône à gauche</h2>
-		<ComponentPreview>
-			<div class="demo-row">
-				<Button icon={Mail}>Envoyer</Button>
-				<Button variant="secondary" icon={Download}>Télécharger</Button>
-				<Button variant="outline" icon={Plus}>Nouveau</Button>
-				<Button variant="danger" icon={Trash2}>Supprimer</Button>
-			</div>
-		</ComponentPreview>
+		<div class="demo-row">
+			<Button icon={Mail}>Envoyer</Button>
+			<Button variant="secondary" icon={Download}>Télécharger</Button>
+			<Button variant="outline" icon={Plus}>Nouveau</Button>
+			<Button variant="danger" icon={Trash2}>Supprimer</Button>
+		</div>
 	</section>
 
 	<!-- ICONS RIGHT -->
 	<section class="variant">
 		<h2>Icône à droite</h2>
-		<ComponentPreview>
-			<div class="demo-row">
-				<Button iconRight={ArrowRight}>Continuer</Button>
-				<Button variant="outline" iconRight={ArrowRight}>En savoir plus</Button>
-			</div>
-		</ComponentPreview>
+		<div class="demo-row">
+			<Button iconRight={ArrowRight}>Continuer</Button>
+			<Button variant="outline" iconRight={ArrowRight}>En savoir plus</Button>
+		</div>
 	</section>
 
 	<!-- ICON ONLY -->
 	<section class="variant">
 		<h2>Icône seule</h2>
-		<ComponentPreview>
-			<div class="demo-row demo-row--align-center">
-				<Button variant="primary" icon={Plus} size="sm" />
-				<Button variant="secondary" icon={Mail} size="md" />
-				<Button variant="outline" icon={Download} size="lg" />
-				<Button variant="ghost" icon={Trash2} size="md" />
-				<Button variant="danger" icon={Trash2} size="md" />
-			</div>
-		</ComponentPreview>
+		<div class="demo-row demo-row--align-center">
+			<Button variant="primary" icon={Plus} size="sm" />
+			<Button variant="secondary" icon={Mail} size="md" />
+			<Button variant="outline" icon={Download} size="lg" />
+			<Button variant="ghost" icon={Trash2} size="md" />
+			<Button variant="danger" icon={Trash2} size="md" />
+		</div>
 	</section>
 
 	<!-- LOADING -->
 	<section class="variant">
 		<h2>État loading</h2>
-		<ComponentPreview>
-			<div class="demo-row">
-				<Button loading>Chargement…</Button>
-				<Button variant="secondary" loading>Enregistrement…</Button>
-				<Button variant="outline" loading>Traitement…</Button>
-			</div>
-		</ComponentPreview>
+		<div class="demo-row">
+			<Button loading>Chargement…</Button>
+			<Button variant="secondary" loading>Enregistrement…</Button>
+			<Button variant="outline" loading>Traitement…</Button>
+		</div>
 	</section>
 
 	<!-- DISABLED -->
 	<section class="variant">
 		<h2>État désactivé</h2>
-		<ComponentPreview>
-			<div class="demo-row">
-				<Button disabled>Primary</Button>
-				<Button variant="secondary" disabled>Secondary</Button>
-				<Button variant="outline" disabled>Outline</Button>
-				<Button variant="ghost" disabled>Ghost</Button>
-				<Button variant="danger" disabled>Danger</Button>
-			</div>
-		</ComponentPreview>
+		<div class="demo-row">
+			<Button disabled>Primary</Button>
+			<Button variant="secondary" disabled>Secondary</Button>
+			<Button variant="outline" disabled>Outline</Button>
+			<Button variant="ghost" disabled>Ghost</Button>
+			<Button variant="danger" disabled>Danger</Button>
+		</div>
 	</section>
 
 	<!-- LINK -->
 	<section class="variant">
 		<h2>Rendu en lien (href)</h2>
-		<ComponentPreview>
-			<div class="demo-row">
-				<Button href="#" iconRight={ArrowRight}>Voir la doc</Button>
-				<Button href="#" variant="outline">Page d'accueil</Button>
-				<Button href="#" variant="ghost" icon={Download}>Télécharger</Button>
-			</div>
-		</ComponentPreview>
+		<div class="demo-row">
+			<Button href="#" iconRight={ArrowRight}>Voir la doc</Button>
+			<Button href="#" variant="outline">Page d'accueil</Button>
+			<Button href="#" variant="ghost" icon={Download}>Télécharger</Button>
+		</div>
 	</section>
 
 	<!-- PROPS -->

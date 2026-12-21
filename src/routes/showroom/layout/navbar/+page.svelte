@@ -1,6 +1,5 @@
 <script lang="ts">
   import "$lib/showroom/demo-page.css";
-  import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
   import Navbar from "$lib/components/ui/navbar/Navbar.svelte";
   import Button from "$lib/components/ui/button/Button.svelte";
   import LogoGG from "$lib/showroom/LogoGG.svelte";
@@ -35,61 +34,57 @@
   <!-- ─── Items simples ──────────────────────────────────────────────────── -->
   <section class="variant">
     <h2>Items simples avec icônes</h2>
-    <ComponentPreview>
-      <Navbar
-        items={[
-          { icon: LayoutDashboard, label: "Dashboard", href: "/", active: true },
-          { icon: FileText, label: "Articles", href: "/articles" },
-          { icon: Users, label: "Équipe", href: "/team" },
-          { icon: Settings, label: "Paramètres", href: "/settings" },
-        ]}
-        burger={false}
-        position="bottom"
-      >
-        {#snippet brand()}
-          <LogoGG width={28} height={28} open={false} />
-        {/snippet}
-        {#snippet actionBtn()}
-          <Button size="sm" variant="primary" href="#">Commencer</Button>
-        {/snippet}
-      </Navbar>
-    </ComponentPreview>
+    <Navbar
+      items={[
+        { icon: LayoutDashboard, label: "Dashboard", href: "/", active: true },
+        { icon: FileText, label: "Articles", href: "/articles" },
+        { icon: Users, label: "Équipe", href: "/team" },
+        { icon: Settings, label: "Paramètres", href: "/settings" },
+      ]}
+      burger={false}
+      position="bottom"
+    >
+      {#snippet brand()}
+        <LogoGG width={28} height={28} open={false} />
+      {/snippet}
+      {#snippet actionBtn()}
+        <Button size="sm" variant="primary" href="#">Commencer</Button>
+      {/snippet}
+    </Navbar>
   </section>
 
   <!-- ─── Badges + sous-menus ──────────────────────────────────────────── -->
   <section class="variant">
     <h2>Badges + sous-menus dropdown</h2>
     <p class="hint">Passe en mobile pour voir les sous-menus collapsibles.</p>
-    <ComponentPreview>
-      <Navbar
-        items={[
-          { icon: LayoutDashboard, label: "Dashboard", href: "/" },
-          {
-            icon: ShoppingCart,
-            label: "Catalogue",
-            children: [
-              { icon: Package, label: "Produits", href: "/products", active: true },
-              { icon: Tag, label: "Catégories", href: "/categories" },
-            ],
-          },
-          {
-            icon: BarChart2,
-            label: "Rapports",
-            children: [
-              { label: "Ventes", href: "/reports/sales" },
-              { label: "Trafic", href: "/reports/traffic" },
-              { label: "Conversions", href: "/reports/conversions" },
-            ],
-          },
-          { icon: Bell, label: "Alertes", href: "/alerts", badge: 4 },
-          { icon: HelpCircle, label: "Aide", href: "/help" },
-        ]}
-      >
-        {#snippet brand()}
-          <LogoGG width={28} height={28} open={false} />
-        {/snippet}
-      </Navbar>
-    </ComponentPreview>
+    <Navbar
+      items={[
+        { icon: LayoutDashboard, label: "Dashboard", href: "/" },
+        {
+          icon: ShoppingCart,
+          label: "Catalogue",
+          children: [
+            { icon: Package, label: "Produits", href: "/products", active: true },
+            { icon: Tag, label: "Catégories", href: "/categories" },
+          ],
+        },
+        {
+          icon: BarChart2,
+          label: "Rapports",
+          children: [
+            { label: "Ventes", href: "/reports/sales" },
+            { label: "Trafic", href: "/reports/traffic" },
+            { label: "Conversions", href: "/reports/conversions" },
+          ],
+        },
+        { icon: Bell, label: "Alertes", href: "/alerts", badge: 4 },
+        { icon: HelpCircle, label: "Aide", href: "/help" },
+      ]}
+    >
+      {#snippet brand()}
+        <LogoGG width={28} height={28} open={false} />
+      {/snippet}
+    </Navbar>
   </section>
 
   <!-- ─── Mobile : Drawer (défaut) ────────────────────────────────────── -->
@@ -98,57 +93,53 @@
     <p class="hint">
       Panneau qui glisse depuis la droite avec backdrop. Variante par défaut.
     </p>
-    <ComponentPreview>
-      <Navbar
-        mobileMenu="drawer"
-        items={[
-          { icon: LayoutDashboard, label: "Dashboard", href: "/" },
-          { icon: Bell, label: "Alertes", href: "/alerts", badge: 3 },
-          {
-            icon: Settings,
-            label: "Admin",
-            children: [
-              { icon: Users, label: "Utilisateurs", href: "/admin/users" },
-              { label: "Logs", href: "/admin/logs" },
-            ],
-          },
-        ]}
-      >
-        {#snippet brand()}
-          <LogoGG width={28} height={28} open={false} />
-        {/snippet}
-        {#snippet actionBtn()}
-          <Button size="sm" variant="primary" href="#">Connexion</Button>
-        {/snippet}
-      </Navbar>
-    </ComponentPreview>
+    <Navbar
+      mobileMenu="drawer"
+      items={[
+        { icon: LayoutDashboard, label: "Dashboard", href: "/" },
+        { icon: Bell, label: "Alertes", href: "/alerts", badge: 3 },
+        {
+          icon: Settings,
+          label: "Admin",
+          children: [
+            { icon: Users, label: "Utilisateurs", href: "/admin/users" },
+            { label: "Logs", href: "/admin/logs" },
+          ],
+        },
+      ]}
+    >
+      {#snippet brand()}
+        <LogoGG width={28} height={28} open={false} />
+      {/snippet}
+      {#snippet actionBtn()}
+        <Button size="sm" variant="primary" href="#">Connexion</Button>
+      {/snippet}
+    </Navbar>
   </section>
 
   <!-- ─── Mobile : Popover ─────────────────────────────────────────────── -->
   <section class="variant">
     <h2>Mobile — Popover <code>mobileMenu="popover"</code></h2>
     <p class="hint">Petit panneau flottant positionné sous le bouton hamburger.</p>
-    <ComponentPreview>
-      <Navbar
-        mobileMenu="popover"
-        items={[
-          { icon: LayoutDashboard, label: "Dashboard", href: "/" },
-          { icon: Bell, label: "Alertes", href: "/alerts", badge: 3 },
-          {
-            icon: Settings,
-            label: "Admin",
-            children: [
-              { icon: Users, label: "Utilisateurs", href: "/admin/users" },
-              { label: "Logs", href: "/admin/logs" },
-            ],
-          },
-        ]}
-      >
-        {#snippet brand()}
-          <LogoGG width={28} height={28} open={false} />
-        {/snippet}
-      </Navbar>
-    </ComponentPreview>
+    <Navbar
+      mobileMenu="popover"
+      items={[
+        { icon: LayoutDashboard, label: "Dashboard", href: "/" },
+        { icon: Bell, label: "Alertes", href: "/alerts", badge: 3 },
+        {
+          icon: Settings,
+          label: "Admin",
+          children: [
+            { icon: Users, label: "Utilisateurs", href: "/admin/users" },
+            { label: "Logs", href: "/admin/logs" },
+          ],
+        },
+      ]}
+    >
+      {#snippet brand()}
+        <LogoGG width={28} height={28} open={false} />
+      {/snippet}
+    </Navbar>
   </section>
 
   <!-- ─── Mobile : Fullscreen ──────────────────────────────────────────── -->
@@ -157,30 +148,28 @@
     <p class="hint">
       Overlay plein écran avec typographie agrandie. L'icône hamburger devient ✕.
     </p>
-    <ComponentPreview>
-      <Navbar
-        mobileMenu="fullscreen"
-        items={[
-          { icon: LayoutDashboard, label: "Dashboard", href: "/" },
-          { icon: Bell, label: "Alertes", href: "/alerts", badge: 3 },
-          {
-            icon: Settings,
-            label: "Admin",
-            children: [
-              { icon: Users, label: "Utilisateurs", href: "/admin/users" },
-              { label: "Logs", href: "/admin/logs" },
-            ],
-          },
-        ]}
-      >
-        {#snippet brand()}
-          <LogoGG width={28} height={28} open={false} />
-        {/snippet}
-        {#snippet actionBtn()}
-          <Button size="sm" variant="primary" href="#">Connexion</Button>
-        {/snippet}
-      </Navbar>
-    </ComponentPreview>
+    <Navbar
+      mobileMenu="fullscreen"
+      items={[
+        { icon: LayoutDashboard, label: "Dashboard", href: "/" },
+        { icon: Bell, label: "Alertes", href: "/alerts", badge: 3 },
+        {
+          icon: Settings,
+          label: "Admin",
+          children: [
+            { icon: Users, label: "Utilisateurs", href: "/admin/users" },
+            { label: "Logs", href: "/admin/logs" },
+          ],
+        },
+      ]}
+    >
+      {#snippet brand()}
+        <LogoGG width={28} height={28} open={false} />
+      {/snippet}
+      {#snippet actionBtn()}
+        <Button size="sm" variant="primary" href="#">Connexion</Button>
+      {/snippet}
+    </Navbar>
   </section>
 
   <!-- ─── Usage ───────────────────────────────────────────────────────── -->

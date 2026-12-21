@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
 	import Input from '$lib/components/ui/input/Input.svelte';
 	import Textarea from '$lib/components/ui/textarea/Textarea.svelte';
 	import Select from '$lib/components/ui/select/Select.svelte';
@@ -43,145 +42,133 @@
 	<!-- INPUT -->
 	<section class="variant">
 		<h2>Input — états</h2>
-		<ComponentPreview>
-			<div class="demo-form">
-				<Input label="Nom complet" placeholder="Jean Dupont" icon={User} />
-				<Input label="Email" type="email" placeholder="jean@exemple.fr" icon={Mail} required />
-				<Input label="Recherche" type="search" placeholder="Rechercher…" iconRight={Search} />
-				<Input label="Mot de passe" type="password" required />
-				<Input label="Champ avec aide" hint="Le nom sera affiché publiquement." placeholder="Votre nom" />
-				<Input label="Champ en erreur" error="Cette adresse email est déjà utilisée." value="jean@" />
-				<Input label="Champ désactivé" disabled value="Valeur non modifiable" />
-				<Input label="Champ lecture seule" readonly value="Lecture seulement" />
-			</div>
-		</ComponentPreview>
+		<div class="demo-form">
+			<Input label="Nom complet" placeholder="Jean Dupont" icon={User} />
+			<Input label="Email" type="email" placeholder="jean@exemple.fr" icon={Mail} required />
+			<Input label="Recherche" type="search" placeholder="Rechercher…" iconRight={Search} />
+			<Input label="Mot de passe" type="password" required />
+			<Input label="Champ avec aide" hint="Le nom sera affiché publiquement." placeholder="Votre nom" />
+			<Input label="Champ en erreur" error="Cette adresse email est déjà utilisée." value="jean@" />
+			<Input label="Champ désactivé" disabled value="Valeur non modifiable" />
+			<Input label="Champ lecture seule" readonly value="Lecture seulement" />
+		</div>
 	</section>
 
 	<!-- TEXTAREA -->
 	<section class="variant">
 		<h2>Textarea</h2>
-		<ComponentPreview>
-			<div class="demo-form">
-				<Textarea label="Biographie" placeholder="Parlez-nous de vous…" hint="Max. 300 caractères." maxlength={300} bind:value={bioValue} />
-				<Textarea label="Message" placeholder="Votre message…" required rows={3} />
-				<Textarea label="Champ en erreur" error="Le message est trop court (min. 10 caractères)." value="Salut" />
-			</div>
-		</ComponentPreview>
+		<div class="demo-form">
+			<Textarea label="Biographie" placeholder="Parlez-nous de vous…" hint="Max. 300 caractères." maxlength={300} bind:value={bioValue} />
+			<Textarea label="Message" placeholder="Votre message…" required rows={3} />
+			<Textarea label="Champ en erreur" error="Le message est trop court (min. 10 caractères)." value="Salut" />
+		</div>
 	</section>
 
 	<!-- SELECT -->
 	<section class="variant">
 		<h2>Select</h2>
-		<ComponentPreview>
-			<div class="demo-form">
-				<Select label="Pays" options={countryOptions} required />
-				<Select label="Langue" options={[{value:'fr',label:'Français'},{value:'en',label:'English'}]} hint="Langue de l'interface" />
-				<Select label="Champ en erreur" options={countryOptions} error="Veuillez sélectionner un pays." />
-				<Select label="Désactivé" options={countryOptions} disabled value="fr" />
-			</div>
-		</ComponentPreview>
+		<div class="demo-form">
+			<Select label="Pays" options={countryOptions} required />
+			<Select label="Langue" options={[{value:'fr',label:'Français'},{value:'en',label:'English'}]} hint="Langue de l'interface" />
+			<Select label="Champ en erreur" options={countryOptions} error="Veuillez sélectionner un pays." />
+			<Select label="Désactivé" options={countryOptions} disabled value="fr" />
+		</div>
 	</section>
 
 	<!-- CHECKBOX -->
 	<section class="variant">
 		<h2>Checkbox</h2>
-		<ComponentPreview>
-			<div class="demo-form">
-				<Checkbox label="Recevoir les notifications par email" />
-				<Checkbox label="J'accepte les conditions d'utilisation" required hint="Lisez les CGU avant d'accepter." />
-				<Checkbox label="Champ en erreur" error="Vous devez accepter les conditions." />
-				<Checkbox label="Désactivé (coché)" disabled checked />
-				<Checkbox label="Indéterminé" indeterminate />
-			</div>
-		</ComponentPreview>
+		<div class="demo-form">
+			<Checkbox label="Recevoir les notifications par email" />
+			<Checkbox label="J'accepte les conditions d'utilisation" required hint="Lisez les CGU avant d'accepter." />
+			<Checkbox label="Champ en erreur" error="Vous devez accepter les conditions." />
+			<Checkbox label="Désactivé (coché)" disabled checked />
+			<Checkbox label="Indéterminé" indeterminate />
+		</div>
 	</section>
 
 	<!-- RADIO GROUP -->
 	<section class="variant">
 		<h2>RadioGroup</h2>
-		<ComponentPreview>
-			<div class="demo-form">
-				<RadioGroup legend="Forfait" options={planOptions} required bind:value={selectedPlan} />
-				<RadioGroup
-					legend="Orientation horizontale"
-					options={[{value:'m',label:'Masculin'},{value:'f',label:'Féminin'},{value:'n',label:'Non précisé'}]}
-					orientation="horizontal"
-				/>
-				<RadioGroup legend="Avec erreur" options={planOptions.slice(0,2)} error="Veuillez choisir un forfait." />
-			</div>
-		</ComponentPreview>
+		<div class="demo-form">
+			<RadioGroup legend="Forfait" options={planOptions} required bind:value={selectedPlan} />
+			<RadioGroup
+				legend="Orientation horizontale"
+				options={[{value:'m',label:'Masculin'},{value:'f',label:'Féminin'},{value:'n',label:'Non précisé'}]}
+				orientation="horizontal"
+			/>
+			<RadioGroup legend="Avec erreur" options={planOptions.slice(0,2)} error="Veuillez choisir un forfait." />
+		</div>
 	</section>
 
 	<!-- FORMULAIRE COMPLET AVEC ACTION SVELTEKIT -->
 	<section class="variant">
 		<h2>Formulaire complet — validation server (form actions)</h2>
-		<ComponentPreview>
-			<div class="demo-form-full">
-				{#if form?.success}
-					<div class="success-banner" role="alert">
-						✅ Formulaire soumis avec succès !
-					</div>
-				{:else}
-					<form method="POST" use:enhance novalidate class="server-form">
-						<Input
-							name="name"
-							label="Nom complet"
-							icon={User}
-							required
-							error={form?.errors?.name}
-							value={form?.values?.name ?? ''}
-						/>
-						<Input
-							name="email"
-							label="Email"
-							type="email"
-							icon={Mail}
-							required
-							error={form?.errors?.email}
-							value={form?.values?.email ?? ''}
-						/>
-						<Input
-							name="password"
-							label="Mot de passe"
-							type="password"
-							required
-							error={form?.errors?.password}
-						/>
-						<Textarea
-							name="bio"
-							label="Biographie"
-							hint="Optionnel."
-							maxlength={300}
-							bind:value={bioValue}
-						/>
-						<Select
-							name="country"
-							label="Pays"
-							options={countryOptions}
-							required
-							error={form?.errors?.country}
-							value={form?.values?.country ?? ''}
-						/>
-						<RadioGroup
-							name="plan"
-							legend="Forfait"
-							options={planOptions}
-							required
-							error={form?.errors?.plan}
-							bind:value={selectedPlan}
-						/>
-						<Checkbox
-							name="terms"
-							label="J'accepte les conditions d'utilisation"
-							required
-							error={form?.errors?.terms}
-							bind:checked={termsChecked}
-						/>
-						<Button type="submit" size="md">Créer le compte</Button>
-					</form>
-				{/if}
-			</div>
-		</ComponentPreview>
+		<div class="demo-form-full">
+			{#if form?.success}
+				<div class="success-banner" role="alert">
+					✅ Formulaire soumis avec succès !
+				</div>
+			{:else}
+				<form method="POST" use:enhance novalidate class="server-form">
+					<Input
+						name="name"
+						label="Nom complet"
+						icon={User}
+						required
+						error={form?.errors?.name}
+						value={form?.values?.name ?? ''}
+					/>
+					<Input
+						name="email"
+						label="Email"
+						type="email"
+						icon={Mail}
+						required
+						error={form?.errors?.email}
+						value={form?.values?.email ?? ''}
+					/>
+					<Input
+						name="password"
+						label="Mot de passe"
+						type="password"
+						required
+						error={form?.errors?.password}
+					/>
+					<Textarea
+						name="bio"
+						label="Biographie"
+						hint="Optionnel."
+						maxlength={300}
+						bind:value={bioValue}
+					/>
+					<Select
+						name="country"
+						label="Pays"
+						options={countryOptions}
+						required
+						error={form?.errors?.country}
+						value={form?.values?.country ?? ''}
+					/>
+					<RadioGroup
+						name="plan"
+						legend="Forfait"
+						options={planOptions}
+						required
+						error={form?.errors?.plan}
+						bind:value={selectedPlan}
+					/>
+					<Checkbox
+						name="terms"
+						label="J'accepte les conditions d'utilisation"
+						required
+						error={form?.errors?.terms}
+						bind:checked={termsChecked}
+					/>
+					<Button type="submit" size="md">Créer le compte</Button>
+				</form>
+			{/if}
+		</div>
 	</section>
 
 	<!-- PROPS -->

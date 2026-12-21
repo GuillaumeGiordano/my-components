@@ -1,5 +1,4 @@
 <script lang="ts">
-  import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
   import StandardLayout from "$lib/components/ui/standard-layout/StandardLayout.svelte";
   import Navbar from "$lib/components/ui/navbar/Navbar.svelte";
   import Sidebar from "$lib/components/ui/sidebar/Sidebar.svelte";
@@ -47,57 +46,53 @@
 
   <section class="variant">
     <h2>Complet (navbar + sidebar + footer)</h2>
-    <ComponentPreview>
-      <StandardLayout>
-        {#snippet header()}
-          <Navbar items={navLinks}>
-            {#snippet brand()}
-              <span class="text-lg font-bold">Acme</span>
-            {/snippet}
-          </Navbar>
-        {/snippet}
-        {#snippet sidebar()}
-          <Sidebar groups={sidebarGroups} />
-        {/snippet}
-        {#snippet main()}
-          <div class="demo-content">
-            <h3>Contenu principal</h3>
-            <p>Sidebar à gauche, navbar en haut, footer en bas.</p>
-          </div>
-        {/snippet}
-        {#snippet footer()}
-          <Footer columns={footerColumns} copyright="© 2026 Acme">
-            {#snippet brand()}Acme{/snippet}
-          </Footer>
-        {/snippet}
-      </StandardLayout>
-    </ComponentPreview>
+    <StandardLayout>
+      {#snippet header()}
+        <Navbar items={navLinks}>
+          {#snippet brand()}
+            <span class="text-lg font-bold">Acme</span>
+          {/snippet}
+        </Navbar>
+      {/snippet}
+      {#snippet sidebar()}
+        <Sidebar groups={sidebarGroups} />
+      {/snippet}
+      {#snippet main()}
+        <div class="demo-content">
+          <h3>Contenu principal</h3>
+          <p>Sidebar à gauche, navbar en haut, footer en bas.</p>
+        </div>
+      {/snippet}
+      {#snippet footer()}
+        <Footer columns={footerColumns} copyright="© 2026 Acme">
+          {#snippet brand()}Acme{/snippet}
+        </Footer>
+      {/snippet}
+    </StandardLayout>
   </section>
 
   <section class="variant">
     <h2>Sans sidebar</h2>
-    <ComponentPreview>
-      <StandardLayout hasSidebar={false}>
-        {#snippet header()}
-          <Navbar items={navLinks}>
-            {#snippet brand()}
-              <span class="text-lg font-bold">Acme</span>
-            {/snippet}
-          </Navbar>
-        {/snippet}
-        {#snippet main()}
-          <div class="demo-content">
-            <h3>Contenu pleine largeur</h3>
-            <p>Layout sans sidebar — idéal pour les pages de contenu.</p>
-          </div>
-        {/snippet}
-        {#snippet footer()}
-          <Footer copyright="© 2026 Acme">
-            {#snippet brand()}Acme{/snippet}
-          </Footer>
-        {/snippet}
-      </StandardLayout>
-    </ComponentPreview>
+    <StandardLayout hasSidebar={false}>
+      {#snippet header()}
+        <Navbar items={navLinks}>
+          {#snippet brand()}
+            <span class="text-lg font-bold">Acme</span>
+          {/snippet}
+        </Navbar>
+      {/snippet}
+      {#snippet main()}
+        <div class="demo-content">
+          <h3>Contenu pleine largeur</h3>
+          <p>Layout sans sidebar — idéal pour les pages de contenu.</p>
+        </div>
+      {/snippet}
+      {#snippet footer()}
+        <Footer copyright="© 2026 Acme">
+          {#snippet brand()}Acme{/snippet}
+        </Footer>
+      {/snippet}
+    </StandardLayout>
   </section>
 
   <div class="props-table">

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
 	import Footer from '$lib/components/ui/footer/Footer.svelte';
 	import '$lib/showroom/demo-page.css';
 
@@ -43,24 +42,20 @@
 
 	<section class="variant">
 		<h2>Complet</h2>
-		<ComponentPreview>
-			<Footer
-				tagline="Des produits simples pour des équipes ambitieuses."
-				{columns}
-				copyright="© 2026 Acme Corp. Tous droits réservés."
-			>
-				{#snippet brand()}Acme{/snippet}
-			</Footer>
-		</ComponentPreview>
+		<Footer
+			tagline="Des produits simples pour des équipes ambitieuses."
+			{columns}
+			copyright="© 2026 Acme Corp. Tous droits réservés."
+		>
+			{#snippet brand()}Acme{/snippet}
+		</Footer>
 	</section>
 
 	<section class="variant">
 		<h2>Minimaliste (sans colonnes)</h2>
-		<ComponentPreview>
-			<Footer copyright="© 2026 Acme Corp.">
-				{#snippet brand()}Acme{/snippet}
-			</Footer>
-		</ComponentPreview>
+		<Footer copyright="© 2026 Acme Corp.">
+			{#snippet brand()}Acme{/snippet}
+		</Footer>
 	</section>
 
 	<div class="props-table">

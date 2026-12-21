@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
 	import FileInput from '$lib/components/ui/file-input/FileInput.svelte';
 	import '$lib/showroom/demo-page.css';
 </script>
@@ -14,38 +13,30 @@
 
 	<section class="variant">
 		<h2>Fichier unique</h2>
-		<ComponentPreview>
-			<div class="demo-pad">
-				<FileInput label="Photo de profil" hint="JPG, PNG ou WebP. Max 2 Mo." accept=".jpg,.png,.webp" />
-			</div>
-		</ComponentPreview>
+		<div class="demo-pad">
+			<FileInput label="Photo de profil" hint="JPG, PNG ou WebP. Max 2 Mo." accept=".jpg,.png,.webp" />
+		</div>
 	</section>
 
 	<section class="variant">
 		<h2>Fichiers multiples</h2>
-		<ComponentPreview>
-			<div class="demo-pad">
-				<FileInput label="Pièces jointes" multiple hint="PDF, DOC ou XLS. Max 10 Mo par fichier." accept=".pdf,.doc,.docx,.xls,.xlsx" />
-			</div>
-		</ComponentPreview>
+		<div class="demo-pad">
+			<FileInput label="Pièces jointes" multiple hint="PDF, DOC ou XLS. Max 10 Mo par fichier." accept=".pdf,.doc,.docx,.xls,.xlsx" />
+		</div>
 	</section>
 
 	<section class="variant">
 		<h2>État erreur</h2>
-		<ComponentPreview>
-			<div class="demo-pad">
-				<FileInput label="Justificatif" error="Le fichier dépasse la taille maximale autorisée (2 Mo)." required />
-			</div>
-		</ComponentPreview>
+		<div class="demo-pad">
+			<FileInput label="Justificatif" error="Le fichier dépasse la taille maximale autorisée (2 Mo)." required />
+		</div>
 	</section>
 
 	<section class="variant">
 		<h2>Désactivé</h2>
-		<ComponentPreview>
-			<div class="demo-pad">
-				<FileInput label="Document" disabled />
-			</div>
-		</ComponentPreview>
+		<div class="demo-pad">
+			<FileInput label="Document" disabled />
+		</div>
 	</section>
 
 	<div class="props-table">
