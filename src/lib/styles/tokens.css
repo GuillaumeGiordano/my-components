@@ -178,6 +178,25 @@
 }
 
 /* ==========================================================================
+   ACCESSIBILITY — baseline every style keeps
+   ========================================================================== */
+
+/* Reduced motion: transitions become instant (styles repeat this after their own timings). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0.01ms;
+    --transition-base: 0.01ms;
+  }
+}
+
+/* Visible keyboard focus everywhere, even where a style hides edges (neumorphism, glass).
+   :where() keeps it at zero specificity, so a component's own focus style still wins. */
+:where(:focus-visible) {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
    FONTS — overridden by the styles (src/lib/styles/styles/<id>.css)
    ========================================================================== */
 

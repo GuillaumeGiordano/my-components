@@ -26,3 +26,10 @@
 body {
   font-family: var(--font-body);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0.01ms;
+    --transition-base: 0.01ms;
+  }
+}
