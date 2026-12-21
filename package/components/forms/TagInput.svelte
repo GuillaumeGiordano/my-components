@@ -162,7 +162,7 @@
 		border: none;
 		outline: none;
 		background: transparent;
-		font-size: 13px;
+		font-size: var(--field-font-size);
 		color: var(--text-base);
 		flex: 1;
 		min-width: 80px;

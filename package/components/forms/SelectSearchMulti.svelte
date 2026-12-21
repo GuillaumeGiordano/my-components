@@ -376,7 +376,7 @@
 		border: none;
 		outline: none;
 		background: transparent;
-		font-size: 13px;
+		font-size: var(--field-font-size);
 		font-family: var(--font-sans);
 		color: var(--text-base);
 	}

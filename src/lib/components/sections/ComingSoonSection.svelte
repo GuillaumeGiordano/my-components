@@ -193,7 +193,7 @@
     border-radius: var(--radius-md);
     background: var(--bg-base);
     color: var(--text-base);
-    font-size: 14px;
+    font-size: var(--field-font-size);
     outline: none;
     transition: border-color var(--transition-fast);
   }

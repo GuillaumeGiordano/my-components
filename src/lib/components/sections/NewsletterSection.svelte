@@ -183,7 +183,7 @@
     flex: 1;
     height: 40px;
     padding: 0 14px;
-    font-size: 14px;
+    font-size: var(--field-font-size);
     font-family: var(--font-sans);
     color: var(--text-base);
     background: var(--bg-base);

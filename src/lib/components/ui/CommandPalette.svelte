@@ -143,7 +143,7 @@
 	.cp-input {
 		flex: 1;
 		border: none; background: transparent; outline: none;
-		font-size: 15px; color: var(--text-base);
+		font-size: var(--field-font-size); color: var(--text-base);
 		font-family: var(--font-sans);
 		&::placeholder { color: var(--text-subtle); }
 	}

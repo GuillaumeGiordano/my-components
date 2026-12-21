@@ -173,7 +173,7 @@
 		width: 100%;
 		height: 38px;
 		padding: 0 12px;
-		font-size: 14px;
+		font-size: var(--field-font-size);
 		font-family: var(--font-sans);
 		color: var(--text-base);
 		background: var(--bg-base);

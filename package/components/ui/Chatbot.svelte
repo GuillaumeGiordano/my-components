@@ -390,7 +390,7 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     padding: 9px 12px;
-    font-size: 13.5px;
+    font-size: var(--field-font-size);
     font-family: var(--font-sans);
     background: var(--bg-base);
     color: var(--text-base);
