@@ -162,7 +162,7 @@
 
   .btn-outline {
     background: transparent;
-    color: var(--primary);
+    color: var(--primary-text);
     border-color: var(--primary);
   }
   .btn-outline:hover {

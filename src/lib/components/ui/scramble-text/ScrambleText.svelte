@@ -62,6 +62,6 @@
 	}
 
 	.scr--running {
-		color: var(--primary);
+		color: var(--primary-text);
 	}
 </style>

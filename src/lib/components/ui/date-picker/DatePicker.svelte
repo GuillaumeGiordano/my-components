@@ -385,7 +385,7 @@
 
 	.day.is-today:not(.is-selected) {
 		font-weight: 700;
-		color: var(--primary);
+		color: var(--primary-text);
 	}
 
 	/* Dot under today */
@@ -421,7 +421,7 @@
 	.today-btn {
 		font-size: 12px;
 		font-family: var(--font-sans);
-		color: var(--primary);
+		color: var(--primary-text);
 		background: transparent;
 		border: none;
 		cursor: pointer;

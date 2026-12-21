@@ -88,7 +88,7 @@
 	.field-value {
 		font-size: 13px;
 		font-weight: 700;
-		color: var(--primary);
+		color: var(--primary-text);
 		min-width: 32px;
 		text-align: right;
 	}

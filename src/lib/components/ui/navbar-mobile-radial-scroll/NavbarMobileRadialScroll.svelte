@@ -496,7 +496,7 @@
 
   .open .nav-item.active {
     background: var(--primary-subtle);
-    color: var(--primary);
+    color: var(--primary-subtle-fg);
     border-color: color-mix(in srgb, var(--primary) 30%, transparent);
   }
 

@@ -69,11 +69,11 @@
 	}
 
 	.tw-word {
-		color: var(--primary);
+		color: var(--primary-text);
 	}
 
 	.tw-cursor {
-		color: var(--primary);
+		color: var(--primary-text);
 		margin-left: 1px;
 		animation: tw-blink 1s step-end infinite;
 		user-select: none;

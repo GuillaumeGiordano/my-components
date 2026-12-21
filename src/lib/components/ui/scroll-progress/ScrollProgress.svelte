@@ -182,6 +182,6 @@
   }
 
   .sp-dot--active .sp-dot-label {
-    color: var(--primary);
+    color: var(--primary-text);
   }
 </style>

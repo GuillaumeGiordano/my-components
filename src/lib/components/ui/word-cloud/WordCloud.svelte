@@ -56,7 +56,7 @@
 
 	.wc-word {
 		display: inline-block;
-		color: var(--primary);
+		color: var(--primary-text);
 		font-weight: 600;
 		cursor: default;
 		transition:
@@ -68,7 +68,7 @@
 		&:hover {
 			opacity: 1 !important;
 			transform: rotate(0deg) scale(1.15) !important;
-			color: var(--primary);
+			color: var(--primary-text);
 		}
 	}
 </style>

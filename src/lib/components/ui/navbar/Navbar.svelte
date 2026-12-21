@@ -539,7 +539,7 @@
       outline-offset: 1px;
     }
     &.active {
-      color: var(--primary);
+      color: var(--primary-text);
       font-weight: 500;
     }
   }
@@ -681,7 +681,7 @@
       color: var(--text-base);
     }
     &.active {
-      color: var(--primary);
+      color: var(--primary-text);
       font-weight: 500;
     }
   }

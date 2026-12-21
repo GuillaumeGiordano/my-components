@@ -626,5 +626,12 @@ export const categories: ComponentCategory[] = [
 			{ slug: 'sand-background', label: 'Sand', description: 'Tempête de sable canvas — grains elliptiques avec parallaxe de profondeur, turbulence sinusoïdale' },
 			{ slug: 'neon-grid-background', label: 'Neon Grid', description: 'Grille synthwave perspective animée — lignes convergentes, soleil rétro, glow canvas' },
 		]
+	},
+	{
+		slug: 'themes',
+		label: 'Thèmes',
+		components: [
+			{ slug: 'palettes', label: 'Palettes', description: '8 palettes 60-30-10 (main, second, accent) dérivées en clair et en sombre, contraste vérifié au build' }
+		]
 	}
 ];

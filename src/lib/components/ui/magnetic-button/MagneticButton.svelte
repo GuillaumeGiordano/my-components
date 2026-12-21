@@ -76,6 +76,6 @@
 		transition: transform 80ms linear;
 		background: var(--bg-hover);
 		border-color: var(--primary);
-		color: var(--primary);
+		color: var(--primary-text);
 	}
 </style>

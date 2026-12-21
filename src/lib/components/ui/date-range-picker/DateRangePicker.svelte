@@ -489,7 +489,7 @@
 
 	.day.is-today .day-inner {
 		font-weight: 700;
-		color: var(--primary);
+		color: var(--primary-text);
 	}
 
 	.day.is-today .day-inner::after {
@@ -547,7 +547,7 @@
 	.today-btn {
 		font-size: 12px;
 		font-family: var(--font-sans);
-		color: var(--primary);
+		color: var(--primary-text);
 		background: transparent;
 		border: none;
 		cursor: pointer;

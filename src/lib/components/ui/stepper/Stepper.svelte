@@ -147,7 +147,7 @@
 	.step--active .step__bubble {
 		border-color: var(--primary);
 		background: var(--primary-subtle);
-		color: var(--primary);
+		color: var(--primary-subtle-fg);
 	}
 
 	/* Done */
@@ -234,7 +234,7 @@
 		transition: color var(--transition-fast);
 	}
 
-	.step--active .step__label { color: var(--primary); }
+	.step--active .step__label { color: var(--primary-text); }
 	.step--done   .step__label { color: var(--text-base); }
 
 	.step__desc {
