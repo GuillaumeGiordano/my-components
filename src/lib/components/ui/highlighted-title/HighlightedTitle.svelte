@@ -25,7 +25,7 @@
 
 <style>
   .highlight {
-    color: var(--primary);
+    color: var(--primary-text);
     position: relative;
   }
 </style>

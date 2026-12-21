@@ -57,6 +57,15 @@
   --primary-fg: #ffffff; /* texte sur fond primaire            */
   --primary-subtle: #dbeafe; /* fond primaire léger                */
   --primary-subtle-fg: #1d4ed8; /* texte sur fond primaire léger      */
+  /* Accent used as text color on the page backgrounds (links, active items).
+     Palettes darken it when the accent itself is too light to read. */
+  --primary-text: var(--primary);
+
+  /* -------------------------------------------------------------------
+     COULEURS — SECONDAIRE (le « 30 % » : sections contrastées)
+     ------------------------------------------------------------------- */
+  --secondary: #0f172a;
+  --secondary-fg: #f8fafc;
 
   /* -------------------------------------------------------------------
      COULEURS — FOOTER (sombre par défaut, indépendant du thème)
@@ -126,6 +135,8 @@
   --primary-fg: #ffffff;
   --primary-subtle: #1e3a8a;
   --primary-subtle-fg: #93c5fd;
+
+  --secondary: #020617;
 
   /* Le footer devient encore plus sombre en dark mode */
   --footer-bg: #020617;

@@ -1,23 +1,42 @@
-// Generates one static CSS file per theme from the catalog.
+// Generates the static theme CSS files from the catalogs.
 // Run with: pnpm generate:themes   (Node 24+ runs TypeScript natively)
 //
-// Each file overrides the base design tokens for a single theme, so a consumer
-// app just imports ONE of them — no JavaScript engine, no 33 themes shipped.
+// - One file per theme (src/lib/styles/themes/) from THEMES.
+// - One file per palette (src/lib/styles/palettes/) from PALETTES: three 60-30-10 colors expanded
+//   into every color token, light and dark. A palette that fails a contrast rule stops the script.
+// A consumer app imports ONE of them — no JavaScript engine, no whole catalog shipped.
 
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { THEMES, themeToCss } from '../src/lib/themes/catalog.ts';
+import { PALETTES, checkPalette, paletteToCss } from '../src/lib/themes/palettes.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const outDir = resolve(here, '../src/lib/styles/themes');
 
-// Clean + recreate so removed themes don't leave stale files behind.
-rmSync(outDir, { recursive: true, force: true });
-mkdirSync(outDir, { recursive: true });
+/** Cleans + recreates a folder so removed entries don't leave stale files behind. */
+function resetDir(path: string): string {
+  const dir = resolve(here, path);
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  return dir;
+}
 
+const failures = PALETTES.flatMap(checkPalette);
+if (failures.length) {
+  console.error(`✗ ${failures.length} palette contrast failure(s):\n- ${failures.join('\n- ')}`);
+  process.exit(1);
+}
+
+const themesDir = resetDir('../src/lib/styles/themes');
 for (const t of THEMES) {
-  writeFileSync(resolve(outDir, `${t.id}.css`), themeToCss(t), 'utf8');
+  writeFileSync(resolve(themesDir, `${t.id}.css`), themeToCss(t), 'utf8');
+}
+
+const palettesDir = resetDir('../src/lib/styles/palettes');
+for (const p of PALETTES) {
+  writeFileSync(resolve(palettesDir, `${p.id}.css`), paletteToCss(p), 'utf8');
 }
 
 console.log(`✓ Generated ${THEMES.length} theme CSS files → src/lib/styles/themes/`);
+console.log(`✓ Generated ${PALETTES.length} palette CSS files → src/lib/styles/palettes/ (contrast checked)`);

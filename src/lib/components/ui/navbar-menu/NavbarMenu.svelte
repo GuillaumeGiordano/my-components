@@ -464,7 +464,7 @@
   }
 
   .page-link.active .page-icon {
-    color: var(--primary);
+    color: var(--primary-text);
   }
 
   @media (prefers-reduced-motion: reduce) {

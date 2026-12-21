@@ -374,7 +374,7 @@
 
 	.option.active,
 	.option:hover:not(.opt-disabled) { background: var(--bg-muted); }
-	.option.selected { color: var(--primary); font-weight: 500; }
+	.option.selected { color: var(--primary-text); font-weight: 500; }
 	.option.opt-disabled { opacity: 0.45; cursor: not-allowed; }
 
 	.error-msg {

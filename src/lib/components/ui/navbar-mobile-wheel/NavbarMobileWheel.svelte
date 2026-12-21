@@ -470,7 +470,7 @@
 
     &.active {
       background: var(--primary-subtle);
-      color: var(--primary);
+      color: var(--primary-subtle-fg);
       border-color: color-mix(in srgb, var(--primary) 35%, transparent);
       z-index: 3;
     }

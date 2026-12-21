@@ -227,7 +227,7 @@
 	.dropzone-primary {
 		font-size: 14px;
 		font-weight: 500;
-		color: var(--primary);
+		color: var(--primary-text);
 	}
 
 	.dropzone-secondary {

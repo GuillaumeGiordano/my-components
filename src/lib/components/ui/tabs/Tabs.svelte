@@ -131,7 +131,7 @@
 
       &.active {
         border-bottom-color: var(--primary);
-        color: var(--primary);
+        color: var(--primary-text);
       }
     }
 
@@ -198,7 +198,7 @@
       }
 
       &.active {
-        color: var(--primary);
+        color: var(--primary-text);
 
         &::after {
           transform: scaleX(1);

@@ -33,7 +33,7 @@
 	.spinner--lg { width: 36px; height: 36px; border-width: 3px; }
 	.spinner--xl { width: 48px; height: 48px; border-width: 3px; }
 
-	.spinner--primary { color: var(--primary); }
+	.spinner--primary { color: var(--primary-text); }
 	.spinner--white   { color: #fff; }
 	.spinner--muted   { color: var(--text-subtle); }
 

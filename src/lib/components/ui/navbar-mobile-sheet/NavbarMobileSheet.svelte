@@ -421,7 +421,7 @@
   }
 
   .sheet-item.active {
-    color: var(--primary);
+    color: var(--primary-subtle-fg);
     background: var(--primary-subtle);
 
     &::before {

@@ -34,6 +34,7 @@
     layout: LayoutTemplate,
     sections: BookOpen,
     backgrounds: Sparkles,
+    themes: Palette,
   };
 
   const navItems = $derived(

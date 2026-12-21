@@ -75,7 +75,7 @@
 
     &[open] .chevron-wrap {
       transform: rotate(180deg);
-      color: var(--primary);
+      color: var(--primary-text);
     }
 
     /* ---- Content animation via ::details-content ---- */
