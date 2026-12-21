@@ -419,6 +419,11 @@ export const categories: ComponentCategory[] = [
 		label: 'Sections',
 		components: [
 			{
+				slug: 'bento',
+				label: 'Bento',
+				description: 'Grille de tuiles de tailles variées (Grid + GridItem), une colonne sur mobile'
+			},
+			{
 				slug: 'about',
 				label: 'About',
 				description: '3 variantes : split texte+visuel, mission+stats animées+valeurs, story fondateur+timeline jalons'
@@ -632,7 +637,7 @@ export const categories: ComponentCategory[] = [
 		label: 'Thèmes',
 		components: [
 			{ slug: 'palettes', label: 'Palettes', description: '8 palettes 60-30-10 (main, second, accent) dérivées en clair et en sombre, contraste vérifié au build' },
-			{ slug: 'styles', label: 'Styles', description: 'Matière et personnalité (rayons, ombres, polices, surfaces), combinables avec toutes les palettes' }
+			{ slug: 'styles', label: 'Styles', description: 'Matière et personnalité (rayons, ombres, polices, surfaces, verre), combinables avec toutes les palettes' }
 		]
 	}
 ];

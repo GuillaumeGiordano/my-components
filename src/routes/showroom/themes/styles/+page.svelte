@@ -5,6 +5,8 @@
 	import Card from '$lib/components/ui/card/Card.svelte';
 	import Input from '$lib/components/ui/input/Input.svelte';
 	import Select from '$lib/components/ui/select/Select.svelte';
+	import LiquidGlassFilter from '$lib/components/ui/liquid-glass-filter/LiquidGlassFilter.svelte';
+	import { onMount } from 'svelte';
 	import { PALETTES, derivePalette } from '$lib/themes/palettes';
 	import { STYLES, TEXTURES, styleTokens } from '$lib/themes/styles';
 
@@ -12,11 +14,18 @@
 	const paletteOptions = PALETTES.map((p) => ({ value: p.id, label: p.label }));
 
 	let paletteId = $state('ocean');
+	// Set by LiquidGlassFilter (mounted before this page) when the browser can refract.
+	let refraction = $state(false);
+	onMount(() => (refraction = document.documentElement.hasAttribute('data-liquid-glass')));
 	const palette = $derived(PALETTES.find((p) => p.id === paletteId) ?? PALETTES[0]);
 
 	// Palette + style tokens as inline custom properties: each preview themes its own subtree only.
 	function previewStyle(style: (typeof STYLES)[number], mode: (typeof MODES)[number]): string {
-		const tokens: Record<string, string> = { ...derivePalette(palette, mode), ...styleTokens(style, mode) };
+		const tokens: Record<string, string> = {
+			...derivePalette(palette, mode),
+			...styleTokens(style, mode),
+			...(refraction ? style.enhanced : {})
+		};
 		if (style.typography) {
 			tokens['--heading-weight'] = style.typography.weight;
 			tokens['--heading-tracking'] = style.typography.tracking;
@@ -24,11 +33,14 @@
 		}
 		const decls = Object.entries(tokens).map(([k, v]) => `${k}: ${v}`);
 		if (style.texture) decls.push(TEXTURES[style.texture].replace(/;$/, ''));
+		if (style.scenery) decls.push(`background-image: ${style.scenery}`);
 		return decls.join('; ');
 	}
 </script>
 
 <svelte:head><title>Styles — Thèmes — My Components</title></svelte:head>
+
+<LiquidGlassFilter />
 
 <div class="page">
 	<div class="page-header">
@@ -37,6 +49,10 @@
 			Un style donne la matière et la personnalité de l'interface : rayons, ombres, polices,
 			mouvements et surfaces. Il ne porte aucune couleur propre, donc il se combine avec n'importe
 			quelle palette. Un projet importe une palette et un style.
+		</p>
+		<p>
+			Liquid Glass réfracte le fond avec <code>&lt;LiquidGlassFilter /&gt;</code> sur Chromium
+			({refraction ? 'actif ici' : 'inactif dans ce navigateur : verre dépoli à la place'}).
 		</p>
 	</div>
 

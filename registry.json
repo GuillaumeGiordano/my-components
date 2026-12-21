@@ -1660,6 +1660,30 @@
 			]
 		},
 		{
+			"name": "liquid-glass-filter",
+			"type": "registry:ui",
+			"title": "LiquidGlassFilter",
+			"description": "LiquidGlassFilter component.",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/liquid-glass-filter/LiquidGlassFilter.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/liquid-glass-filter/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
 			"name": "magnetic-button",
 			"type": "registry:ui",
 			"title": "Magnetic Button",
