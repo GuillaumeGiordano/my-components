@@ -181,10 +181,13 @@ export const STYLES: Style[] = [
 		description: 'Verre dépoli : surfaces translucides et floutées sur un fond coloré, liseré clair',
 		tokens: {
 			...radii(8, 12, 16, 20),
-			'--border': 'color-mix(in srgb, white 45%, transparent)',
+			// Light: white edges vanish on a light page (same fix as spatial): faint dark edge
+			// plus a soft drop shadow. Dark keeps the white edges (see `dark`).
+			'--border': 'color-mix(in srgb, var(--text-base) 12%, transparent)',
 			'--surface-opacity': '55%',
 			'--surface-backdrop': 'blur(16px) saturate(160%)',
-			'--surface-highlight': 'inset 0 1px 0 color-mix(in srgb, white 60%, transparent)',
+			'--surface-highlight':
+				'inset 0 1px 0 color-mix(in srgb, white 60%, transparent), 0 8px 24px -12px rgba(0, 0, 0, 0.18)',
 			'--shadow-md': '0 8px 32px rgba(0, 0, 0, 0.12)',
 			'--shadow-lg': '0 16px 48px rgba(0, 0, 0, 0.18)',
 			...EASE_SMOOTH
@@ -203,11 +206,12 @@ export const STYLES: Style[] = [
 		description: 'Verre liquide : le fond se réfracte sur les bords, reflets vifs, formes très arrondies',
 		tokens: {
 			...radii(12, 18, 26, 32),
-			'--border': 'color-mix(in srgb, white 55%, transparent)',
+			// Light: same fix as spatial and glassmorphism (faint dark edge + soft drop shadow).
+			'--border': 'color-mix(in srgb, var(--text-base) 12%, transparent)',
 			'--surface-opacity': '35%',
 			'--surface-backdrop': 'blur(10px) saturate(180%) brightness(1.05)',
 			'--surface-highlight':
-				'inset 0 1px 1px color-mix(in srgb, white 80%, transparent), inset 0 -1px 1px color-mix(in srgb, white 25%, transparent), inset 0 0 18px color-mix(in srgb, white 25%, transparent)',
+				'inset 0 1px 1px color-mix(in srgb, white 80%, transparent), inset 0 -1px 1px color-mix(in srgb, white 25%, transparent), inset 0 0 18px color-mix(in srgb, white 25%, transparent), 0 10px 30px -14px rgba(0, 0, 0, 0.2)',
 			'--control-depth': 'inset 0 1px 1px color-mix(in srgb, white 55%, transparent)',
 			'--shadow-md': '0 10px 30px rgba(0, 0, 0, 0.14)',
 			'--shadow-lg': '0 20px 50px rgba(0, 0, 0, 0.2)',

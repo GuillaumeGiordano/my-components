@@ -5,10 +5,10 @@
   --radius-md: 18px;
   --radius-lg: 26px;
   --radius-xl: 32px;
-  --border: color-mix(in srgb, white 55%, transparent);
+  --border: color-mix(in srgb, var(--text-base) 12%, transparent);
   --surface-opacity: 35%;
   --surface-backdrop: blur(10px) saturate(180%) brightness(1.05);
-  --surface-highlight: inset 0 1px 1px color-mix(in srgb, white 80%, transparent), inset 0 -1px 1px color-mix(in srgb, white 25%, transparent), inset 0 0 18px color-mix(in srgb, white 25%, transparent);
+  --surface-highlight: inset 0 1px 1px color-mix(in srgb, white 80%, transparent), inset 0 -1px 1px color-mix(in srgb, white 25%, transparent), inset 0 0 18px color-mix(in srgb, white 25%, transparent), 0 10px 30px -14px rgba(0, 0, 0, 0.2);
   --control-depth: inset 0 1px 1px color-mix(in srgb, white 55%, transparent);
   --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.14);
   --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.2);
