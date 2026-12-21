@@ -1,7 +1,7 @@
 <script>
   import { AppWindow, Image, Monitor, ShoppingCart } from "@lucide/svelte";
-  import Tilt3D from "../ui/tilt-3d/Tilt3D.svelte";
-  import Button from "../ui/button/Button.svelte";
+  import Tilt3D from "$lib/components/ui/tilt-3d/Tilt3D.svelte";
+  import Button from "$lib/components/ui/button/Button.svelte";
 </script>
 
 <div class="demo">

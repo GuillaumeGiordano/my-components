@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { Check } from "@lucide/svelte";
-  import Badge from "../ui/badge/Badge.svelte";
-  import Button from "../ui/button/Button.svelte";
+  import Badge from "$lib/components/ui/badge/Badge.svelte";
+  import Button from "$lib/components/ui/button/Button.svelte";
 
   type Feature = {
     id?: string;

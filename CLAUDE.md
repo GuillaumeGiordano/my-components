@@ -15,7 +15,10 @@
 6. **Component layout is flat, one folder per component: `src/lib/components/ui/<kebab-name>/`**
    holding `<Name>.svelte` and an `index.ts` (closely related parts share a folder, e.g. `grid/`
    holds Grid and GridItem). Categories live in the showroom catalog (`src/lib/showroom/catalog.ts`),
-   not in folders. Sections (`src/lib/components/sections/`) are showroom examples, not shipped.
+   not in folders. Page sections live flat in `src/lib/components/sections/<Name>.svelte`; each one
+   is a registry item named in kebab-case (`HeroSection` → `hero-section`, `FAQSection` →
+   `faq-section`), copied to `src/lib/components/sections/` and imported without an `index`:
+   `import HeroSection from '$lib/components/sections/HeroSection.svelte'`. Rule 7 applies to them.
 7. **Imports inside `components/ui/` are written for the registry**: components are copied into
    client projects by the shadcn-svelte CLI, which rewrites the `$lib/...` prefix to the client's
    aliases and keeps the rest of the path. So:
@@ -131,7 +134,8 @@ registry published at `https://guillaumegiordano.github.io/my-components/r/`. Th
 belongs to the client: no dependency on this repo, no forced updates. Only the components the
 project uses are copied, with their helpers and npm dependencies.
 
-Item names = component folders (`button`, `select`, `date-picker`…), helpers (`id`, `calendar`,
+Item names = component folders (`button`, `select`, `date-picker`…), page sections (`hero-section`,
+`faq-section`, `cookie-banner`…), helpers (`id`, `calendar`,
 `theme`, `theme-studio`, `toast`), `tokens`, palettes (`palette-<id>`) and styles (`style-<id>`). Full list:
 `https://guillaumegiordano.github.io/my-components/r/index.json`.
 

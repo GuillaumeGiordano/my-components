@@ -2,6 +2,8 @@
 // Run with: pnpm registry:build   (Node 24+ runs TypeScript natively)
 //
 // - Every folder of src/lib/components/ui/ becomes one `registry:ui` item.
+// - Every page section of src/lib/components/sections/ becomes one `registry:component` item
+//   (kebab-case name: HeroSection -> hero-section), copied to src/lib/components/sections/.
 // - Shared helpers become `registry:lib` items; tokens.css and each palette and style CSS a
 //   `registry:file` item (palette-<id>, style-<id>).
 // - npm and registry dependencies are detected from the imports, so registry.json is never edited
@@ -13,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const UI_DIR = 'src/lib/components/ui';
+const SECTIONS_DIR = 'src/lib/components/sections';
 const LOOKS = [
 	{ prefix: 'palette', dir: 'src/lib/styles/palettes', what: 'Color palette (60-30-10, light and dark)' },
 	{ prefix: 'style', dir: 'src/lib/styles/styles', what: 'Style (radii, shadows, fonts, surfaces)' }
@@ -92,7 +95,8 @@ function collect(file: string, libPath: string, own: string, deps: Set<string>, 
 		} else if (spec.startsWith('.')) {
 			target = posix.normalize(posix.join(posix.dirname(libPath), spec));
 			const ownFolder = posix.dirname(libPath);
-			if (libPath.startsWith('components/ui/') && posix.dirname(target) !== ownFolder) {
+			const copied = libPath.startsWith('components/ui/') || libPath.startsWith('components/sections/');
+			if (copied && posix.dirname(target) !== ownFolder) {
 				errors.push(`${file}: relative import "${spec}" leaves the component folder — use $lib/...`);
 				continue;
 			}
@@ -208,6 +212,41 @@ for (const folder of readdirSync(resolve(root, UI_DIR)).sort()) {
 		devDependencies: [],
 		registryDependencies: [...regDeps].sort(),
 		files: files.map((file) => ({ path: `${dir}/${file}`, type: 'registry:ui' }))
+	});
+}
+
+/** PascalCase -> kebab-case, keeping acronyms whole: FAQSection -> faq-section. */
+const kebab = (name: string) =>
+	name
+		.replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
+		.replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+		.toLowerCase();
+
+const itemNames = new Set(items.map((item) => item.name));
+for (const file of readdirSync(resolve(root, SECTIONS_DIR)).filter((f) => f.endsWith('.svelte')).sort()) {
+	const component = file.replace(/\.svelte$/, '');
+	const name = kebab(component);
+	if (itemNames.has(name)) errors.push(`${SECTIONS_DIR}/${file}: item name "${name}" is already taken`);
+
+	const deps = new Set<string>();
+	const regDeps = new Set<string>(['local:tokens']);
+	collect(`${SECTIONS_DIR}/${file}`, `components/sections/${file}`, name, deps, regDeps);
+	items.push({
+		name,
+		type: 'registry:component',
+		title: component,
+		description: `${component} page section.`,
+		categories: ['sections'],
+		dependencies: [...deps].sort(),
+		devDependencies: [],
+		registryDependencies: [...regDeps].sort(),
+		files: [
+			{
+				path: `${SECTIONS_DIR}/${file}`,
+				type: 'registry:component',
+				target: `~/${SECTIONS_DIR}/${file}`
+			}
+		]
 	});
 }
 

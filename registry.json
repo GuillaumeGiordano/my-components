@@ -3286,6 +3286,1033 @@
 					"type": "registry:ui"
 				}
 			]
+		},
+		{
+			"name": "about-section",
+			"type": "registry:component",
+			"title": "AboutSection",
+			"description": "AboutSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:button",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/AboutSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/AboutSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "about-section-v2",
+			"type": "registry:component",
+			"title": "AboutSectionV2",
+			"description": "AboutSectionV2 page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:card",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/AboutSectionV2.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/AboutSectionV2.svelte"
+				}
+			]
+		},
+		{
+			"name": "about-section-v3",
+			"type": "registry:component",
+			"title": "AboutSectionV3",
+			"description": "AboutSectionV3 page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:avatar",
+				"local:badge",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/AboutSectionV3.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/AboutSectionV3.svelte"
+				}
+			]
+		},
+		{
+			"name": "announcement-bar",
+			"type": "registry:component",
+			"title": "AnnouncementBar",
+			"description": "AnnouncementBar page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/AnnouncementBar.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/AnnouncementBar.svelte"
+				}
+			]
+		},
+		{
+			"name": "app-showcase",
+			"type": "registry:component",
+			"title": "AppShowcase",
+			"description": "AppShowcase page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/AppShowcase.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/AppShowcase.svelte"
+				}
+			]
+		},
+		{
+			"name": "bento-section",
+			"type": "registry:component",
+			"title": "BentoSection",
+			"description": "BentoSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:card",
+				"local:grid",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/BentoSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/BentoSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "blog-grid-section",
+			"type": "registry:component",
+			"title": "BlogGridSection",
+			"description": "BlogGridSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:avatar",
+				"local:badge",
+				"local:button",
+				"local:card",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/BlogGridSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/BlogGridSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "cta-banner-section",
+			"type": "registry:component",
+			"title": "CTABannerSection",
+			"description": "CTABannerSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:button",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/CTABannerSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/CTABannerSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "checklist-section",
+			"type": "registry:component",
+			"title": "ChecklistSection",
+			"description": "ChecklistSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/ChecklistSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/ChecklistSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "coming-soon-section",
+			"type": "registry:component",
+			"title": "ComingSoonSection",
+			"description": "ComingSoonSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:button",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/ComingSoonSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/ComingSoonSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "comparison-section",
+			"type": "registry:component",
+			"title": "ComparisonSection",
+			"description": "ComparisonSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:button",
+				"local:tokens",
+				"local:tooltip"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/ComparisonSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/ComparisonSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "contact-section",
+			"type": "registry:component",
+			"title": "ContactSection",
+			"description": "ContactSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:button",
+				"local:card",
+				"local:input",
+				"local:textarea",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/ContactSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/ContactSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "contact-section-v2",
+			"type": "registry:component",
+			"title": "ContactSectionV2",
+			"description": "ContactSectionV2 page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:button",
+				"local:card",
+				"local:input",
+				"local:textarea",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/ContactSectionV2.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/ContactSectionV2.svelte"
+				}
+			]
+		},
+		{
+			"name": "cookie-banner",
+			"type": "registry:component",
+			"title": "CookieBanner",
+			"description": "CookieBanner page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:button",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/CookieBanner.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/CookieBanner.svelte"
+				}
+			]
+		},
+		{
+			"name": "device-showcase",
+			"type": "registry:component",
+			"title": "DeviceShowcase",
+			"description": "DeviceShowcase page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:button",
+				"local:morph-text",
+				"local:scramble-text",
+				"local:tilt-3d",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/DeviceShowcase.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/DeviceShowcase.svelte"
+				}
+			]
+		},
+		{
+			"name": "download-section",
+			"type": "registry:component",
+			"title": "DownloadSection",
+			"description": "DownloadSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/DownloadSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/DownloadSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "ecommerce-showcase",
+			"type": "registry:component",
+			"title": "EcommerceShowcase",
+			"description": "EcommerceShowcase page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/EcommerceShowcase.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/EcommerceShowcase.svelte"
+				}
+			]
+		},
+		{
+			"name": "error404-section",
+			"type": "registry:component",
+			"title": "Error404Section",
+			"description": "Error404Section page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:button",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/Error404Section.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/Error404Section.svelte"
+				}
+			]
+		},
+		{
+			"name": "faq-section",
+			"type": "registry:component",
+			"title": "FAQSection",
+			"description": "FAQSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:collapse",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/FAQSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/FAQSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "features-section",
+			"type": "registry:component",
+			"title": "FeaturesSection",
+			"description": "FeaturesSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:card",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/FeaturesSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/FeaturesSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "gallery-section",
+			"type": "registry:component",
+			"title": "GallerySection",
+			"description": "GallerySection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:button",
+				"local:modal",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/GallerySection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/GallerySection.svelte"
+				}
+			]
+		},
+		{
+			"name": "gallery-section-v2",
+			"type": "registry:component",
+			"title": "GallerySectionV2",
+			"description": "GallerySectionV2 page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/GallerySectionV2.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/GallerySectionV2.svelte"
+				}
+			]
+		},
+		{
+			"name": "hero-section",
+			"type": "registry:component",
+			"title": "HeroSection",
+			"description": "HeroSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:button",
+				"local:highlighted-title",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/HeroSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/HeroSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "image-cards-section",
+			"type": "registry:component",
+			"title": "ImageCardsSection",
+			"description": "ImageCardsSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/ImageCardsSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/ImageCardsSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "integrations-section",
+			"type": "registry:component",
+			"title": "IntegrationsSection",
+			"description": "IntegrationsSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:button",
+				"local:card",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/IntegrationsSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/IntegrationsSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "logo-cloud-section",
+			"type": "registry:component",
+			"title": "LogoCloudSection",
+			"description": "LogoCloudSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/LogoCloudSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/LogoCloudSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "newsletter-section",
+			"type": "registry:component",
+			"title": "NewsletterSection",
+			"description": "NewsletterSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:button",
+				"local:card",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/NewsletterSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/NewsletterSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "offer-cards",
+			"type": "registry:component",
+			"title": "OfferCards",
+			"description": "OfferCards page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:button",
+				"local:tilt-3d",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/OfferCards.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/OfferCards.svelte"
+				}
+			]
+		},
+		{
+			"name": "offer-showcase",
+			"type": "registry:component",
+			"title": "OfferShowcase",
+			"description": "OfferShowcase page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/OfferShowcase.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/OfferShowcase.svelte"
+				}
+			]
+		},
+		{
+			"name": "onboarding-section",
+			"type": "registry:component",
+			"title": "OnboardingSection",
+			"description": "OnboardingSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:button",
+				"local:stepper",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/OnboardingSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/OnboardingSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "portfolio-showcase",
+			"type": "registry:component",
+			"title": "PortfolioShowcase",
+			"description": "PortfolioShowcase page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/PortfolioShowcase.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/PortfolioShowcase.svelte"
+				}
+			]
+		},
+		{
+			"name": "premium-hero-section",
+			"type": "registry:component",
+			"title": "PremiumHeroSection",
+			"description": "PremiumHeroSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/PremiumHeroSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/PremiumHeroSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "pricing-section",
+			"type": "registry:component",
+			"title": "PricingSection",
+			"description": "PricingSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:button",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/PricingSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/PricingSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "process-section",
+			"type": "registry:component",
+			"title": "ProcessSection",
+			"description": "ProcessSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:button",
+				"local:card",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/ProcessSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/ProcessSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "process-timeline-section",
+			"type": "registry:component",
+			"title": "ProcessTimelineSection",
+			"description": "ProcessTimelineSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:button",
+				"local:card",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/ProcessTimelineSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/ProcessTimelineSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "scroll-over-section",
+			"type": "registry:component",
+			"title": "ScrollOverSection",
+			"description": "ScrollOverSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/ScrollOverSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/ScrollOverSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "service-detail-section",
+			"type": "registry:component",
+			"title": "ServiceDetailSection",
+			"description": "ServiceDetailSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/ServiceDetailSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/ServiceDetailSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "split-feature-section",
+			"type": "registry:component",
+			"title": "SplitFeatureSection",
+			"description": "SplitFeatureSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:button",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/SplitFeatureSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/SplitFeatureSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "stats-section",
+			"type": "registry:component",
+			"title": "StatsSection",
+			"description": "StatsSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/StatsSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/StatsSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "team-section",
+			"type": "registry:component",
+			"title": "TeamSection",
+			"description": "TeamSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:avatar",
+				"local:badge",
+				"local:card",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/TeamSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/TeamSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "testimonials-section",
+			"type": "registry:component",
+			"title": "TestimonialsSection",
+			"description": "TestimonialsSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:avatar",
+				"local:badge",
+				"local:card",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/TestimonialsSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/TestimonialsSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "video-section",
+			"type": "registry:component",
+			"title": "VideoSection",
+			"description": "VideoSection page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:badge",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/VideoSection.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/VideoSection.svelte"
+				}
+			]
+		},
+		{
+			"name": "website-showcase",
+			"type": "registry:component",
+			"title": "WebsiteShowcase",
+			"description": "WebsiteShowcase page section.",
+			"categories": [
+				"sections"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/sections/WebsiteShowcase.svelte",
+					"type": "registry:component",
+					"target": "~/src/lib/components/sections/WebsiteShowcase.svelte"
+				}
+			]
 		}
 	]
 }
