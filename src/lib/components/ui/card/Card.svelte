@@ -30,7 +30,9 @@
 
 <style>
   .card {
-    background: var(--bg-base);
+    background: color-mix(in srgb, var(--bg-base) var(--surface-opacity), transparent);
+    backdrop-filter: var(--surface-backdrop);
+    box-shadow: var(--surface-highlight);
     border: 1px solid var(--border);
     border-radius: var(--radius-xl);
     display: flex;
@@ -42,7 +44,7 @@
 
   .card.hoverable:hover {
     border-color: var(--border-strong);
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-md), var(--surface-highlight);
   }
 
   .card-header {

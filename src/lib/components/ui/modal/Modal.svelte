@@ -133,10 +133,11 @@
      Panel — the actual visual box
   ================================================================ */
   .panel {
-    background: var(--bg-base);
+    background: color-mix(in srgb, var(--bg-base) var(--surface-opacity), transparent);
+    backdrop-filter: var(--surface-backdrop);
     border: 1px solid var(--border);
     border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-lg), var(--surface-highlight);
     display: flex;
     flex-direction: column;
     overflow: hidden;

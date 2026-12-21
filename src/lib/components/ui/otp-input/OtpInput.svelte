@@ -121,6 +121,7 @@
 		border: 2px solid var(--border);
 		border-radius: var(--radius-md);
 		background: var(--bg-base);
+		box-shadow: var(--field-inset);
 		outline: none;
 		transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 		caret-color: transparent;
@@ -128,7 +129,7 @@
 
 	.otp-box:focus {
 		border-color: var(--primary);
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent), var(--field-inset);
 	}
 
 	.otp-box--filled { border-color: var(--border-strong); }

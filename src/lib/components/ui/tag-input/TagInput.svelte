@@ -121,6 +121,7 @@
 		border: 1px solid var(--border);
 		border-radius: var(--radius-md);
 		background: var(--bg-base);
+		box-shadow: var(--field-inset);
 		cursor: text;
 		min-height: 42px;
 		align-items: center;

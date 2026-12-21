@@ -95,8 +95,9 @@
 		padding: 14px 16px;
 		border-radius: var(--radius-md);
 		border: 1px solid transparent;
-		box-shadow: var(--shadow-lg);
-		background: var(--bg-base);
+		box-shadow: var(--shadow-lg), var(--surface-highlight);
+		background: color-mix(in srgb, var(--bg-base) var(--surface-opacity), transparent);
+		backdrop-filter: var(--surface-backdrop);
 		pointer-events: all;
 		animation: toast-in 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 	}

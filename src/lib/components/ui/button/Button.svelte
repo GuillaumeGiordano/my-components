@@ -97,6 +97,7 @@
     font-family: var(--font-sans);
     font-weight: 500;
     border: 1px solid transparent;
+    box-shadow: var(--control-depth);
     border-radius: var(--radius-md);
     cursor: pointer;
     text-decoration: none;
@@ -159,7 +160,7 @@
   .btn-primary:hover:not(:disabled) {
     background: var(--primary-hover);
     border-color: var(--primary-hover);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2), var(--control-depth);
   }
 
   .btn-secondary {
@@ -199,7 +200,7 @@
   .btn-danger:hover:not(:disabled) {
     background: var(--danger-hover);
     border-color: var(--danger-hover);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2), var(--control-depth);
   }
 
   /* ---- Loading spinner ---- */

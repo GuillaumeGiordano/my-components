@@ -62,7 +62,7 @@
   --primary-text: var(--primary);
 
   /* -------------------------------------------------------------------
-     COULEURS — SECONDAIRE (le « 30 % » : sections contrastées)
+     COLORS — SECONDARY (the "30 %": contrasted sections)
      ------------------------------------------------------------------- */
   --secondary: #0f172a;
   --secondary-fg: #f8fafc;
@@ -76,6 +76,19 @@
   --footer-text-subtle: #475569;
   --footer-border: #1e293b;
   --footer-brand: #ffffff;
+
+  /* -------------------------------------------------------------------
+     SURFACES — the material of cards, panels, menus, bars and fields.
+     Styles (glass, neumorphism, clay…) override these tokens; the defaults
+     keep the flat look, so on their own they change nothing.
+     Shadows default to "0 0 #0000" (invisible) rather than "none" so they can
+     be appended to another shadow: box-shadow: var(--shadow-lg), var(--surface-highlight).
+     ------------------------------------------------------------------- */
+  --surface-opacity: 100%; /* background opacity of panels and bars (glass: ~60%) */
+  --surface-backdrop: none; /* backdrop-filter of panels and bars (glass: blur) */
+  --surface-highlight: 0 0 #0000; /* extra shadow on panels (glass light edge…) */
+  --field-inset: 0 0 #0000; /* inner shadow of fields (neumorphism: pressed in) */
+  --control-depth: 0 0 #0000; /* extra shadow on buttons (clay, skeuo…) */
 
   /* -------------------------------------------------------------------
      FORME

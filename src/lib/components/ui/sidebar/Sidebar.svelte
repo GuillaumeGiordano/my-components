@@ -129,7 +129,9 @@
     flex-direction: column;
     width: 220px;
     flex-shrink: 0;
-    background: var(--bg-subtle);
+    background: color-mix(in srgb, var(--bg-subtle) var(--surface-opacity), transparent);
+    backdrop-filter: var(--surface-backdrop);
+    box-shadow: var(--surface-highlight);
     border-right: 1px solid var(--border);
     transition:
       width var(--transition-base),

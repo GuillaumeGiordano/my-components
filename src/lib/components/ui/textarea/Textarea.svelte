@@ -133,6 +133,7 @@
 		font-family: var(--font-sans);
 		color: var(--text-base);
 		background: var(--bg-base);
+		box-shadow: var(--field-inset);
 		border: 1px solid var(--border);
 		border-radius: var(--radius-md);
 		outline: none;
@@ -149,7 +150,7 @@
 
 	.textarea:focus {
 		border-color: var(--primary);
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent), var(--field-inset);
 	}
 
 	.textarea:disabled {
@@ -169,7 +170,7 @@
 
 	.has-error .textarea:focus {
 		border-color: var(--danger);
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 20%, transparent);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 20%, transparent), var(--field-inset);
 	}
 
 	.error-msg {
