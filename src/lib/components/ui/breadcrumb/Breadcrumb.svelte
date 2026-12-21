@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { ChevronRight, Home } from '@lucide/svelte';
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 
 	type BreadcrumbItem = {
 		label: string;
+		/** Final URL, already resolved by the app (e.g. with `resolve()` from `$app/paths`). */
 		href?: string;
 	};
 
@@ -33,7 +34,7 @@
 	<ol class="breadcrumb">
 		{#if showHome}
 			<li class="crumb">
-				<a href="{base}/" class="crumb-link crumb-home" aria-label="Accueil">
+				<a href={resolve('/')} class="crumb-link crumb-home" aria-label="Accueil">
 					<Home size={14} />
 				</a>
 				<ChevronRight size={14} class="separator" aria-hidden="true" />
@@ -46,7 +47,7 @@
 				{#if isLast || !item.href}
 					<span class="crumb-current">{item.label}</span>
 				{:else}
-					<a href="{base}{item.href}" class="crumb-link">{item.label}</a>
+					<a href={item.href} class="crumb-link">{item.label}</a>
 					<ChevronRight size={14} class="separator" aria-hidden="true" />
 				{/if}
 			</li>

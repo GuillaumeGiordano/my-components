@@ -3,7 +3,7 @@
   import { Menu, X, ChevronDown } from "@lucide/svelte";
   import { slide, fly, fade } from "svelte/transition";
   import { cubicOut } from "svelte/easing";
-  import { browser } from "$app/environment";
+  import { BROWSER as browser } from "esm-env";
   import { page } from "$app/state";
 
   export type NavSubItem = {

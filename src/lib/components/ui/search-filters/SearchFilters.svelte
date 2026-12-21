@@ -77,7 +77,7 @@
 
     if (urlDriven) {
       // Construire les nouveaux params en partant des params actuels (préserve perPage)
-      const params = new URLSearchParams(page.url.searchParams);
+      const params = new URLSearchParams(page.url.search);
       for (const [key, val] of Object.entries(values)) {
         if (Array.isArray(val)) {
           params.delete(key);

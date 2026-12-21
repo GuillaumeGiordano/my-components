@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Component } from "svelte";
   import { Menu, X } from "@lucide/svelte";
-  import { browser } from "$app/environment";
+  import { BROWSER as browser } from "esm-env";
   import { fade } from "svelte/transition";
   import { goto } from "$app/navigation";
 
