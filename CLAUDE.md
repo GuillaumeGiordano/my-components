@@ -189,7 +189,7 @@ html {
 The `html` rule is required: `tokens.css` only defines variables, so without it the page
 background ignores the theme and dark mode. **The look = one palette × one style**: change either
 by adding its item and changing its import line (palette first, then style). Any palette goes with
-any style. Palettes: `ocean`, `amethyst`, `marble`, `ember`, `crimson`, `gilded`, `blossom`, `graphite`, `olive`. Styles: `default`, `minimal`, `maximal`, `neumorphism`, `claymorphism`, `skeuomorphism`, `glassmorphism`,
+any style. Palettes: `ocean`, `amethyst`, `marble`, `ember`, `crimson`, `gilded`, `blossom`, `graphite`, `olive`, `patina`. Styles: `default`, `minimal`, `maximal`, `neumorphism`, `claymorphism`, `skeuomorphism`, `glassmorphism`,
 `liquid-glass`, `spatial`.
 The `liquid-glass` style refracts only with `<LiquidGlassFilter />` mounted in the root layout.
 

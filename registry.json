@@ -305,6 +305,27 @@
 			]
 		},
 		{
+			"name": "palette-patina",
+			"type": "registry:file",
+			"title": "Palette: patina",
+			"description": "Color palette (60-30-10, light and dark) \"patina\": import it after tokens.css.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/palettes/patina.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/palettes/patina.css"
+				}
+			]
+		},
+		{
 			"name": "style-claymorphism",
 			"type": "registry:file",
 			"title": "Style: claymorphism",
