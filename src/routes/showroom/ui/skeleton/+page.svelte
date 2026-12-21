@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import Skeleton from '$lib/components/ui/Skeleton.svelte';
+  import Skeleton from '$lib/components/ui/skeleton/Skeleton.svelte';
 </script>
 
 <svelte:head><title>Skeleton — UI — My Components</title></svelte:head>

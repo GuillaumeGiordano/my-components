@@ -1,6 +1,6 @@
 <script lang="ts">
 	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
-	import Button from '$lib/components/buttons/Button.svelte';
+	import Button from '$lib/components/ui/button/Button.svelte';
 	import { Mail, ArrowRight, Trash2, Plus, Download } from '@lucide/svelte';
 	import '$lib/showroom/demo-page.css';
 </script>

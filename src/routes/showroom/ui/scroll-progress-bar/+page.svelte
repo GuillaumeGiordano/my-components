@@ -1,6 +1,6 @@
 <script lang="ts">
   import "$lib/showroom/demo-page.css";
-  import ScrollProgressBar from "$lib/components/ui/ScrollProgressBar.svelte";
+  import ScrollProgressBar from "$lib/components/ui/scroll-progress-bar/ScrollProgressBar.svelte";
 
   const blocks = Array.from({ length: 6 }, (_, i) => i + 1);
 </script>

@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import TextReveal from '$lib/components/ui/TextReveal.svelte';
+  import TextReveal from '$lib/components/ui/text-reveal/TextReveal.svelte';
 </script>
 
 <svelte:head><title>Text Reveal — UI</title></svelte:head>

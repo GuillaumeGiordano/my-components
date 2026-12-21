@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import Spotlight from '$lib/components/ui/Spotlight.svelte';
+  import Spotlight from '$lib/components/ui/spotlight/Spotlight.svelte';
 </script>
 
 <svelte:head><title>Spotlight — UI — My Components</title></svelte:head>

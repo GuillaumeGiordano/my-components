@@ -1,7 +1,7 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import StickyStory from '$lib/components/ui/StickyStory.svelte';
-  import type { StorySlide } from '$lib/components/ui/StickyStory.svelte';
+  import StickyStory from '$lib/components/ui/sticky-story/StickyStory.svelte';
+  import type { StorySlide } from '$lib/components/ui/sticky-story/StickyStory.svelte';
 
   const slides: StorySlide[] = [
     {

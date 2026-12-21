@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import CountUp from '$lib/components/ui/CountUp.svelte';
+  import CountUp from '$lib/components/ui/count-up/CountUp.svelte';
 </script>
 <svelte:head><title>Count Up</title></svelte:head>
 <div class="page">

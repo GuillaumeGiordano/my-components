@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import Badge from "$lib/components/ui/Badge.svelte";
+  import Badge from "$lib/components/ui/badge/Badge.svelte";
 
   let {
     id,

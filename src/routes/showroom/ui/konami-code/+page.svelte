@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import KonamiCode from '$lib/components/ui/KonamiCode.svelte';
+  import KonamiCode from '$lib/components/ui/konami-code/KonamiCode.svelte';
 
   let activated = $state(false);
   let progress  = $state(0);

@@ -1,7 +1,7 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
   import { toast } from '$lib/stores/toast.svelte';
-  import Button from '$lib/components/buttons/Button.svelte';
+  import Button from '$lib/components/ui/button/Button.svelte';
 </script>
 
 <svelte:head>

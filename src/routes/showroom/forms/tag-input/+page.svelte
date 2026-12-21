@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import TagInput from '$lib/components/forms/TagInput.svelte';
+  import TagInput from '$lib/components/ui/tag-input/TagInput.svelte';
 
   let skills  = $state(['Svelte', 'TypeScript']);
   let topics  = $state<string[]>([]);

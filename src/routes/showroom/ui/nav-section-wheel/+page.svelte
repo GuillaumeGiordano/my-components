@@ -1,6 +1,6 @@
 <script lang="ts">
   import "$lib/showroom/demo-page.css";
-  import NavSectionWheel from "$lib/components/ui/NavSectionWheel.svelte";
+  import NavSectionWheel from "$lib/components/ui/nav-section-wheel/NavSectionWheel.svelte";
   import { Home, BarChart2, Users, Mail, FileText, Settings } from "@lucide/svelte";
 
   const demoParts = [

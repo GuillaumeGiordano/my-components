@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { theme } from "$lib/theme.svelte";
-  import Toaster from "$lib/components/ui/Toaster.svelte";
+  import Toaster from "$lib/components/ui/toaster/Toaster.svelte";
 
   import "../app.css";
 

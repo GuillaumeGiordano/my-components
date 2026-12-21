@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import SandBackground from '$lib/components/backgrounds/SandBackground.svelte';
+  import SandBackground from '$lib/components/ui/sand-background/SandBackground.svelte';
 </script>
 <svelte:head><title>Sand Background</title></svelte:head>
 <div class="page">

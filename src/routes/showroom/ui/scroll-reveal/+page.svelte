@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import ScrollReveal from '$lib/components/ui/ScrollReveal.svelte';
+  import ScrollReveal from '$lib/components/ui/scroll-reveal/ScrollReveal.svelte';
 </script>
 
 <svelte:head><title>Scroll Reveal — UI</title></svelte:head>

@@ -4,11 +4,11 @@
   import { categories } from "$lib/showroom/catalog";
   import { theme, THEMES } from "$lib/theme.svelte";
   import { themeStudio } from "$lib/themes/studio.svelte";
-  import ThemeToggle from "$lib/components/ui/ThemeToggle.svelte";
-  import ThemePicker from "$lib/components/ui/ThemePicker.svelte";
-  import Toaster from "$lib/components/ui/Toaster.svelte";
-  import Sidebar from "$lib/components/layout/Sidebar.svelte";
-  import SidebarItem from "$lib/components/ui/SidebarItem.svelte";
+  import ThemeToggle from "$lib/components/ui/theme-toggle/ThemeToggle.svelte";
+  import ThemePicker from "$lib/components/ui/theme-picker/ThemePicker.svelte";
+  import Toaster from "$lib/components/ui/toaster/Toaster.svelte";
+  import Sidebar from "$lib/components/ui/sidebar/Sidebar.svelte";
+  import SidebarItem from "$lib/components/ui/sidebar/SidebarItem.svelte";
   import LogoGG from "$lib/showroom/LogoGG.svelte";
   import {
     FileText,

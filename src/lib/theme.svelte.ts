@@ -8,7 +8,7 @@
 // showroom), see ./themes/studio.svelte.ts — it is opt-in and not needed by apps.
 
 // Re-export the catalog so existing imports (`import { THEMES } from …`) keep working.
-export { THEMES, COLOR_THEMES } from './themes/catalog';
+export { THEMES, COLOR_THEMES } from './themes/catalog.js';
 export type {
   Theme,
   ColorTheme,
@@ -19,7 +19,7 @@ export type {
   TransitionVariant,
   TextureVariant,
   TrackingVariant,
-} from './themes/catalog';
+} from './themes/catalog.js';
 
 function createTheme() {
   let mode = $state<'light' | 'dark'>('light');

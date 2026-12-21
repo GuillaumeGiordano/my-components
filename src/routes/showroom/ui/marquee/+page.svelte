@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import Marquee from '$lib/components/ui/Marquee.svelte';
+  import Marquee from '$lib/components/ui/marquee/Marquee.svelte';
 </script>
 <svelte:head><title>Marquee</title></svelte:head>
 <div class="page">

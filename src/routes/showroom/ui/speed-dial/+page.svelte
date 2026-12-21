@@ -1,6 +1,6 @@
 <script lang="ts">
   import "$lib/showroom/demo-page.css";
-  import SpeedDial from "$lib/components/ui/SpeedDial.svelte";
+  import SpeedDial from "$lib/components/ui/speed-dial/SpeedDial.svelte";
   import { theme } from "$lib/theme.svelte";
   import {
     Settings,

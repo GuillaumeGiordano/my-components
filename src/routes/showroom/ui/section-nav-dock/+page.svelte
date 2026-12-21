@@ -1,7 +1,7 @@
 <script lang="ts">
   import "$lib/showroom/demo-page.css";
-  import SectionNavDock from "$lib/components/ui/SectionNavDock.svelte";
-  import FloatingGroup from "$lib/components/layout/FloatingGroup.svelte";
+  import SectionNavDock from "$lib/components/ui/section-nav-dock/SectionNavDock.svelte";
+  import FloatingGroup from "$lib/components/ui/floating-group/FloatingGroup.svelte";
   import { Home, CalendarCheck, FileText, Sparkles, HelpCircle, Mail } from "@lucide/svelte";
 
   const sections = [

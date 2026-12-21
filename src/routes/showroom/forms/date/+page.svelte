@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
-	import DatePicker from '$lib/components/forms/DatePicker.svelte';
-	import DateRangePicker from '$lib/components/forms/DateRangePicker.svelte';
+	import DatePicker from '$lib/components/ui/date-picker/DatePicker.svelte';
+	import DateRangePicker from '$lib/components/ui/date-range-picker/DateRangePicker.svelte';
 	import '$lib/showroom/demo-page.css';
 
 	let singleVal   = $state('');

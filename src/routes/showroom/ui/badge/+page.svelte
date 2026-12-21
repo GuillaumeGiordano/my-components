@@ -1,11 +1,11 @@
 <script lang="ts">
   import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
-  import Modal from "$lib/components/ui/Modal.svelte";
-  import Button from "$lib/components/buttons/Button.svelte";
+  import Modal from "$lib/components/ui/modal/Modal.svelte";
+  import Button from "$lib/components/ui/button/Button.svelte";
   import { Trash2 } from "@lucide/svelte";
   import "$lib/showroom/demo-page.css";
-  import Avatar from "$lib/components/ui/Avatar.svelte";
-  import Badge from "$lib/components/ui/Badge.svelte";
+  import Avatar from "$lib/components/ui/avatar/Avatar.svelte";
+  import Badge from "$lib/components/ui/badge/Badge.svelte";
 </script>
 
 <svelte:head><title>Modal — UI — My Components</title></svelte:head>

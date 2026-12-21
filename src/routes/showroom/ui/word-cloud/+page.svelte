@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import WordCloud from '$lib/components/ui/WordCloud.svelte';
+  import WordCloud from '$lib/components/ui/word-cloud/WordCloud.svelte';
 
   const techWords = [
     { text: 'Svelte',       weight: 95 },

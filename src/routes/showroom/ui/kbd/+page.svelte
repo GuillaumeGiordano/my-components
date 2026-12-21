@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import Kbd from '$lib/components/ui/Kbd.svelte';
+  import Kbd from '$lib/components/ui/kbd/Kbd.svelte';
 </script>
 
 <svelte:head><title>Kbd — UI — My Components</title></svelte:head>

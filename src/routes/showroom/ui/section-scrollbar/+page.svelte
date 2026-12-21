@@ -1,6 +1,6 @@
 <script lang="ts">
   import "$lib/showroom/demo-page.css";
-  import SectionScrollbar from "$lib/components/ui/SectionScrollbar.svelte";
+  import SectionScrollbar from "$lib/components/ui/section-scrollbar/SectionScrollbar.svelte";
 
   const demoParts = [
     { id: 's-a', h: 'Section A', t: 'Faites défiler — le curseur se déplace et le point actif change.' },

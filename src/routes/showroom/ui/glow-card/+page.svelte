@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import GlowCard from '$lib/components/ui/GlowCard.svelte';
+  import GlowCard from '$lib/components/ui/glow-card/GlowCard.svelte';
   import { Star, Zap, Shield, TrendingUp } from '@lucide/svelte';
 </script>
 

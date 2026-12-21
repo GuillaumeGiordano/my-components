@@ -1,6 +1,6 @@
 <script lang="ts">
   import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
-  import Tabs from '$lib/components/ui/Tabs.svelte';
+  import Tabs from '$lib/components/ui/tabs/Tabs.svelte';
   import '$lib/showroom/demo-page.css';
 
   const settingsTabs = [

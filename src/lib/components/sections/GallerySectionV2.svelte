@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
-  import Badge from "$lib/components/ui/Badge.svelte";
+  import Badge from "$lib/components/ui/badge/Badge.svelte";
   import { ChevronLeft, ChevronRight, X, ZoomIn } from "@lucide/svelte";
 
   let {

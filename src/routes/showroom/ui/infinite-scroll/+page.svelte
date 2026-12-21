@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import InfiniteScroll from '$lib/components/ui/InfiniteScroll.svelte';
+  import InfiniteScroll from '$lib/components/ui/infinite-scroll/InfiniteScroll.svelte';
 
   type Item = { id: number; title: string; subtitle: string };
 

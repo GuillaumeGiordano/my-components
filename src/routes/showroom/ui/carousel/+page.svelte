@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Carousel from "$lib/components/ui/Carousel.svelte";
+  import Carousel from "$lib/components/ui/carousel/Carousel.svelte";
 
   const colorSlides = [
     { bg: "linear-gradient(135deg, #2563eb, #7c3aed)", label: "Slide 1 — Bleu → Violet" },

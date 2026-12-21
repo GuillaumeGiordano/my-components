@@ -1,6 +1,6 @@
 <script lang="ts">
 	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
-	import Switch from '$lib/components/forms/Switch.svelte';
+	import Switch from '$lib/components/ui/switch/Switch.svelte';
 	import '$lib/showroom/demo-page.css';
 
 	let notifications = $state(true);

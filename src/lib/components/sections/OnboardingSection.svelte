@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Component, Snippet } from "svelte";
-  import Button from "$lib/components/buttons/Button.svelte";
-  import Stepper from "$lib/components/ui/Stepper.svelte";
+  import Button from "$lib/components/ui/button/Button.svelte";
+  import Stepper from "$lib/components/ui/stepper/Stepper.svelte";
 
   type OnboardingStep = {
     label: string;

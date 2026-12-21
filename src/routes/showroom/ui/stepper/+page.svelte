@@ -1,7 +1,7 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import Stepper from '$lib/components/ui/Stepper.svelte';
-  import Button from '$lib/components/buttons/Button.svelte';
+  import Stepper from '$lib/components/ui/stepper/Stepper.svelte';
+  import Button from '$lib/components/ui/button/Button.svelte';
   import { User, CreditCard, CheckCircle } from '@lucide/svelte';
 
   let step = $state(1);

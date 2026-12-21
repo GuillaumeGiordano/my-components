@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import SnowBackground from '$lib/components/backgrounds/SnowBackground.svelte';
+  import SnowBackground from '$lib/components/ui/snow-background/SnowBackground.svelte';
 </script>
 <svelte:head><title>Snow Background</title></svelte:head>
 <div class="page">

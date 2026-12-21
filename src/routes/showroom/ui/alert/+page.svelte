@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import Alert from '$lib/components/ui/Alert.svelte';
+  import Alert from '$lib/components/ui/alert/Alert.svelte';
   import { Rocket } from '@lucide/svelte';
 
   let showDismissed = $state(false);

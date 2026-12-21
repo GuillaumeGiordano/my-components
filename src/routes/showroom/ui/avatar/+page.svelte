@@ -1,9 +1,9 @@
 <script lang="ts">
   import "$lib/showroom/demo-page.css";
-  import Avatar from "$lib/components/ui/Avatar.svelte";
-  import Card from "$lib/components/ui/Card.svelte";
-  import Badge from "$lib/components/ui/Badge.svelte";
-  import Button from "$lib/components/buttons/Button.svelte";
+  import Avatar from "$lib/components/ui/avatar/Avatar.svelte";
+  import Card from "$lib/components/ui/card/Card.svelte";
+  import Badge from "$lib/components/ui/badge/Badge.svelte";
+  import Button from "$lib/components/ui/button/Button.svelte";
   import { MapPin, Link } from "@lucide/svelte";
 
   type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";

@@ -1,7 +1,7 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
   import CookieBanner from '$lib/components/sections/CookieBanner.svelte';
-  import Button from '$lib/components/buttons/Button.svelte';
+  import Button from '$lib/components/ui/button/Button.svelte';
 
   let showBanner  = $state(false);
   let showLeft    = $state(false);

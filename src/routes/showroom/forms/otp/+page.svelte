@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import OtpInput from '$lib/components/forms/OtpInput.svelte';
+  import OtpInput from '$lib/components/ui/otp-input/OtpInput.svelte';
 
   let code4 = $state('');
   let code6 = $state('');

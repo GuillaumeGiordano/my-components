@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Badge from "$lib/components/ui/Badge.svelte";
+  import Badge from "$lib/components/ui/badge/Badge.svelte";
   import { ArrowRight } from "@lucide/svelte";
 
   let {

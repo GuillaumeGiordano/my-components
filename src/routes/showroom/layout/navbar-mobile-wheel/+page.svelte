@@ -1,8 +1,8 @@
 <script lang="ts">
   import "$lib/showroom/demo-page.css";
-  import NavbarMobileWheel from "$lib/components/layout/NavbarMobileWheel.svelte";
+  import NavbarMobileWheel from "$lib/components/ui/navbar-mobile-wheel/NavbarMobileWheel.svelte";
   import { Home, BarChart2, Users, Settings, Mail, FileText } from "@lucide/svelte";
-  import FloatingGroup from "$lib/components/layout/FloatingGroup.svelte";
+  import FloatingGroup from "$lib/components/ui/floating-group/FloatingGroup.svelte";
 </script>
 
 <svelte:head>

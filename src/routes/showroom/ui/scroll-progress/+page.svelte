@@ -1,7 +1,7 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import ScrollProgress from '$lib/components/ui/ScrollProgress.svelte';
-  import type { ProgressSection } from '$lib/components/ui/ScrollProgress.svelte';
+  import ScrollProgress from '$lib/components/ui/scroll-progress/ScrollProgress.svelte';
+  import type { ProgressSection } from '$lib/components/ui/scroll-progress/ScrollProgress.svelte';
 
   const sections: ProgressSection[] = [
     { id: 'intro',      label: 'Introduction' },

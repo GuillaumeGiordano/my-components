@@ -5,13 +5,25 @@
 1. **Always use library components.** Never use raw `<input>`, `<select>`, `<textarea>`, `<button>` when a library component exists.
 2. **Before assuming a component supports a prop, snippet or slot — read its source file.** Do not invent props.
 3. **CSS variables use the library naming, not a `--color-*` prefix.** See the token table below.
-4. **When in doubt about a component's API, read `src/lib/components/<category>/<Name>.svelte`.**
+4. **When in doubt about a component's API, read `src/lib/components/ui/<name>/<Name>.svelte`.**
 5. **Text typed into a field uses `font-size: var(--field-font-size)`, never a fixed size under 16px.**
    iOS zooms into any field whose text is under 16px as soon as it is touched, and the page stays
    zoomed: it looks wider than the phone, cut on the right. `--field-font-size` is 14px, and 16px on
    touch screens (`@media (pointer: coarse)` in `tokens.css`). Applies to every `<input>` the user
    types into (text, search, email, number…), `<select>` and `<textarea>` — not to labels, hints,
    checkboxes, radios or hidden inputs.
+6. **Component layout is flat, one folder per component: `src/lib/components/ui/<kebab-name>/`**
+   holding `<Name>.svelte` and an `index.ts` (closely related parts share a folder, e.g. `grid/`
+   holds Grid and GridItem). Categories live in the showroom catalog (`src/lib/showroom/catalog.ts`),
+   not in folders. Sections (`src/lib/components/sections/`) are showroom examples, not shipped.
+7. **Imports inside `components/ui/` are written for the registry**: components are copied into
+   client projects by the shadcn-svelte CLI, which rewrites the `$lib/...` prefix to the client's
+   aliases and keeps the rest of the path. So:
+   - import another component or helper through `$lib/...`, never a relative path to another folder
+     (`./` is fine inside the same folder);
+   - always write the file extension: `$lib/utils/id.js`, `$lib/theme.svelte.js`,
+     `$lib/components/ui/button/Button.svelte`. SvelteKit 3 `#lib` aliases are Node subpath
+     imports and do not guess extensions or `index` files.
 
 ---
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
-	import FileInput from '$lib/components/forms/FileInput.svelte';
+	import FileInput from '$lib/components/ui/file-input/FileInput.svelte';
 	import '$lib/showroom/demo-page.css';
 </script>
 

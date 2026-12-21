@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
-	import Tooltip from '$lib/components/ui/Tooltip.svelte';
-	import Button from '$lib/components/buttons/Button.svelte';
+	import Tooltip from '$lib/components/ui/tooltip/Tooltip.svelte';
+	import Button from '$lib/components/ui/button/Button.svelte';
 	import { Info, Settings, Trash2, Copy } from '@lucide/svelte';
 	import '$lib/showroom/demo-page.css';
 </script>
