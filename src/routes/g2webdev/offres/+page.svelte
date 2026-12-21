@@ -1,9 +1,9 @@
 <script lang="ts">
   import ServiceDetailSection from "$lib/components/sections/ServiceDetailSection.svelte";
-  import WebsiteShowcase from "$lib/components/ui/WebsiteShowcase.svelte";
-  import PortfolioShowcase from "$lib/components/ui/PortfolioShowcase.svelte";
-  import EcommerceShowcase from "$lib/components/ui/EcommerceShowcase.svelte";
-  import AppShowcase from "$lib/components/ui/AppShowcase.svelte";
+  import WebsiteShowcase from "$lib/components/sections/WebsiteShowcase.svelte";
+  import PortfolioShowcase from "$lib/components/sections/PortfolioShowcase.svelte";
+  import EcommerceShowcase from "$lib/components/sections/EcommerceShowcase.svelte";
+  import AppShowcase from "$lib/components/sections/AppShowcase.svelte";
   import { Monitor, Image, ShoppingCart, AppWindow } from "@lucide/svelte";
 </script>
 

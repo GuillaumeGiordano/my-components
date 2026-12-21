@@ -1,7 +1,7 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
   import SectionNavRail from "$lib/components/ui/SectionNavRail.svelte";
-  import FloatingGroup from "$lib/FloatingGroup.svelte";
+  import FloatingGroup from "$lib/components/layout/FloatingGroup.svelte";
   import { Home, User, FolderGit2, Mail } from "@lucide/svelte";
 
   const sections = [

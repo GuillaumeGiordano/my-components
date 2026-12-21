@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import DragSort from '$lib/components/ui/DragSort.svelte';
   import { GripVertical } from '@lucide/svelte';
 

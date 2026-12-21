@@ -1,5 +1,5 @@
 <script lang="ts">
-  import BubbleBackground from "$lib/components/ui/BubbleBackground.svelte";
+  import BubbleBackground from "$lib/components/backgrounds/BubbleBackground.svelte";
 </script>
 
 <svelte:head><title>Bubble Background — UI — My Components</title></svelte:head>

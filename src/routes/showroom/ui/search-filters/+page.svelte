@@ -1,5 +1,5 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
   import SearchFilters from "$lib/components/ui/SearchFilters.svelte";
   import Pagination    from "$lib/components/ui/Pagination.svelte";
   import FormInput     from "$lib/components/forms/Input.svelte";

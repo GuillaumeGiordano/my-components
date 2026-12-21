@@ -1,6 +1,6 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
-  import NoiseBackground from '$lib/components/ui/NoiseBackground.svelte';
+  import '$lib/showroom/demo-page.css';
+  import NoiseBackground from '$lib/components/backgrounds/NoiseBackground.svelte';
 </script>
 
 <svelte:head><title>Noise Background — UI — My Components</title></svelte:head>

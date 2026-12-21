@@ -1,7 +1,7 @@
 <script lang="ts">
-  import ComponentPreview from '$lib/ComponentPreview.svelte';
+  import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
   import Tabs from '$lib/components/ui/Tabs.svelte';
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
 
   const settingsTabs = [
     { id: 'general', label: 'Général' },

@@ -1,9 +1,9 @@
 <script lang="ts">
-  import ComponentPreview from "$lib/ComponentPreview.svelte";
+  import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
   import ButtonAction from "$lib/components/ui/ButtonAction.svelte";
   import ButtonActionItem from "$lib/components/ui/ButtonActionItem.svelte";
   import { Edit, Trash2, Copy, Download, Share2, MoreHorizontal } from "@lucide/svelte";
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
 </script>
 
 <svelte:head><title>ButtonAction — UI — My Components</title></svelte:head>

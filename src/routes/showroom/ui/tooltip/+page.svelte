@@ -1,9 +1,9 @@
 <script lang="ts">
-	import ComponentPreview from '$lib/ComponentPreview.svelte';
+	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
 	import Tooltip from '$lib/components/ui/Tooltip.svelte';
 	import Button from '$lib/components/buttons/Button.svelte';
 	import { Info, Settings, Trash2, Copy } from '@lucide/svelte';
-	import '$lib/styles/demo-page.css';
+	import '$lib/showroom/demo-page.css';
 </script>
 
 <svelte:head><title>Tooltip — UI — My Components</title></svelte:head>

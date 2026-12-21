@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import ScrollProgress from '$lib/components/ui/ScrollProgress.svelte';
   import type { ProgressSection } from '$lib/components/ui/ScrollProgress.svelte';
 

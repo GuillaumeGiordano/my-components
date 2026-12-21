@@ -1,5 +1,5 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
   import Avatar from "$lib/components/ui/Avatar.svelte";
   import Card from "$lib/components/ui/Card.svelte";
   import Badge from "$lib/components/ui/Badge.svelte";

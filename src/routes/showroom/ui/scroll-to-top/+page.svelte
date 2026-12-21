@@ -1,7 +1,7 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
   import ScrollToTop from "$lib/components/ui/ScrollToTop.svelte";
-  import FloatingGroup from "$lib/FloatingGroup.svelte";
+  import FloatingGroup from "$lib/components/layout/FloatingGroup.svelte";
 </script>
 
 <svelte:head>

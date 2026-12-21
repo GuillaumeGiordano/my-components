@@ -1,7 +1,7 @@
 <script lang="ts">
   import TeamSection from '$lib/components/sections/TeamSection.svelte';
   import { Code2, Link2, X } from '@lucide/svelte';
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
 </script>
 
 <svelte:head>

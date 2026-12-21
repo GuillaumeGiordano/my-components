@@ -1,6 +1,6 @@
 <script lang="ts">
   import PricingSection from '$lib/components/sections/PricingSection.svelte';
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
 </script>
 
 <svelte:head>

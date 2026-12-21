@@ -1,10 +1,10 @@
 <script lang="ts">
-	import ComponentPreview from '$lib/ComponentPreview.svelte';
+	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
 	import Select from '$lib/components/forms/Select.svelte';
 	import SelectMulti from '$lib/components/forms/SelectMulti.svelte';
 	import SelectSearch from '$lib/components/forms/SelectSearch.svelte';
 	import SelectSearchMulti from '$lib/components/forms/SelectSearchMulti.svelte';
-	import '$lib/styles/demo-page.css';
+	import '$lib/showroom/demo-page.css';
 
 	const countries = [
 		{ value: 'fr', label: 'France' },

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
   import ChecklistSection from "$lib/components/sections/ChecklistSection.svelte";
 
   const items = [

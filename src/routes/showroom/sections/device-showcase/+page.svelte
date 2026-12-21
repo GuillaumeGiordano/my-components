@@ -1,6 +1,6 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
-  import DeviceShowcase from "$lib/components/ui/DeviceShowcase.svelte";
+  import "$lib/showroom/demo-page.css";
+  import DeviceShowcase from "$lib/components/sections/DeviceShowcase.svelte";
 
   const offers = [
     { label: "Site vitrine", price: 1200, accent: "var(--primary)" },

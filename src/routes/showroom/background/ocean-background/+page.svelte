@@ -1,6 +1,6 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
-  import OceanBackground from '$lib/components/ui/OceanBackground.svelte';
+  import '$lib/showroom/demo-page.css';
+  import OceanBackground from '$lib/components/backgrounds/OceanBackground.svelte';
 </script>
 
 <svelte:head><title>Ocean Background — UI — My Components</title></svelte:head>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import GradientBackground from "$lib/components/ui/GradientBackground.svelte";
+  import GradientBackground from "$lib/components/backgrounds/GradientBackground.svelte";
 </script>
 
 <svelte:head><title>Gradient Background — UI — My Components</title></svelte:head>

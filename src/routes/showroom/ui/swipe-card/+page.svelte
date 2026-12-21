@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import SwipeCard from '$lib/components/ui/SwipeCard.svelte';
 
   type Fact = { emoji: string; title: string; body: string; color: string };

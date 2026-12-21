@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import Rating from '$lib/components/ui/Rating.svelte';
 
   let note = $state(0);

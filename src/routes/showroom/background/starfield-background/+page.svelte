@@ -1,6 +1,6 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
-  import StarfieldBackground from '$lib/components/ui/StarfieldBackground.svelte';
+  import '$lib/showroom/demo-page.css';
+  import StarfieldBackground from '$lib/components/backgrounds/StarfieldBackground.svelte';
 </script>
 
 <svelte:head><title>Starfield Background — UI — My Components</title></svelte:head>

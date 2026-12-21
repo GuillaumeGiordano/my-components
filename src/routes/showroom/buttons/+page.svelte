@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { categories } from '$lib/registry';
+	import { categories } from '$lib/showroom/catalog';
 
 	const category = categories.find((c) => c.slug === 'buttons');
 </script>

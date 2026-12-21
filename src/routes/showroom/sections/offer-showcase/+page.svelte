@@ -1,6 +1,6 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
-  import OfferShowcase from "$lib/components/ui/OfferShowcase.svelte";
+  import "$lib/showroom/demo-page.css";
+  import OfferShowcase from "$lib/components/sections/OfferShowcase.svelte";
   import { Monitor, Image, ShoppingCart, AppWindow } from "@lucide/svelte";
 
   const offers = [

@@ -1,7 +1,7 @@
 <script lang="ts">
   import CTABannerSection from "$lib/components/sections/CTABannerSection.svelte";
-  import GradientBackground from "$lib/components/ui/GradientBackground.svelte";
-  import "$lib/styles/demo-page.css";
+  import GradientBackground from "$lib/components/backgrounds/GradientBackground.svelte";
+  import "$lib/showroom/demo-page.css";
 </script>
 
 <svelte:head>

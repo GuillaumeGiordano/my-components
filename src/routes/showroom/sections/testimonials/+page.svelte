@@ -1,6 +1,6 @@
 <script lang="ts">
   import TestimonialsSection from '$lib/components/sections/TestimonialsSection.svelte';
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
 </script>
 
 <svelte:head>

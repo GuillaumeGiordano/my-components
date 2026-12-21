@@ -1,5 +1,5 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
   import Tilt3D from "$lib/components/ui/Tilt3D.svelte";
   import { Star, Zap, Shield } from "@lucide/svelte";
 </script>

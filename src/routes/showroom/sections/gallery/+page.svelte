@@ -1,7 +1,7 @@
 <script lang="ts">
   import GallerySection from '$lib/components/sections/GallerySection.svelte';
   import GallerySectionV2 from '$lib/components/sections/GallerySectionV2.svelte';
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
 </script>
 
 <svelte:head>

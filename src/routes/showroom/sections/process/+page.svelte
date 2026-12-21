@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import ProcessSection from '$lib/components/sections/ProcessSection.svelte';
   import { UserPlus, Settings, Users, Rocket } from '@lucide/svelte';
 

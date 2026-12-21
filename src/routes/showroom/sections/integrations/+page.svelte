@@ -1,5 +1,5 @@
 <script lang="ts">
-	import '$lib/styles/demo-page.css';
+	import '$lib/showroom/demo-page.css';
 	import IntegrationsSection from '$lib/components/sections/IntegrationsSection.svelte';
 	import {
 		MessageSquare,

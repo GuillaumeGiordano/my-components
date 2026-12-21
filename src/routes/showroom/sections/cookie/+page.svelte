@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import CookieBanner from '$lib/components/sections/CookieBanner.svelte';
   import Button from '$lib/components/buttons/Button.svelte';
 

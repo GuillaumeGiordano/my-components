@@ -236,36 +236,6 @@ export const categories: ComponentCategory[] = [
 				description: 'Cercles d\'icônes avec tooltip au survol + palet draggable couleur primary à déposer sur la section cible'
 			},
 			{
-				slug: 'offer-showcase',
-				label: 'Offer Showcase',
-				description: 'Carte d\'offre animée : prix qui se compte, rotation automatique des offres, halo pulsant et points de navigation'
-			},
-			{
-				slug: 'device-showcase',
-				label: 'Device Showcase',
-				description: 'Mockup CSS desktop + téléphone, titre/prix de l\'offre et bouton pour faire défiler les offres'
-			},
-			{
-				slug: 'website-showcase',
-				label: 'Website Showcase',
-				description: 'Fenêtre navigateur CSS avec une landing page (nav, hero, cartes) et un curseur de souris flottant — illustration de l\'offre site internet'
-			},
-			{
-				slug: 'portfolio-showcase',
-				label: 'Portfolio Showcase',
-				description: 'Fenêtre navigateur CSS avec galerie d\'images et badge icône image flottant — illustration de l\'offre portfolio'
-			},
-			{
-				slug: 'ecommerce-showcase',
-				label: 'Ecommerce Showcase',
-				description: 'Fenêtre navigateur CSS avec fiches produits, prix en € et panier flottant — illustration de l\'offre e-commerce'
-			},
-			{
-				slug: 'app-showcase',
-				label: 'App Showcase',
-				description: 'Fenêtre d\'application CSS avec sidebar, dashboard (stats + graphe) et roue crantée qui tourne — illustration de l\'offre application web'
-			},
-			{
 				slug: 'nav-section-wheel',
 				label: 'Nav Section Wheel',
 				description: 'Roue de navigation verticale fixée sur le bord droit — 3 sections visibles, coupée en haut/bas, synchronisée avec le scroll'
@@ -279,11 +249,6 @@ export const categories: ComponentCategory[] = [
 				slug: 'speed-dial-bar',
 				label: 'Speed Dial Bar',
 				description: 'Barre fixe en bas avec scroll horizontal infini en boucle et sous-menus au-dessus'
-			},
-			{
-				slug: 'floating-group',
-				label: 'Floating Group',
-				description: 'Conteneur fixe bas gauche/droite pour regrouper plusieurs éléments flottants (SpeedDial, ScrollToTop…)'
 			},
 			{
 				slug: 'typewriter',
@@ -445,7 +410,8 @@ export const categories: ComponentCategory[] = [
 			{ slug: 'navbar-mobile-radial', label: 'Navbar Mobile Radial', description: 'Bouton flottant en bas à droite — menu radial en arc avec animation staggerée' },
 			{ slug: 'navbar-mobile-radial-scroll', label: 'Radial Défilant', description: 'FAB radial avec 4 items visibles — glisser pour faire défiler les items en arc' },
 			{ slug: 'navbar-mobile-wheel', label: 'Navbar Mobile Wheel', description: 'Roue rotative flottante — 3 items visibles, snap automatique, synchronisée avec le scroll de la page' },
-			{ slug: 'navbar-mobile-sheet', label: 'Mobile Sheet', description: 'FAB flottant qui ouvre un menu plein écran — slide depuis le bas, items sidebar avec badge, collapse et swipe-to-close' }
+			{ slug: 'navbar-mobile-sheet', label: 'Mobile Sheet', description: 'FAB flottant qui ouvre un menu plein écran — slide depuis le bas, items sidebar avec badge, collapse et swipe-to-close' },
+			{ slug: 'floating-group', label: 'Floating Group', description: 'Conteneur fixe bas gauche/droite pour regrouper plusieurs éléments flottants (SpeedDial, ScrollToTop…)' },
 		]
 	},
 	{
@@ -606,7 +572,37 @@ export const categories: ComponentCategory[] = [
 				slug: 'premium-hero',
 				label: '✦ Premium Hero',
 				description: 'Hero dark ultra-animé — orbes flottants, scroll reveal mot par mot, bento 3D tilt, bouton magnétique, bordure shimmer'
-			}
+			},
+			{
+				slug: 'offer-showcase',
+				label: 'Offer Showcase',
+				description: 'Carte d\'offre animée : prix qui se compte, rotation automatique des offres, halo pulsant et points de navigation'
+			},
+			{
+				slug: 'device-showcase',
+				label: 'Device Showcase',
+				description: 'Mockup CSS desktop + téléphone, titre/prix de l\'offre et bouton pour faire défiler les offres'
+			},
+			{
+				slug: 'website-showcase',
+				label: 'Website Showcase',
+				description: 'Fenêtre navigateur CSS avec une landing page (nav, hero, cartes) et un curseur de souris flottant — illustration de l\'offre site internet'
+			},
+			{
+				slug: 'portfolio-showcase',
+				label: 'Portfolio Showcase',
+				description: 'Fenêtre navigateur CSS avec galerie d\'images et badge icône image flottant — illustration de l\'offre portfolio'
+			},
+			{
+				slug: 'ecommerce-showcase',
+				label: 'Ecommerce Showcase',
+				description: 'Fenêtre navigateur CSS avec fiches produits, prix en € et panier flottant — illustration de l\'offre e-commerce'
+			},
+			{
+				slug: 'app-showcase',
+				label: 'App Showcase',
+				description: 'Fenêtre d\'application CSS avec sidebar, dashboard (stats + graphe) et roue crantée qui tourne — illustration de l\'offre application web'
+			},
 		]
 	},
 	{

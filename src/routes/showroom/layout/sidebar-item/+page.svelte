@@ -1,5 +1,5 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
   import SidebarItem from "$lib/components/ui/SidebarItem.svelte";
   import Sidebar from "$lib/components/layout/Sidebar.svelte";
   import {

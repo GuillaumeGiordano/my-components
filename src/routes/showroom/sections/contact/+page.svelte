@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import ContactSection from '$lib/components/sections/ContactSection.svelte';
   import ContactSectionV2 from '$lib/components/sections/ContactSectionV2.svelte';
   import { Mail, Phone, MapPin } from '@lucide/svelte';

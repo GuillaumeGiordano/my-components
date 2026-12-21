@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import StickyStory from '$lib/components/ui/StickyStory.svelte';
   import type { StorySlide } from '$lib/components/ui/StickyStory.svelte';
 

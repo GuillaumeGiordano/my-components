@@ -1,6 +1,6 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
-  import FireBackground from '$lib/components/ui/FireBackground.svelte';
+  import '$lib/showroom/demo-page.css';
+  import FireBackground from '$lib/components/backgrounds/FireBackground.svelte';
 </script>
 <svelte:head><title>Fire Background</title></svelte:head>
 <div class="page">

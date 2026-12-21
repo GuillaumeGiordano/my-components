@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from "$app/state";
   import { onMount } from "svelte";
-  import { categories } from "$lib/registry";
+  import { categories } from "$lib/showroom/catalog";
   import { theme, THEMES } from "$lib/theme.svelte";
   import { themeStudio } from "$lib/themes/studio.svelte";
   import ThemeToggle from "$lib/components/ui/ThemeToggle.svelte";
@@ -9,7 +9,7 @@
   import Toaster from "$lib/components/ui/Toaster.svelte";
   import Sidebar from "$lib/components/layout/Sidebar.svelte";
   import SidebarItem from "$lib/components/ui/SidebarItem.svelte";
-  import LogoGG from "$lib/components/logo/LogoGG.svelte";
+  import LogoGG from "$lib/showroom/LogoGG.svelte";
   import {
     FileText,
     MousePointerClick,

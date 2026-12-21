@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import ComponentPreview from '$lib/ComponentPreview.svelte';
+	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
 	import Input from '$lib/components/forms/Input.svelte';
 	import Textarea from '$lib/components/forms/Textarea.svelte';
 	import Select from '$lib/components/forms/Select.svelte';
@@ -8,7 +8,7 @@
 	import RadioGroup from '$lib/components/forms/RadioGroup.svelte';
 	import Button from '$lib/components/buttons/Button.svelte';
 	import { Mail, User, Search } from '@lucide/svelte';
-	import '$lib/styles/demo-page.css';
+	import '$lib/showroom/demo-page.css';
 
 	let { form } = $props();
 

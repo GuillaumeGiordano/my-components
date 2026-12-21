@@ -4,8 +4,8 @@
   import FeaturesSection from "$lib/components/sections/FeaturesSection.svelte";
   import HeroSection from "$lib/components/sections/HeroSection.svelte";
   import StatsSection from "$lib/components/sections/StatsSection.svelte";
-  import DeviceShowcase from "$lib/components/ui/DeviceShowcase.svelte";
-  import ParticleBackground from "$lib/components/ui/ParticleBackground.svelte";
+  import DeviceShowcase from "$lib/components/sections/DeviceShowcase.svelte";
+  import ParticleBackground from "$lib/components/backgrounds/ParticleBackground.svelte";
   import {
     AppWindow,
     BarChart2,

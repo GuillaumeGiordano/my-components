@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import HorizontalScroll from '$lib/components/ui/HorizontalScroll.svelte';
 
   const projects = [

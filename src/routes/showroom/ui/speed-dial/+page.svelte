@@ -1,5 +1,5 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
   import SpeedDial from "$lib/components/ui/SpeedDial.svelte";
   import { theme } from "$lib/theme.svelte";
   import {

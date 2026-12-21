@@ -1,7 +1,7 @@
 <script>
-  import ComponentPreview from "$lib/ComponentPreview.svelte";
+  import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
   import NavbarMenu from "$lib/components/layout/NavbarMenu.svelte";
-  import FloatingGroup from "$lib/FloatingGroup.svelte";
+  import FloatingGroup from "$lib/components/layout/FloatingGroup.svelte";
   import {
     AppWindow,
     CalendarCheck,

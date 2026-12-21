@@ -1,6 +1,6 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
-  import ThunderBackground from '$lib/components/ui/ThunderBackground.svelte';
+  import '$lib/showroom/demo-page.css';
+  import ThunderBackground from '$lib/components/backgrounds/ThunderBackground.svelte';
 </script>
 <svelte:head><title>Thunder Background</title></svelte:head>
 <div class="page">
