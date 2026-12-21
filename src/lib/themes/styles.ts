@@ -21,6 +21,13 @@ export type Style = {
 	typography?: { weight: string; tracking: string; leading: string };
 	/** Background pattern drawn over the page. */
 	texture?: 'dots' | 'lines' | 'grid';
+	/** Page background image (gradients from the palette): glass needs something behind it to blur. */
+	scenery?: string;
+	/**
+	 * Tokens applied only when the LiquidGlassFilter component is mounted and the browser can
+	 * refract through an SVG filter (`:root[data-liquid-glass]`). Without it, `tokens` is the fallback.
+	 */
+	enhanced?: StyleTokens;
 };
 
 // ─── Shared values ──────────────────────────────────────────────────────────
@@ -49,6 +56,14 @@ const neu = (offset: number, blur: number, dark: number, light: number, inset = 
 	const i = inset ? 'inset ' : '';
 	return `${i}${offset}px ${offset}px ${blur}px ${bgMix('black', dark)}, ${i}-${offset}px -${offset}px ${blur}px ${bgMix('white', light)}`;
 };
+
+/** Soft blobs of the palette colors behind translucent surfaces. */
+const scenery = (strength: number) =>
+	[
+		`radial-gradient(40rem 30rem at 12% 8%, color-mix(in srgb, var(--primary) ${strength}%, transparent), transparent 70%)`,
+		`radial-gradient(36rem 28rem at 88% 30%, color-mix(in srgb, var(--secondary) ${Math.round(strength * 0.7)}%, transparent), transparent 70%)`,
+		`radial-gradient(44rem 32rem at 50% 100%, color-mix(in srgb, var(--primary) ${Math.round(strength * 0.6)}%, transparent), transparent 70%)`
+	].join(', ');
 
 // ─── Catalog ────────────────────────────────────────────────────────────────
 
@@ -156,6 +171,78 @@ export const STYLES: Style[] = [
 			'--field-inset': 'inset 0 2px 4px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.06)'
 		},
 		texture: 'lines'
+	},
+	{
+		id: 'glassmorphism',
+		label: 'Glassmorphism',
+		description: 'Verre dépoli : surfaces translucides et floutées sur un fond coloré, liseré clair',
+		tokens: {
+			...radii(8, 12, 16, 20),
+			'--border': 'color-mix(in srgb, white 45%, transparent)',
+			'--surface-opacity': '55%',
+			'--surface-backdrop': 'blur(16px) saturate(160%)',
+			'--surface-highlight': 'inset 0 1px 0 color-mix(in srgb, white 60%, transparent)',
+			'--shadow-md': '0 8px 32px rgba(0, 0, 0, 0.12)',
+			'--shadow-lg': '0 16px 48px rgba(0, 0, 0, 0.18)',
+			...EASE_SMOOTH
+		},
+		dark: {
+			'--border': 'color-mix(in srgb, white 14%, transparent)',
+			'--surface-highlight': 'inset 0 1px 0 color-mix(in srgb, white 18%, transparent)',
+			'--shadow-md': '0 8px 32px rgba(0, 0, 0, 0.4)',
+			'--shadow-lg': '0 16px 48px rgba(0, 0, 0, 0.5)'
+		},
+		scenery: scenery(45)
+	},
+	{
+		id: 'liquid-glass',
+		label: 'Liquid Glass',
+		description: 'Verre liquide : le fond se réfracte sur les bords, reflets vifs, formes très arrondies',
+		tokens: {
+			...radii(12, 18, 26, 32),
+			'--border': 'color-mix(in srgb, white 55%, transparent)',
+			'--surface-opacity': '35%',
+			'--surface-backdrop': 'blur(10px) saturate(180%) brightness(1.05)',
+			'--surface-highlight':
+				'inset 0 1px 1px color-mix(in srgb, white 80%, transparent), inset 0 -1px 1px color-mix(in srgb, white 25%, transparent), inset 0 0 18px color-mix(in srgb, white 25%, transparent)',
+			'--control-depth': 'inset 0 1px 1px color-mix(in srgb, white 55%, transparent)',
+			'--shadow-md': '0 10px 30px rgba(0, 0, 0, 0.14)',
+			'--shadow-lg': '0 20px 50px rgba(0, 0, 0, 0.2)',
+			...EASE_SPRING
+		},
+		dark: {
+			'--border': 'color-mix(in srgb, white 20%, transparent)',
+			'--surface-highlight':
+				'inset 0 1px 1px color-mix(in srgb, white 30%, transparent), inset 0 -1px 1px color-mix(in srgb, white 8%, transparent), inset 0 0 18px color-mix(in srgb, white 6%, transparent)',
+			'--control-depth': 'inset 0 1px 1px color-mix(in srgb, white 25%, transparent)'
+		},
+		enhanced: { '--surface-backdrop': 'url(#liquid-glass) blur(3px) saturate(180%) brightness(1.05)' },
+		scenery: scenery(55)
+	},
+	{
+		id: 'spatial',
+		label: 'Spatial',
+		description: 'Interface spatiale : panneaux de verre sombre qui flottent en profondeur, grands rayons',
+		tokens: {
+			...radii(14, 20, 28, 36),
+			'--border': 'color-mix(in srgb, white 22%, transparent)',
+			'--surface-opacity': '70%',
+			'--surface-backdrop': 'blur(28px) saturate(150%)',
+			'--surface-highlight':
+				'inset 0 1px 0 color-mix(in srgb, white 40%, transparent), 0 0 0 1px color-mix(in srgb, white 8%, transparent)',
+			'--shadow-sm': '0 4px 12px rgba(0, 0, 0, 0.12)',
+			'--shadow-md': '0 18px 40px -8px rgba(0, 0, 0, 0.25)',
+			'--shadow-lg': '0 40px 80px -12px rgba(0, 0, 0, 0.35)',
+			'--control-depth': '0 6px 16px -4px rgba(0, 0, 0, 0.3)',
+			...EASE_SPRING
+		},
+		dark: {
+			'--border': 'color-mix(in srgb, white 12%, transparent)',
+			'--surface-highlight':
+				'inset 0 1px 0 color-mix(in srgb, white 16%, transparent), 0 0 0 1px color-mix(in srgb, white 5%, transparent)'
+		},
+		typography: { weight: '600', tracking: '-0.02em', leading: '1.6' },
+		scenery: scenery(30)
 	}
 ];
 
@@ -195,6 +282,16 @@ export function styleToCss(s: Style): string {
 		);
 	}
 	if (s.tokens['--font-body']) parts.push('body {\n  font-family: var(--font-body);\n}');
+	if (s.enhanced) parts.push(block(':root[data-liquid-glass]', s.enhanced));
+	if (s.scenery) {
+		parts.push(`html {\n  background-image: ${s.scenery};\n  background-attachment: fixed;\n}`);
+	}
+	// Users who ask for less transparency get opaque, unblurred surfaces.
+	if (s.tokens['--surface-backdrop'] || s.tokens['--surface-opacity']) {
+		parts.push(
+			'@media (prefers-reduced-transparency: reduce) {\n  :root,\n  :root[data-liquid-glass] {\n    --surface-opacity: 100%;\n    --surface-backdrop: none;\n  }\n}'
+		);
+	}
 	if (s.texture) {
 		parts.push(
 			`html::before {\n  content: "";\n  position: fixed;\n  inset: 0;\n  pointer-events: none;\n  z-index: 1;\n  ${TEXTURES[s.texture]}\n}`
