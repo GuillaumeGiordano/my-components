@@ -210,6 +210,25 @@
 }
 
 /* ==========================================================================
+   SCROLLBARS — thin, in the theme colors (light, dark, every palette)
+   ========================================================================== */
+
+:root {
+  --scrollbar-thumb: color-mix(in srgb, var(--text-muted) 45%, transparent);
+  --scrollbar-track: transparent;
+}
+
+/* scrollbar-color is inherited: set once on the page, it reaches every scroll container. */
+html {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* scrollbar-width is not inherited; :where() keeps it overridable by any component. */
+:where(*) {
+  scrollbar-width: thin;
+}
+
+/* ==========================================================================
    FONTS — overridden by the styles (src/lib/styles/styles/<id>.css)
    ========================================================================== */
 
