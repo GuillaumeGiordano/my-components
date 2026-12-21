@@ -12,6 +12,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PALETTES, checkPalette, paletteToCss } from '../src/lib/themes/palettes.ts';
 import { STYLES, styleToCss } from '../src/lib/themes/styles.ts';
+import { checkAllPairs } from '../src/lib/themes/report.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -23,7 +24,8 @@ function resetDir(path: string): string {
   return dir;
 }
 
-const failures = PALETTES.flatMap(checkPalette);
+// Palettes on their own, then every palette × style pair (text over glass and scenery).
+const failures = [...PALETTES.flatMap(checkPalette), ...checkAllPairs()];
 if (failures.length) {
   console.error(`✗ ${failures.length} palette contrast failure(s):\n- ${failures.join('\n- ')}`);
   process.exit(1);
@@ -39,5 +41,5 @@ for (const s of STYLES) {
   writeFileSync(resolve(stylesDir, `${s.id}.css`), styleToCss(s), 'utf8');
 }
 
-console.log(`✓ Generated ${PALETTES.length} palette CSS files → src/lib/styles/palettes/ (contrast checked)`);
+console.log(`✓ Generated ${PALETTES.length} palette CSS files → src/lib/styles/palettes/ (contrast checked, with every style)`);
 console.log(`✓ Generated ${STYLES.length} style CSS files → src/lib/styles/styles/`);

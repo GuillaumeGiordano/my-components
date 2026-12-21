@@ -8,7 +8,7 @@
 	import LiquidGlassFilter from '$lib/components/ui/liquid-glass-filter/LiquidGlassFilter.svelte';
 	import { onMount } from 'svelte';
 	import { PALETTES, derivePalette } from '$lib/themes/palettes';
-	import { STYLES, TEXTURES, styleTokens } from '$lib/themes/styles';
+	import { STYLES, TEXTURES, sceneryCss, styleTokens } from '$lib/themes/styles';
 
 	const MODES = ['light', 'dark'] as const;
 	const paletteOptions = PALETTES.map((p) => ({ value: p.id, label: p.label }));
@@ -33,7 +33,7 @@
 		}
 		const decls = Object.entries(tokens).map(([k, v]) => `${k}: ${v}`);
 		if (style.texture) decls.push(TEXTURES[style.texture].replace(/;$/, ''));
-		if (style.scenery) decls.push(`background-image: ${style.scenery}`);
+		if (style.scenery) decls.push(`background-image: ${sceneryCss(style.scenery)}`);
 		return decls.join('; ');
 	}
 </script>

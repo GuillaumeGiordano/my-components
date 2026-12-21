@@ -33,7 +33,10 @@ function boost(css: string): string {
 const STYLE_RESET =
 	`:root {\n${Object.entries(STYLE_DEFAULTS)
 		.map(([k, v]) => `  ${k}: ${v};`)
-		.join('\n')}\n}\n\n` + 'html {\n  background-image: none;\n}\n\nhtml::before {\n  content: none;\n}\n';
+		.join('\n')}\n}\n\n` +
+	'html {\n  background-image: none;\n}\n\nhtml::before {\n  content: none;\n}\n\n' +
+	// The defaults above would outrank the reduced-motion rule of tokens.css: repeat it.
+	'@media (prefers-reduced-motion: reduce) {\n  :root {\n    --transition-fast: 0.01ms;\n    --transition-base: 0.01ms;\n  }\n}\n';
 
 function inject(css: string) {
 	let el = document.getElementById(STYLE_ELEMENT_ID) as HTMLStyleElement | null;

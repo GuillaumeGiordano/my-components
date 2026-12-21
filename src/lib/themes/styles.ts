@@ -21,8 +21,11 @@ export type Style = {
 	typography?: { weight: string; tracking: string; leading: string };
 	/** Background pattern drawn over the page. */
 	texture?: 'dots' | 'lines' | 'grid';
-	/** Page background image (gradients from the palette): glass needs something behind it to blur. */
-	scenery?: string;
+	/**
+	 * Page background of palette-colored blobs, glass needs something behind it to blur: the
+	 * strength (%) of the primary blob; the secondary blob gets 70 % of it.
+	 */
+	scenery?: number;
 	/**
 	 * Tokens applied only when the LiquidGlassFilter component is mounted and the browser can
 	 * refract through an SVG filter (`:root[data-liquid-glass]`). Without it, `tokens` is the fallback.
@@ -58,7 +61,7 @@ const neu = (offset: number, blur: number, dark: number, light: number, inset = 
 };
 
 /** Soft blobs of the palette colors behind translucent surfaces. */
-const scenery = (strength: number) =>
+export const sceneryCss = (strength: number) =>
 	[
 		`radial-gradient(40rem 30rem at 12% 8%, color-mix(in srgb, var(--primary) ${strength}%, transparent), transparent 70%)`,
 		`radial-gradient(36rem 28rem at 88% 30%, color-mix(in srgb, var(--secondary) ${Math.round(strength * 0.7)}%, transparent), transparent 70%)`,
@@ -192,7 +195,7 @@ export const STYLES: Style[] = [
 			'--shadow-md': '0 8px 32px rgba(0, 0, 0, 0.4)',
 			'--shadow-lg': '0 16px 48px rgba(0, 0, 0, 0.5)'
 		},
-		scenery: scenery(45)
+		scenery: 8
 	},
 	{
 		id: 'liquid-glass',
@@ -217,7 +220,7 @@ export const STYLES: Style[] = [
 			'--control-depth': 'inset 0 1px 1px color-mix(in srgb, white 25%, transparent)'
 		},
 		enhanced: { '--surface-backdrop': 'url(#liquid-glass) blur(3px) saturate(180%) brightness(1.05)' },
-		scenery: scenery(55)
+		scenery: 8
 	},
 	{
 		id: 'spatial',
@@ -242,7 +245,7 @@ export const STYLES: Style[] = [
 				'inset 0 1px 0 color-mix(in srgb, white 16%, transparent), 0 0 0 1px color-mix(in srgb, white 5%, transparent)'
 		},
 		typography: { weight: '600', tracking: '-0.02em', leading: '1.6' },
-		scenery: scenery(30)
+		scenery: 8
 	}
 ];
 
@@ -311,12 +314,18 @@ export function styleToCss(s: Style): string {
 	if (s.tokens['--font-body']) parts.push('body {\n  font-family: var(--font-body);\n}');
 	if (s.enhanced) parts.push(block(':root[data-liquid-glass]', s.enhanced));
 	if (s.scenery) {
-		parts.push(`html {\n  background-image: ${s.scenery};\n  background-attachment: fixed;\n}`);
+		parts.push(`html {\n  background-image: ${sceneryCss(s.scenery)};\n  background-attachment: fixed;\n}`);
 	}
 	// Users who ask for less transparency get opaque, unblurred surfaces.
 	if (s.tokens['--surface-backdrop'] || s.tokens['--surface-opacity']) {
 		parts.push(
 			'@media (prefers-reduced-transparency: reduce) {\n  :root,\n  :root[data-liquid-glass] {\n    --surface-opacity: 100%;\n    --surface-backdrop: none;\n  }\n}'
+		);
+	}
+	// Styles with springy or slow motion still honor the user's reduced-motion setting.
+	if (s.tokens['--transition-fast']) {
+		parts.push(
+			'@media (prefers-reduced-motion: reduce) {\n  :root {\n    --transition-fast: 0.01ms;\n    --transition-base: 0.01ms;\n  }\n}'
 		);
 	}
 	if (s.texture) {

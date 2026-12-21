@@ -25,3 +25,10 @@
   --field-inset: inset 3px 3px 6px color-mix(in srgb, var(--bg-base), black 45%), inset -3px -3px 6px color-mix(in srgb, var(--bg-base), white 5%);
   --control-depth: 4px 4px 10px color-mix(in srgb, var(--bg-base), black 45%), -4px -4px 10px color-mix(in srgb, var(--bg-base), white 6%);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0.01ms;
+    --transition-base: 0.01ms;
+  }
+}

@@ -27,3 +27,10 @@ body,
 p {
   line-height: var(--leading-base);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0.01ms;
+    --transition-base: 0.01ms;
+  }
+}

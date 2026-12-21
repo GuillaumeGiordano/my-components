@@ -39,7 +39,7 @@ p {
 }
 
 html {
-  background-image: radial-gradient(40rem 30rem at 12% 8%, color-mix(in srgb, var(--primary) 30%, transparent), transparent 70%), radial-gradient(36rem 28rem at 88% 30%, color-mix(in srgb, var(--secondary) 21%, transparent), transparent 70%), radial-gradient(44rem 32rem at 50% 100%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 70%);
+  background-image: radial-gradient(40rem 30rem at 12% 8%, color-mix(in srgb, var(--primary) 8%, transparent), transparent 70%), radial-gradient(36rem 28rem at 88% 30%, color-mix(in srgb, var(--secondary) 6%, transparent), transparent 70%), radial-gradient(44rem 32rem at 50% 100%, color-mix(in srgb, var(--primary) 5%, transparent), transparent 70%);
   background-attachment: fixed;
 }
 
@@ -48,5 +48,12 @@ html {
   :root[data-liquid-glass] {
     --surface-opacity: 100%;
     --surface-backdrop: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0.01ms;
+    --transition-base: 0.01ms;
   }
 }
