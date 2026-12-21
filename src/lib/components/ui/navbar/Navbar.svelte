@@ -361,7 +361,9 @@
 <style>
   /* ── Navbar ── */
   .navbar {
-    background: var(--bg-base);
+    background: color-mix(in srgb, var(--bg-base) var(--surface-opacity), transparent);
+    backdrop-filter: var(--surface-backdrop);
+    box-shadow: var(--surface-highlight);
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
@@ -500,10 +502,11 @@
     top: calc(100% + 6px);
     left: 0;
     min-width: 180px;
-    background: var(--bg-base);
+    background: color-mix(in srgb, var(--bg-base) var(--surface-opacity), transparent);
+    backdrop-filter: var(--surface-backdrop);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-lg), var(--surface-highlight);
     padding: 4px;
     display: flex;
     flex-direction: column;

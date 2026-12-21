@@ -117,10 +117,11 @@
 		left: 50%;
 		transform: translateX(-50%);
 		width: min(580px, calc(100vw - 32px));
-		background: var(--bg-base);
+		background: color-mix(in srgb, var(--bg-base) var(--surface-opacity), transparent);
+		backdrop-filter: var(--surface-backdrop);
 		border: 1px solid var(--border);
 		border-radius: var(--radius-xl, 14px);
-		box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+		box-shadow: 0 24px 80px rgba(0,0,0,0.35), var(--surface-highlight);
 		z-index: 9991;
 		overflow: hidden;
 		animation: cp-pop 180ms cubic-bezier(0.34, 1.56, 0.64, 1) both;

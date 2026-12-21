@@ -122,6 +122,7 @@
 		border-radius: var(--radius-md);
 		overflow: hidden;
 		background: var(--bg-base);
+		box-shadow: var(--field-inset);
 		transition: border-color var(--transition-fast);
 		width: fit-content;
 	}

@@ -278,6 +278,7 @@
 		min-height: 38px;
 		padding: 4px 10px 4px 12px;
 		background: var(--bg-base);
+		box-shadow: var(--field-inset);
 		border: 1px solid var(--border);
 		border-radius: var(--radius-md);
 		cursor: pointer;
@@ -289,12 +290,12 @@
 	.trigger:focus-visible,
 	.trigger.open {
 		border-color: var(--primary);
-		box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent), var(--field-inset);
 		outline: none;
 	}
 
 	.has-error .trigger { border-color: var(--danger); }
-	.has-error .trigger.open { box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 20%, transparent); }
+	.has-error .trigger.open { box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 20%, transparent), var(--field-inset); }
 
 	.trigger:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -350,10 +351,11 @@
 		left: 0;
 		right: 0;
 		z-index: 50;
-		background: var(--bg-base);
+		background: color-mix(in srgb, var(--bg-base) var(--surface-opacity), transparent);
+		backdrop-filter: var(--surface-backdrop);
 		border: 1px solid var(--border);
 		border-radius: var(--radius-md);
-		box-shadow: var(--shadow-lg);
+		box-shadow: var(--shadow-lg), var(--surface-highlight);
 		overflow: hidden;
 	}
 
