@@ -88,8 +88,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px 16px;
+    gap: 8px 24px;
     min-height: 56px;
     padding: 8px 16px;
     box-sizing: border-box;
