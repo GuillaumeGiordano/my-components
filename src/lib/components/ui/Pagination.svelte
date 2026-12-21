@@ -202,7 +202,7 @@
 		border: 1px solid var(--border);
 		background: var(--bg-base);
 		color: var(--text-base);
-		font-size: 13px;
+		font-size: var(--field-font-size);
 		font-family: var(--font-sans);
 		cursor: pointer;
 		appearance: auto;

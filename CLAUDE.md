@@ -6,6 +6,12 @@
 2. **Before assuming a component supports a prop, snippet or slot — read its source file.** Do not invent props.
 3. **CSS variables use the library naming, not a `--color-*` prefix.** See the token table below.
 4. **When in doubt about a component's API, read `src/lib/components/<category>/<Name>.svelte`.**
+5. **Text typed into a field uses `font-size: var(--field-font-size)`, never a fixed size under 16px.**
+   iOS zooms into any field whose text is under 16px as soon as it is touched, and the page stays
+   zoomed: it looks wider than the phone, cut on the right. `--field-font-size` is 14px, and 16px on
+   touch screens (`@media (pointer: coarse)` in `tokens.css`). Applies to every `<input>` the user
+   types into (text, search, email, number…), `<select>` and `<textarea>` — not to labels, hints,
+   checkboxes, radios or hidden inputs.
 
 ---
 
@@ -34,6 +40,7 @@ The library defines these in `src/lib/styles/tokens.css` (imported via `@guillau
 | `--shadow-sm/md/lg` | — | Box shadows |
 | `--transition-fast` | `0.15s ease` | Fast transitions |
 | `--transition-base` | `0.25s ease` | Default transitions |
+| `--field-font-size` | `14px` (`16px` on touch screens) | Text typed into a field — see rule 5 (iOS zoom) |
 
 > **Do NOT use `--color-bg`, `--color-text`, `--color-primary`, etc.** Those are app-level aliases, not library tokens. Always use the library token names directly in library component source files.
 
@@ -155,6 +162,45 @@ import { ThemeToggle } from '@guillaumeg/ui';
 > the whole catalog into your bundle — most apps don't need it.
 
 ---
+
+## Improvement backlog
+
+Gaps met while building consumer apps, to address in the upcoming library overhaul. Each entry
+says where it was hit and the workaround used there, so the workaround can be removed once fixed.
+
+### Fixed
+
+- **iOS zoom on form fields** (2026-10-31, Pokémon Binder) — fields used 14px text, iOS zoomed on
+  focus in every consumer app. Now `--field-font-size` (rule 5) in Input, Select, Textarea,
+  NumberInput, SelectSearch, SelectSearchMulti, TagInput, Chatbot, CommandPalette, Pagination,
+  NewsletterSection, ComingSoonSection. **Consumer apps can drop their workaround**
+  (`@media (pointer: coarse) { input, select, textarea { font-size: 16px !important } }` in app.css).
+
+### To do
+
+- **`Select` — the empty value is taken by the placeholder.** The default `placeholder`
+  (« Sélectionner… ») renders `<option value="" disabled>`, so an « All » option with `value=""`
+  never shows as selected. Workaround: `placeholder=""`. Idea: no placeholder when an option has
+  the empty value, or an explicit `allowEmpty` / `emptyLabel` prop.
+- **`NumberInput` has no `name` prop** — it cannot be posted by a form; consumers add a
+  `<input type="hidden">` bound to the value. Idea: render the hidden input when `name` is given,
+  like `DatePicker` does.
+- **`FileInput` — no `capture` attribute nor change callback.** A « take a photo » button
+  (`accept="image/*" capture="environment"`) had to use a hidden raw `<input type="file">`
+  triggered by a `Button`. Ideas: `capture` and `onchange(files)` props, or a dedicated
+  `CameraButton`.
+- **No component for a live camera feed** (`getUserMedia` + `<video>`), e.g. a scanner viewfinder
+  with an aiming frame. Pokémon Binder has one in `src/lib/components/scan/ScanViewfinder.svelte`
+  that could move here.
+- **`Card` is not a link.** Clickable cards are written `<a class="block"><Card hoverable>…</Card></a>`.
+  Idea: an `href` prop rendering the card as an `<a>` (like `Button`).
+- **`Button` as a card tile** (a whole image tile that opens a menu) needs overrides
+  (`addClass="h-auto! w-full flex-col! items-stretch! p-1!"`). Idea: an `unstyled` / `variant="bare"`.
+- **`SearchFilters` applies on submit only** (« Filtrer » button) — no live mode for small lists
+  filtered in the browser. Idea: an `instant` prop calling `onSearch` on every change.
+- **`Tabs` and the URL** — keeping the active tab in the URL with `replaceState` needs local state:
+  `page.url` is not updated by shallow routing, so the active tab must not be derived from it.
+  Idea: a `param` prop (e.g. `param="onglet"`) handling the URL sync inside `Tabs`.
 
 ## Publishing workflow
 

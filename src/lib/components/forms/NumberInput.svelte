@@ -157,7 +157,7 @@
 		border-left: 1px solid var(--border);
 		border-right: 1px solid var(--border);
 		background: transparent;
-		font-size: 14px;
+		font-size: var(--field-font-size);
 		font-weight: 600;
 		color: var(--text-base);
 		outline: none;

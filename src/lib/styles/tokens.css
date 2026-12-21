@@ -141,6 +141,16 @@
   --heading-tracking: -0.025em;
   --leading-base: 1.6;
   --font-size-base: 16px;
+  /* Text typed into a field (Input, Select, Textarea, NumberInput, search fields…). */
+  --field-font-size: 14px;
+}
+
+/* iOS zooms into any field whose text is under 16px as soon as it is touched, and the page stays
+   zoomed: it looks wider than the screen, cut on the right. Touch screens get 16px fields. */
+@media (pointer: coarse) {
+  :root {
+    --field-font-size: 16px;
+  }
 }
 
 /* ==========================================================================
