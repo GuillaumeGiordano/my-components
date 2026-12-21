@@ -106,7 +106,8 @@
 	.alert--error {
 		background: color-mix(in srgb, var(--danger, #ef4444) 10%, transparent);
 		border-color: color-mix(in srgb, var(--danger, #ef4444) 25%, transparent);
-		color: var(--danger-fg, #b91c1c);
+		/* --danger-fg is the text ON a red fill (white): use the text-on-tint token */
+		color: var(--danger-subtle-fg, #991b1b);
 	}
 
 	/* Icon */

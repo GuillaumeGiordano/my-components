@@ -35,7 +35,7 @@
   --danger-subtle-fg: #991b1b;
 
   --success: #22c55e;
-  --success-fg: #15803d;
+  --success-fg: #166534;
   --success-subtle: #dcfce7;
   --success-subtle-fg: #14532d;
 
@@ -148,6 +148,19 @@
   --primary-fg: #ffffff;
   --primary-subtle: #1e3a8a;
   --primary-subtle-fg: #93c5fd;
+
+  /* Status text on a dark page or a tinted dark background (alerts, toasts) */
+  --danger-subtle: #450a0a;
+  --danger-subtle-fg: #fca5a5;
+  --success-fg: #4ade80;
+  --success-subtle: #052e16;
+  --success-subtle-fg: #86efac;
+  --warning-fg: #fbbf24;
+  --warning-subtle: #451a03;
+  --warning-subtle-fg: #fcd34d;
+  --info-fg: #60a5fa;
+  --info-subtle: #172554;
+  --info-subtle-fg: #93c5fd;
 
   --secondary: #020617;
 
