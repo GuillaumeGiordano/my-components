@@ -1,5 +1,4 @@
 <script lang="ts">
-  import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
   import Navbar from "$lib/components/ui/navbar/Navbar.svelte";
   import NavbarMobile from "$lib/components/ui/navbar-mobile/NavbarMobile.svelte";
   import ButtonActionItem from "$lib/components/ui/button-action/ButtonActionItem.svelte";
@@ -34,32 +33,30 @@
 
   <section class="variant">
     <h2>Responsive</h2>
-    <ComponentPreview>
-      <div class="responsive-wrapper">
-        <div class="show-desktop">
-          <Navbar items={links}>
-            {#snippet brand()}
-              <span class="brand">MyApp</span>
-            {/snippet}
-          </Navbar>
-        </div>
-
-        <div class="show-mobile">
-          <NavbarMobile fixed={false} items={mobileItems}>
-            {#snippet moreItems(close)}
-              <ButtonActionItem label="Paramètres" icon={Settings} onclick={close} />
-              <ButtonActionItem label="Aide" icon={HelpCircle} onclick={close} />
-              <ButtonActionItem
-                label="Déconnexion"
-                icon={LogOut}
-                variant="danger"
-                onclick={close}
-              />
-            {/snippet}
-          </NavbarMobile>
-        </div>
+    <div class="responsive-wrapper">
+      <div class="show-desktop">
+        <Navbar items={links}>
+          {#snippet brand()}
+            <span class="brand">MyApp</span>
+          {/snippet}
+        </Navbar>
       </div>
-    </ComponentPreview>
+
+      <div class="show-mobile">
+        <NavbarMobile fixed={false} items={mobileItems}>
+          {#snippet moreItems(close)}
+            <ButtonActionItem label="Paramètres" icon={Settings} onclick={close} />
+            <ButtonActionItem label="Aide" icon={HelpCircle} onclick={close} />
+            <ButtonActionItem
+              label="Déconnexion"
+              icon={LogOut}
+              variant="danger"
+              onclick={close}
+            />
+          {/snippet}
+        </NavbarMobile>
+      </div>
+    </div>
   </section>
 </div>
 

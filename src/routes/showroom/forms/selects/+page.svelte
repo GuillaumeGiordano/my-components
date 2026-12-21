@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
 	import Select from '$lib/components/ui/select/Select.svelte';
 	import SelectMulti from '$lib/components/ui/select-multi/SelectMulti.svelte';
 	import SelectSearch from '$lib/components/ui/select-search/SelectSearch.svelte';
@@ -49,70 +48,62 @@
 	<!-- SELECT NATIF SIMPLE -->
 	<section class="variant">
 		<h2>Select natif — simple</h2>
-		<ComponentPreview>
-			<div class="demo-col">
-				<Select label="Pays" options={countries} placeholder="Choisir un pays…" bind:value={singleVal} required />
-				<Select label="Avec aide" options={countries} hint="Votre pays de résidence principale." />
-				<Select label="En erreur" options={countries} error="Veuillez sélectionner un pays." />
-				<Select label="Désactivé" options={countries} value="fr" disabled />
-			</div>
-		</ComponentPreview>
+		<div class="demo-col">
+			<Select label="Pays" options={countries} placeholder="Choisir un pays…" bind:value={singleVal} required />
+			<Select label="Avec aide" options={countries} hint="Votre pays de résidence principale." />
+			<Select label="En erreur" options={countries} error="Veuillez sélectionner un pays." />
+			<Select label="Désactivé" options={countries} value="fr" disabled />
+		</div>
 	</section>
 
 	<!-- SELECT MULTI SANS RECHERCHE -->
 	<section class="variant">
 		<h2>Select multi — sans recherche</h2>
-		<ComponentPreview>
-			<div class="demo-col">
-				<SelectMulti
-					label="Pays visités"
-					options={countries}
-					placeholder="Sélectionner des pays…"
-					bind:value={multiVal}
-				/>
-				<SelectMulti label="En erreur" options={countries} error="Sélectionnez au moins un élément." />
-				<SelectMulti label="Désactivé" options={countries} disabled value={['fr', 'be']} />
-			</div>
-		</ComponentPreview>
+		<div class="demo-col">
+			<SelectMulti
+				label="Pays visités"
+				options={countries}
+				placeholder="Sélectionner des pays…"
+				bind:value={multiVal}
+			/>
+			<SelectMulti label="En erreur" options={countries} error="Sélectionnez au moins un élément." />
+			<SelectMulti label="Désactivé" options={countries} disabled value={['fr', 'be']} />
+		</div>
 	</section>
 
 	<!-- SELECT RECHERCHE SIMPLE -->
 	<section class="variant">
 		<h2>Select avec recherche — simple</h2>
-		<ComponentPreview>
-			<div class="demo-col">
-				<SelectSearch
-					label="Pays"
-					options={countries}
-					placeholder="Rechercher un pays…"
-					bind:value={searchVal}
-					hint="Tapez pour filtrer la liste."
-				/>
-				<SelectSearch label="En erreur" options={countries} error="Veuillez sélectionner un pays." />
-				<SelectSearch label="Désactivé" options={countries} value="fr" disabled />
-			</div>
-		</ComponentPreview>
+		<div class="demo-col">
+			<SelectSearch
+				label="Pays"
+				options={countries}
+				placeholder="Rechercher un pays…"
+				bind:value={searchVal}
+				hint="Tapez pour filtrer la liste."
+			/>
+			<SelectSearch label="En erreur" options={countries} error="Veuillez sélectionner un pays." />
+			<SelectSearch label="Désactivé" options={countries} value="fr" disabled />
+		</div>
 	</section>
 
 	<!-- SELECT RECHERCHE MULTI -->
 	<section class="variant">
 		<h2>Select avec recherche — multi</h2>
-		<ComponentPreview>
-			<div class="demo-col">
-				<SelectSearchMulti
-					label="Compétences"
-					options={skills}
-					placeholder="Rechercher et sélectionner…"
-					bind:value={searchMultiVal}
-					hint="Sélectionnez toutes les compétences applicables."
-				/>
-				<SelectSearchMulti
-					label="En erreur"
-					options={skills}
-					error="Sélectionnez au moins une compétence."
-				/>
-			</div>
-		</ComponentPreview>
+		<div class="demo-col">
+			<SelectSearchMulti
+				label="Compétences"
+				options={skills}
+				placeholder="Rechercher et sélectionner…"
+				bind:value={searchMultiVal}
+				hint="Sélectionnez toutes les compétences applicables."
+			/>
+			<SelectSearchMulti
+				label="En erreur"
+				options={skills}
+				error="Sélectionnez au moins une compétence."
+			/>
+		</div>
 	</section>
 
 	<div class="props-table">

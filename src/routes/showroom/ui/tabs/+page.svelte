@@ -1,5 +1,4 @@
 <script lang="ts">
-  import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
   import Tabs from '$lib/components/ui/tabs/Tabs.svelte';
   import '$lib/showroom/demo-page.css';
 
@@ -36,85 +35,79 @@
   <!-- VARIANT DEFAULT -->
   <section class="variant">
     <h2>Default — indicateur de bordure</h2>
-    <ComponentPreview>
-      <div class="demo-wrap">
-        <Tabs tabs={settingsTabs}>
-          {#snippet children(tab)}
-            {#if tab === 'general'}
-              <div class="panel-content">
-                <h3>Paramètres généraux</h3>
-                <p>Configurez le nom d'affichage, la langue et le fuseau horaire de votre compte.</p>
-              </div>
-            {:else if tab === 'security'}
-              <div class="panel-content">
-                <h3>Sécurité</h3>
-                <p>Gérez votre mot de passe, l'authentification à deux facteurs et les sessions actives.</p>
-              </div>
-            {:else if tab === 'notifications'}
-              <div class="panel-content">
-                <h3>Notifications</h3>
-                <p>Choisissez quels événements déclenchent des notifications par email ou push.</p>
-              </div>
-            {/if}
-          {/snippet}
-        </Tabs>
-      </div>
-    </ComponentPreview>
+    <div class="demo-wrap">
+      <Tabs tabs={settingsTabs}>
+        {#snippet children(tab)}
+          {#if tab === 'general'}
+            <div class="panel-content">
+              <h3>Paramètres généraux</h3>
+              <p>Configurez le nom d'affichage, la langue et le fuseau horaire de votre compte.</p>
+            </div>
+          {:else if tab === 'security'}
+            <div class="panel-content">
+              <h3>Sécurité</h3>
+              <p>Gérez votre mot de passe, l'authentification à deux facteurs et les sessions actives.</p>
+            </div>
+          {:else if tab === 'notifications'}
+            <div class="panel-content">
+              <h3>Notifications</h3>
+              <p>Choisissez quels événements déclenchent des notifications par email ou push.</p>
+            </div>
+          {/if}
+        {/snippet}
+      </Tabs>
+    </div>
   </section>
 
   <!-- VARIANT PILLS -->
   <section class="variant">
     <h2>Pills — fond segmenté</h2>
-    <ComponentPreview>
-      <div class="demo-wrap">
-        <Tabs tabs={docTabs} variant="pills">
-          {#snippet children(tab)}
-            {#if tab === 'overview'}
-              <div class="panel-content">
-                <h3>Vue d'ensemble</h3>
-                <p>Ce composant implémente le pattern ARIA Tabs avec navigation au clavier complète.</p>
-              </div>
-            {:else if tab === 'api'}
-              <div class="panel-content">
-                <h3>Référence API</h3>
-                <p>Consultez la liste des props, événements et slots disponibles pour ce composant.</p>
-              </div>
-            {:else if tab === 'examples'}
-              <div class="panel-content">
-                <h3>Exemples</h3>
-                <p>Des exemples d'intégration dans différents contextes de mise en page.</p>
-              </div>
-            {/if}
-          {/snippet}
-        </Tabs>
-      </div>
-    </ComponentPreview>
+    <div class="demo-wrap">
+      <Tabs tabs={docTabs} variant="pills">
+        {#snippet children(tab)}
+          {#if tab === 'overview'}
+            <div class="panel-content">
+              <h3>Vue d'ensemble</h3>
+              <p>Ce composant implémente le pattern ARIA Tabs avec navigation au clavier complète.</p>
+            </div>
+          {:else if tab === 'api'}
+            <div class="panel-content">
+              <h3>Référence API</h3>
+              <p>Consultez la liste des props, événements et slots disponibles pour ce composant.</p>
+            </div>
+          {:else if tab === 'examples'}
+            <div class="panel-content">
+              <h3>Exemples</h3>
+              <p>Des exemples d'intégration dans différents contextes de mise en page.</p>
+            </div>
+          {/if}
+        {/snippet}
+      </Tabs>
+    </div>
   </section>
 
   <!-- VARIANT UNDERLINE -->
   <section class="variant">
     <h2>Underline — soulignement animé</h2>
-    <ComponentPreview>
-      <div class="demo-wrap">
-        <Tabs tabs={editorTabs} variant="underline">
-          {#snippet children(tab)}
-            {#if tab === 'html'}
-              <div class="panel-content code">
-                <code>&lt;div class="container"&gt;&lt;/div&gt;</code>
-              </div>
-            {:else if tab === 'css'}
-              <div class="panel-content code">
-                <code>.container &#123; display: flex; gap: 16px; &#125;</code>
-              </div>
-            {:else if tab === 'js'}
-              <div class="panel-content code">
-                <code>const el = document.querySelector('.container');</code>
-              </div>
-            {/if}
-          {/snippet}
-        </Tabs>
-      </div>
-    </ComponentPreview>
+    <div class="demo-wrap">
+      <Tabs tabs={editorTabs} variant="underline">
+        {#snippet children(tab)}
+          {#if tab === 'html'}
+            <div class="panel-content code">
+              <code>&lt;div class="container"&gt;&lt;/div&gt;</code>
+            </div>
+          {:else if tab === 'css'}
+            <div class="panel-content code">
+              <code>.container &#123; display: flex; gap: 16px; &#125;</code>
+            </div>
+          {:else if tab === 'js'}
+            <div class="panel-content code">
+              <code>const el = document.querySelector('.container');</code>
+            </div>
+          {/if}
+        {/snippet}
+      </Tabs>
+    </div>
   </section>
 
   <div class="props-table">

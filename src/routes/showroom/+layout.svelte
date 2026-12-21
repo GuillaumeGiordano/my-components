@@ -11,6 +11,7 @@
   import Sidebar from "$lib/components/ui/sidebar/Sidebar.svelte";
   import SidebarItem from "$lib/components/ui/sidebar/SidebarItem.svelte";
   import LogoGG from "$lib/showroom/LogoGG.svelte";
+  import ShowroomPreview from "$lib/showroom/ShowroomPreview.svelte";
   import {
     FileText,
     MousePointerClick,
@@ -23,9 +24,21 @@
 
   let { children } = $props();
 
+  // `?frame`: the page is rendered inside the mobile / tablet preview iframe.
+  const framed = $derived(page.url.searchParams.has("frame"));
+
   onMount(() => {
     theme.init();
     themeStudio.init();
+
+    // Another document of the showroom (the preview iframe or its parent page) changed the mode
+    // or the look: localStorage is shared, so re-read it.
+    function sync(e: StorageEvent) {
+      if (e.key === "theme") theme.init();
+      if (e.key === "theme-studio") themeStudio.init();
+    }
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
   });
 
   const categoryIcons: Record<string, any> = {
@@ -57,32 +70,38 @@
   );
 </script>
 
-<div class="app">
-  <Sidebar
-    fill
-    collapsible={false}
-    shortkey={false}
-    groups={[{ label: "", items: navItems }]}
-  >
-    {#snippet header()}
-      <div class="sb-header">
-        <LogoGG />
-        <ThemeToggle />
-      </div>
-    {/snippet}
-
-    <!-- Appended after the nav groups (just below "Backgrounds") -->
-    <SidebarItem icon={Palette} label="Identité visuelle">
-      {#snippet content()}
-        <ThemePicker />
+{#if framed}
+  {@render children()}
+{:else}
+  <div class="app">
+    <Sidebar
+      fill
+      collapsible={false}
+      shortkey={false}
+      groups={[{ label: "", items: navItems }]}
+    >
+      {#snippet header()}
+        <div class="sb-header">
+          <LogoGG />
+          <ThemeToggle />
+        </div>
       {/snippet}
-    </SidebarItem>
-  </Sidebar>
 
-  <main class="content">
-    {@render children()}
-  </main>
-</div>
+      <!-- Appended after the nav groups (just below "Backgrounds") -->
+      <SidebarItem icon={Palette} label="Identité visuelle">
+        {#snippet content()}
+          <ThemePicker />
+        {/snippet}
+      </SidebarItem>
+    </Sidebar>
+
+    <main class="content">
+      <ShowroomPreview>
+        {@render children()}
+      </ShowroomPreview>
+    </main>
+  </div>
+{/if}
 
 <Toaster />
 <LiquidGlassFilter />

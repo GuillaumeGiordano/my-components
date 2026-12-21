@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
 	import Tooltip from '$lib/components/ui/tooltip/Tooltip.svelte';
 	import Button from '$lib/components/ui/button/Button.svelte';
 	import { Info, Settings, Trash2, Copy } from '@lucide/svelte';
@@ -17,78 +16,70 @@
 	<!-- POSITIONS -->
 	<section class="variant">
 		<h2>Positions</h2>
-		<ComponentPreview>
-			<div class="demo-row">
-				<Tooltip tip="Tooltip en haut" position="top">
-					<Button variant="outline">Top</Button>
-				</Tooltip>
-				<Tooltip tip="Tooltip en bas" position="bottom">
-					<Button variant="outline">Bottom</Button>
-				</Tooltip>
-				<Tooltip tip="Tooltip à gauche" position="left">
-					<Button variant="outline">Left</Button>
-				</Tooltip>
-				<Tooltip tip="Tooltip à droite" position="right">
-					<Button variant="outline">Right</Button>
-				</Tooltip>
-			</div>
-		</ComponentPreview>
+		<div class="demo-row">
+			<Tooltip tip="Tooltip en haut" position="top">
+				<Button variant="outline">Top</Button>
+			</Tooltip>
+			<Tooltip tip="Tooltip en bas" position="bottom">
+				<Button variant="outline">Bottom</Button>
+			</Tooltip>
+			<Tooltip tip="Tooltip à gauche" position="left">
+				<Button variant="outline">Left</Button>
+			</Tooltip>
+			<Tooltip tip="Tooltip à droite" position="right">
+				<Button variant="outline">Right</Button>
+			</Tooltip>
+		</div>
 	</section>
 
 	<!-- SUR ICÔNES -->
 	<section class="variant">
 		<h2>Sur boutons icône</h2>
-		<ComponentPreview>
-			<div class="demo-row">
-				<Tooltip tip="Informations" position="top">
-					<Button variant="ghost" icon={Info} />
-				</Tooltip>
-				<Tooltip tip="Paramètres" position="top">
-					<Button variant="ghost" icon={Settings} />
-				</Tooltip>
-				<Tooltip tip="Copier" position="top">
-					<Button variant="ghost" icon={Copy} />
-				</Tooltip>
-				<Tooltip tip="Supprimer" position="top">
-					<Button variant="danger" icon={Trash2} />
-				</Tooltip>
-			</div>
-		</ComponentPreview>
+		<div class="demo-row">
+			<Tooltip tip="Informations" position="top">
+				<Button variant="ghost" icon={Info} />
+			</Tooltip>
+			<Tooltip tip="Paramètres" position="top">
+				<Button variant="ghost" icon={Settings} />
+			</Tooltip>
+			<Tooltip tip="Copier" position="top">
+				<Button variant="ghost" icon={Copy} />
+			</Tooltip>
+			<Tooltip tip="Supprimer" position="top">
+				<Button variant="danger" icon={Trash2} />
+			</Tooltip>
+		</div>
 	</section>
 
 	<!-- SUR TEXTE -->
 	<section class="variant">
 		<h2>Sur texte / lien</h2>
-		<ComponentPreview>
-			<div class="demo-prose">
-				<p>
-					Ce composant est conforme au
-					<Tooltip tip="Référentiel Général d'Amélioration de l'Accessibilité" position="top">
-						<span class="underline-dotted" tabindex="0">RGAA</span>
-					</Tooltip>
-					et utilise le pattern
-					<Tooltip tip="Accessible Rich Internet Applications" position="top">
-						<span class="underline-dotted" tabindex="0">ARIA</span>
-					</Tooltip>
-					pour les lecteurs d'écran.
-				</p>
-			</div>
-		</ComponentPreview>
+		<div class="demo-prose">
+			<p>
+				Ce composant est conforme au
+				<Tooltip tip="Référentiel Général d'Amélioration de l'Accessibilité" position="top">
+					<span class="underline-dotted" tabindex="0">RGAA</span>
+				</Tooltip>
+				et utilise le pattern
+				<Tooltip tip="Accessible Rich Internet Applications" position="top">
+					<span class="underline-dotted" tabindex="0">ARIA</span>
+				</Tooltip>
+				pour les lecteurs d'écran.
+			</p>
+		</div>
 	</section>
 
 	<!-- VARIANTES VISUELLES -->
 	<section class="variant">
 		<h2>Sur éléments disabled</h2>
-		<ComponentPreview>
-			<div class="demo-row">
-				<!-- Wrapping disabled button in a span so hover still fires -->
-				<Tooltip tip="Action indisponible pour ce rôle" position="top">
-					<span class="disabled-wrap">
-						<Button disabled>Action</Button>
-					</span>
-				</Tooltip>
-			</div>
-		</ComponentPreview>
+		<div class="demo-row">
+			<!-- Wrapping disabled button in a span so hover still fires -->
+			<Tooltip tip="Action indisponible pour ce rôle" position="top">
+				<span class="disabled-wrap">
+					<Button disabled>Action</Button>
+				</span>
+			</Tooltip>
+		</div>
 	</section>
 
 	<div class="props-table">

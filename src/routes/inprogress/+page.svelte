@@ -1,5 +1,4 @@
 <script>
-  import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
   import NavbarMenu from "$lib/components/ui/navbar-menu/NavbarMenu.svelte";
   import FloatingGroup from "$lib/components/ui/floating-group/FloatingGroup.svelte";
   import {
@@ -42,17 +41,15 @@
   ];
 </script>
 
-<ComponentPreview>
-  <section id="hero" class="section-test">Accueil</section>
-  <section id="process" class="section-test">Méthode</section>
-  <section id="features" class="section-test">Services</section>
-  <section id="faq" class="section-test">FAQ</section>
-  <section id="contact" class="section-test">Contact</section>
+<section id="hero" class="section-test">Accueil</section>
+<section id="process" class="section-test">Méthode</section>
+<section id="features" class="section-test">Services</section>
+<section id="faq" class="section-test">FAQ</section>
+<section id="contact" class="section-test">Contact</section>
 
-  <FloatingGroup position="right">
-    <NavbarMenu side="right" {navItems} />
-  </FloatingGroup>
-</ComponentPreview>
+<FloatingGroup position="right">
+  <NavbarMenu side="right" {navItems} />
+</FloatingGroup>
 
 <style lang="scss">
   .section-test {

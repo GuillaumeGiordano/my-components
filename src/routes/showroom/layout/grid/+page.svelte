@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
 	import Card from '$lib/components/ui/card/Card.svelte';
 	import Grid from '$lib/components/ui/grid/Grid.svelte';
 	import GridItem from '$lib/components/ui/grid/GridItem.svelte';
@@ -22,27 +21,23 @@
 
 	<section class="variant">
 		<h2>Tableau de bord (5 colonnes par défaut)</h2>
-		<ComponentPreview>
-			<Grid>
-				<GridItem span={3}><Card>{#snippet header()}Ventes{/snippet}span 3</Card></GridItem>
-				<GridItem span={2}><Card>{#snippet header()}Contrats{/snippet}span 2</Card></GridItem>
-				<GridItem span={2} rows={2}><Card>{#snippet header()}À traiter{/snippet}span 2 · rows 2</Card></GridItem>
-				<GridItem span={3}><Card>{#snippet header()}Clôture{/snippet}span 3</Card></GridItem>
-				<GridItem span={3}><Card>{#snippet header()}Frais CB{/snippet}span 3</Card></GridItem>
-			</Grid>
-		</ComponentPreview>
+		<Grid>
+			<GridItem span={3}><Card>{#snippet header()}Ventes{/snippet}span 3</Card></GridItem>
+			<GridItem span={2}><Card>{#snippet header()}Contrats{/snippet}span 2</Card></GridItem>
+			<GridItem span={2} rows={2}><Card>{#snippet header()}À traiter{/snippet}span 2 · rows 2</Card></GridItem>
+			<GridItem span={3}><Card>{#snippet header()}Clôture{/snippet}span 3</Card></GridItem>
+			<GridItem span={3}><Card>{#snippet header()}Frais CB{/snippet}span 3</Card></GridItem>
+		</Grid>
 	</section>
 
 	<section class="variant">
 		<h2>Valeurs par palier, position forcée, masquage</h2>
-		<ComponentPreview>
-			<Grid cols={{ base: 1, sm: 2, lg: 4 }} gap="12px" rowHeight="120px">
-				<GridItem span={{ sm: 2, lg: 1 }}><Card>span sm:2 → lg:1</Card></GridItem>
-				<GridItem col={4}><Card>col 4 (forcée en lg)</Card></GridItem>
-				<GridItem hideBelow="lg"><Card>hideBelow="lg"</Card></GridItem>
-				<GridItem span={4}><Card>span 4 (réduit à la largeur disponible)</Card></GridItem>
-			</Grid>
-		</ComponentPreview>
+		<Grid cols={{ base: 1, sm: 2, lg: 4 }} gap="12px" rowHeight="120px">
+			<GridItem span={{ sm: 2, lg: 1 }}><Card>span sm:2 → lg:1</Card></GridItem>
+			<GridItem col={4}><Card>col 4 (forcée en lg)</Card></GridItem>
+			<GridItem hideBelow="lg"><Card>hideBelow="lg"</Card></GridItem>
+			<GridItem span={4}><Card>span 4 (réduit à la largeur disponible)</Card></GridItem>
+		</Grid>
 	</section>
 
 	<div class="props-table">

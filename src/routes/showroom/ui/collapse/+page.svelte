@@ -1,5 +1,4 @@
 <script lang="ts">
-  import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
   import Collapse from "$lib/components/ui/collapse/Collapse.svelte";
   import "$lib/showroom/demo-page.css";
 </script>
@@ -19,88 +18,82 @@
   <!-- VARIANT DEFAULT -->
   <section class="variant">
     <h2>Default — séparateur simple</h2>
-    <ComponentPreview>
-      <div class="demo-col">
-        <Collapse name="rgaa" title="Qu'est-ce que le RGAA ?">
-          Le Référentiel Général d'Amélioration de l'Accessibilité (RGAA) est le cadre
-          réglementaire français qui impose aux organismes publics de rendre leurs sites
-          web accessibles aux personnes en situation de handicap.
-        </Collapse>
+    <div class="demo-col">
+      <Collapse name="rgaa" title="Qu'est-ce que le RGAA ?">
+        Le Référentiel Général d'Amélioration de l'Accessibilité (RGAA) est le cadre
+        réglementaire français qui impose aux organismes publics de rendre leurs sites
+        web accessibles aux personnes en situation de handicap.
+      </Collapse>
 
-        <Collapse name="rgaa" title="Quels navigateurs sont supportés ?">
-          La balise <code>&lt;details&gt;</code> est supportée par tous les navigateurs modernes
-          (Chrome, Firefox, Safari, Edge) sans aucun polyfill nécessaire.
-        </Collapse>
+      <Collapse name="rgaa" title="Quels navigateurs sont supportés ?">
+        La balise <code>&lt;details&gt;</code> est supportée par tous les navigateurs modernes
+        (Chrome, Firefox, Safari, Edge) sans aucun polyfill nécessaire.
+      </Collapse>
 
-        <Collapse name="rgaa" title="Peut-on imbriquer des Collapse ?">
-          Oui, les éléments <code>&lt;details&gt;</code> peuvent être imbriqués librement.
-          Chaque niveau d'imbrication conserve son propre état ouvert/fermé indépendamment.
-        </Collapse>
-      </div>
-    </ComponentPreview>
+      <Collapse name="rgaa" title="Peut-on imbriquer des Collapse ?">
+        Oui, les éléments <code>&lt;details&gt;</code> peuvent être imbriqués librement.
+        Chaque niveau d'imbrication conserve son propre état ouvert/fermé indépendamment.
+      </Collapse>
+    </div>
   </section>
 
   <!-- VARIANT BORDERED -->
   <section class="variant">
     <h2>Bordered — encadré</h2>
 
-    <ComponentPreview>
-      <div class="demo-col">
-        <Collapse variant="bordered" title="Livraison">
-          Les commandes sont expédiées sous 24h ouvrées. La livraison standard prend 3 à 5
-          jours ouvrés selon votre localisation. Un suivi en temps réel est disponible par
-          email.
-        </Collapse>
+    <div class="demo-col">
+      <Collapse variant="bordered" title="Livraison">
+        Les commandes sont expédiées sous 24h ouvrées. La livraison standard prend 3 à 5
+        jours ouvrés selon votre localisation. Un suivi en temps réel est disponible par
+        email.
+      </Collapse>
 
-        <Collapse variant="bordered" title="Retours et remboursements">
-          Vous disposez de 30 jours pour retourner un article non utilisé dans son
-          emballage d'origine. Le remboursement est effectué sous 5 à 10 jours ouvrés
-          après réception du colis retourné.
-        </Collapse>
+      <Collapse variant="bordered" title="Retours et remboursements">
+        Vous disposez de 30 jours pour retourner un article non utilisé dans son
+        emballage d'origine. Le remboursement est effectué sous 5 à 10 jours ouvrés
+        après réception du colis retourné.
+      </Collapse>
 
-        <Collapse variant="bordered" title="Garantie produit">
-          Tous nos produits bénéficient d'une garantie fabricant de 2 ans couvrant les
-          défauts de matériaux et de fabrication. La garantie ne couvre pas les dommages
-          liés à une utilisation incorrecte.
-        </Collapse>
-      </div>
-    </ComponentPreview>
+      <Collapse variant="bordered" title="Garantie produit">
+        Tous nos produits bénéficient d'une garantie fabricant de 2 ans couvrant les
+        défauts de matériaux et de fabrication. La garantie ne couvre pas les dommages
+        liés à une utilisation incorrecte.
+      </Collapse>
+    </div>
   </section>
 
   <!-- VARIANT CARD -->
   <section class="variant">
     <h2>Card — carte élevée</h2>
 
-    <ComponentPreview>
-      <div class="demo-col">
-        <Collapse variant="card" title="Installation">
-          <ol class="steps">
-            <li>Cloner le dépôt : <code>git clone …</code></li>
-            <li>Installer les dépendances : <code>npm install</code></li>
-            <li>Lancer le serveur de développement : <code>npm run dev</code></li>
-          </ol>
-        </Collapse>
+    <div class="demo-col">
+      <Collapse variant="card" title="Installation">
+        <ol class="steps">
+          <li>Cloner le dépôt : <code>git clone …</code></li>
+          <li>Installer les dépendances : <code>npm install</code></li>
+          <li>Lancer le serveur de développement : <code>npm run dev</code></li>
+        </ol>
+      </Collapse>
 
-        <Collapse variant="card" title="Configuration">
-          <p>
-            Copiez <code>.env.example</code> en <code>.env</code> et renseignez les variables
-            suivantes :
-          </p>
+      <Collapse variant="card" title="Configuration">
+        <p>
+          Copiez <code>.env.example</code> en <code>.env</code> et renseignez les variables
+          suivantes :
+        </p>
 
-          <ul class="config-list">
-            <li><code>DATABASE_URL</code> — URL de connexion à la base de données</li>
-            <li><code>SECRET_KEY</code> — Clé secrète pour les sessions</li>
-            <li><code>SMTP_HOST</code> — Serveur d'envoi d'emails</li>
-          </ul>
-        </Collapse>
+        <ul class="config-list">
+          <li><code>DATABASE_URL</code> — URL de connexion à la base de données</li>
+          <li><code>SECRET_KEY</code> — Clé secrète pour les sessions</li>
+          <li><code>SMTP_HOST</code> — Serveur d'envoi d'emails</li>
+        </ul>
+      </Collapse>
 
-        <Collapse variant="card" title="Déploiement">
-          Buildez l'application avec <code>npm run build</code>, puis déployez le dossier
-          <code>build/</code> sur votre hébergeur. Compatible Vercel, Netlify, Railway et tout
-          hébergeur Node.js.
-        </Collapse>
-      </div>
-    </ComponentPreview>
+      <Collapse variant="card" title="Déploiement">
+        Buildez l'application avec <code>npm run build</code>, puis déployez le dossier
+        <code>build/</code> sur votre hébergeur. Compatible Vercel, Netlify, Railway et tout
+        hébergeur Node.js.
+      </Collapse>
+    </div>
   </section>
 
   <div class="props-table">

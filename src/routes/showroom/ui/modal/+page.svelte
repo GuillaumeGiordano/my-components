@@ -1,5 +1,4 @@
 <script lang="ts">
-  import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
   import Modal from "$lib/components/ui/modal/Modal.svelte";
   import Button from "$lib/components/ui/button/Button.svelte";
   import { Trash2 } from "@lucide/svelte";
@@ -21,11 +20,9 @@
   <!-- DEFAULT -->
   <section class="variant">
     <h2>Default — dialog centré</h2>
-    <ComponentPreview>
-      <div class="demo-row">
-        <Button commandfor="default-modal" command="show-modal">Ouvrir la modal</Button>
-      </div>
-    </ComponentPreview>
+    <div class="demo-row">
+      <Button commandfor="default-modal" command="show-modal">Ouvrir la modal</Button>
+    </div>
   </section>
 
   <Modal
@@ -53,11 +50,9 @@
   <!-- DRAWER -->
   <section class="variant">
     <h2>Drawer — panneau latéral</h2>
-    <ComponentPreview>
-      <div class="demo-row">
-        <Button commandfor="drawer-modal" command="show-modal">Ouvrir le drawer</Button>
-      </div>
-    </ComponentPreview>
+    <div class="demo-row">
+      <Button commandfor="drawer-modal" command="show-modal">Ouvrir le drawer</Button>
+    </div>
   </section>
 
   <Modal id="drawer-modal" title="Confirmer la suppression" variant="drawer" size="md">
@@ -79,13 +74,11 @@
   <!-- BOTTOM-SHEET -->
   <section class="variant">
     <h2>Bottom Sheet — panneau en bas</h2>
-    <ComponentPreview>
-      <div class="demo-row">
-        <Button commandfor="bottom-sheet-modal" command="show-modal"
-          >Ouvrir le bottom sheet</Button
-        >
-      </div>
-    </ComponentPreview>
+    <div class="demo-row">
+      <Button commandfor="bottom-sheet-modal" command="show-modal"
+        >Ouvrir le bottom sheet</Button
+      >
+    </div>
   </section>
 
   <Modal
