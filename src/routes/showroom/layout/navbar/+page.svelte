@@ -1,8 +1,8 @@
 <script lang="ts">
   import "$lib/showroom/demo-page.css";
   import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
-  import Navbar from "$lib/components/layout/Navbar.svelte";
-  import Button from "$lib/components/buttons/Button.svelte";
+  import Navbar from "$lib/components/ui/navbar/Navbar.svelte";
+  import Button from "$lib/components/ui/button/Button.svelte";
   import LogoGG from "$lib/showroom/LogoGG.svelte";
   import {
     LayoutDashboard,

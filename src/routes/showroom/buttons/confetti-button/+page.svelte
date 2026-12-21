@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import ConfettiButton from '$lib/components/ui/ConfettiButton.svelte';
+  import ConfettiButton from '$lib/components/ui/confetti-button/ConfettiButton.svelte';
   import { PartyPopper, Heart, Star } from '@lucide/svelte';
 </script>
 <svelte:head><title>Confetti Button</title></svelte:head>

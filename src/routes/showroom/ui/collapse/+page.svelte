@@ -1,6 +1,6 @@
 <script lang="ts">
   import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
-  import Collapse from "$lib/components/ui/Collapse.svelte";
+  import Collapse from "$lib/components/ui/collapse/Collapse.svelte";
   import "$lib/showroom/demo-page.css";
 </script>
 

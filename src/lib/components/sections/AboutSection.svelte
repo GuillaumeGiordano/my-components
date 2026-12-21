@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Component, Snippet } from "svelte";
-  import Badge from "$lib/components/ui/Badge.svelte";
-  import Button from "$lib/components/buttons/Button.svelte";
+  import Badge from "$lib/components/ui/badge/Badge.svelte";
+  import Button from "$lib/components/ui/button/Button.svelte";
 
   let {
     badge,

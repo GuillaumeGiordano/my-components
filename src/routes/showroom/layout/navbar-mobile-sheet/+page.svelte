@@ -1,7 +1,7 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import NavbarMobileSheet from '$lib/components/layout/NavbarMobileSheet.svelte';
-  import FloatingGroup from '$lib/components/layout/FloatingGroup.svelte';
+  import NavbarMobileSheet from '$lib/components/ui/navbar-mobile-sheet/NavbarMobileSheet.svelte';
+  import FloatingGroup from '$lib/components/ui/floating-group/FloatingGroup.svelte';
   import {
     LayoutDashboard, Bell, MessageCircle, Settings, User,
     Search, Bookmark, FileText, Image, Video, Music,

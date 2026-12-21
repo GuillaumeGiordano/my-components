@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import GlitchText from '$lib/components/ui/GlitchText.svelte';
+  import GlitchText from '$lib/components/ui/glitch-text/GlitchText.svelte';
 </script>
 <svelte:head><title>Glitch Text</title></svelte:head>
 <div class="page">

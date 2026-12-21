@@ -1,8 +1,8 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import Table from '$lib/components/ui/Table.svelte';
-  import Badge from '$lib/components/ui/Badge.svelte';
-  import Pagination from '$lib/components/ui/Pagination.svelte';
+  import Table from '$lib/components/ui/table/Table.svelte';
+  import Badge from '$lib/components/ui/badge/Badge.svelte';
+  import Pagination from '$lib/components/ui/pagination/Pagination.svelte';
 
   type User = { id: number; name: string; email: string; role: string; status: string; date: string };
 

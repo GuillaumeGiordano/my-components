@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import Divider from '$lib/components/ui/Divider.svelte';
+  import Divider from '$lib/components/ui/divider/Divider.svelte';
 </script>
 
 <svelte:head><title>Divider — UI — My Components</title></svelte:head>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import MatrixBackground from "$lib/components/backgrounds/MatrixBackground.svelte";
+  import MatrixBackground from "$lib/components/ui/matrix-background/MatrixBackground.svelte";
 </script>
 
 <svelte:head><title>Matrix Background — UI — My Components</title></svelte:head>

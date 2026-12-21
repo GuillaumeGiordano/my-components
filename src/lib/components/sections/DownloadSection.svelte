@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Component, Snippet } from "svelte";
   import { Smartphone, Monitor, Globe } from "@lucide/svelte";
-  import Badge from "$lib/components/ui/Badge.svelte";
+  import Badge from "$lib/components/ui/badge/Badge.svelte";
 
   type Platform = "ios" | "android" | "windows" | "mac" | "linux" | "web";
 

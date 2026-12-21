@@ -1,8 +1,8 @@
 <script lang="ts">
 	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
-	import Card from '$lib/components/ui/Card.svelte';
-	import Grid from '$lib/components/layout/Grid.svelte';
-	import GridItem from '$lib/components/layout/GridItem.svelte';
+	import Card from '$lib/components/ui/card/Card.svelte';
+	import Grid from '$lib/components/ui/grid/Grid.svelte';
+	import GridItem from '$lib/components/ui/grid/GridItem.svelte';
 	import '$lib/showroom/demo-page.css';
 </script>
 

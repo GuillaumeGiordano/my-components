@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import ScrambleText from '$lib/components/ui/ScrambleText.svelte';
+  import ScrambleText from '$lib/components/ui/scramble-text/ScrambleText.svelte';
 </script>
 <svelte:head><title>Scramble Text</title></svelte:head>
 <div class="page">

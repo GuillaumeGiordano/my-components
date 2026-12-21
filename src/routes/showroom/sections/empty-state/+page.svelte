@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import EmptyState from '$lib/components/ui/EmptyState.svelte';
+  import EmptyState from '$lib/components/ui/empty-state/EmptyState.svelte';
   import { Inbox, Search, FolderOpen, AlertCircle } from '@lucide/svelte';
 </script>
 

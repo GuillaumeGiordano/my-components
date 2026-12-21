@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import NumberInput from '$lib/components/forms/NumberInput.svelte';
+  import NumberInput from '$lib/components/ui/number-input/NumberInput.svelte';
 
   let qty   = $state(1);
   let seats = $state(5);

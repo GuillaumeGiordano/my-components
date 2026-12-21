@@ -1,7 +1,7 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import CommandPalette from '$lib/components/ui/CommandPalette.svelte';
-  import type { CommandItem } from '$lib/components/ui/CommandPalette.svelte';
+  import CommandPalette from '$lib/components/ui/command-palette/CommandPalette.svelte';
+  import type { CommandItem } from '$lib/components/ui/command-palette/CommandPalette.svelte';
   import { goto } from '$app/navigation';
 
   const items: CommandItem[] = [

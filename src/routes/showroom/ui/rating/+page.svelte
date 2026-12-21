@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import Rating from '$lib/components/ui/Rating.svelte';
+  import Rating from '$lib/components/ui/rating/Rating.svelte';
 
   let note = $state(0);
 </script>

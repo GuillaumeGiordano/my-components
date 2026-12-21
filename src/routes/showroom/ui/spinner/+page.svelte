@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import Spinner from '$lib/components/ui/Spinner.svelte';
+  import Spinner from '$lib/components/ui/spinner/Spinner.svelte';
 </script>
 
 <svelte:head><title>Spinner — UI — My Components</title></svelte:head>

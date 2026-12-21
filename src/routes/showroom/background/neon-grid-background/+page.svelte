@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import NeonGridBackground from '$lib/components/backgrounds/NeonGridBackground.svelte';
+  import NeonGridBackground from '$lib/components/ui/neon-grid-background/NeonGridBackground.svelte';
 </script>
 <svelte:head><title>Neon Grid Background</title></svelte:head>
 <div class="page">

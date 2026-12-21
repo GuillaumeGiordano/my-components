@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import Button from "$lib/components/buttons/Button.svelte";
-  import HighlightedTitle from "$lib/components/ui/HighlightedTitle.svelte";
+  import Button from "$lib/components/ui/button/Button.svelte";
+  import HighlightedTitle from "$lib/components/ui/highlighted-title/HighlightedTitle.svelte";
 
   let {
     id,

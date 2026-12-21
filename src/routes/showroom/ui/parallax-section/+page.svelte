@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import ParallaxSection from '$lib/components/ui/ParallaxSection.svelte';
+  import ParallaxSection from '$lib/components/ui/parallax-section/ParallaxSection.svelte';
 </script>
 
 <svelte:head><title>Parallax Section — UI</title></svelte:head>

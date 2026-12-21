@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import AuroraBackground from '$lib/components/backgrounds/AuroraBackground.svelte';
+  import AuroraBackground from '$lib/components/ui/aurora-background/AuroraBackground.svelte';
 </script>
 
 <svelte:head><title>Aurora Background — UI — My Components</title></svelte:head>

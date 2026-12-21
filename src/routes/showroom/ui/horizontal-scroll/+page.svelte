@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import HorizontalScroll from '$lib/components/ui/HorizontalScroll.svelte';
+  import HorizontalScroll from '$lib/components/ui/horizontal-scroll/HorizontalScroll.svelte';
 
   const projects = [
     { num: '01', title: 'Dashboard Analytics',   tech: 'SvelteKit · PostgreSQL · D3.js',  color: '#6366f1', emoji: '📊' },

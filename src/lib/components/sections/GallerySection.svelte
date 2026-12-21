@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import Badge from "$lib/components/ui/Badge.svelte";
-  import Modal from "$lib/components/ui/Modal.svelte";
-  import Button from "$lib/components/buttons/Button.svelte";
+  import Badge from "$lib/components/ui/badge/Badge.svelte";
+  import Modal from "$lib/components/ui/modal/Modal.svelte";
+  import Button from "$lib/components/ui/button/Button.svelte";
   import { ChevronLeft, ChevronRight } from "@lucide/svelte";
 
   let {

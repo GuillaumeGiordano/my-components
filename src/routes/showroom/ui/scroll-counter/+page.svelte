@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import ScrollCounter from '$lib/components/ui/ScrollCounter.svelte';
+  import ScrollCounter from '$lib/components/ui/scroll-counter/ScrollCounter.svelte';
 </script>
 
 <svelte:head><title>Scroll Counter — UI</title></svelte:head>

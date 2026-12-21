@@ -1,7 +1,7 @@
 <script lang="ts">
   import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
-  import Modal from "$lib/components/ui/Modal.svelte";
-  import Button from "$lib/components/buttons/Button.svelte";
+  import Modal from "$lib/components/ui/modal/Modal.svelte";
+  import Button from "$lib/components/ui/button/Button.svelte";
   import { Trash2 } from "@lucide/svelte";
   import "$lib/showroom/demo-page.css";
 </script>

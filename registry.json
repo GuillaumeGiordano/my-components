@@ -33,7 +33,7 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/components/buttons/Button.svelte",
+					"path": "src/lib/components/ui/button/Button.svelte",
 					"type": "registry:ui"
 				}
 			],

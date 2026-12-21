@@ -1,13 +1,13 @@
 <script lang="ts">
-  import Button from "$lib/components/buttons/Button.svelte";
-  import Footer from "$lib/components/layout/Footer.svelte";
-  import Navbar from "$lib/components/layout/Navbar.svelte";
+  import Button from "$lib/components/ui/button/Button.svelte";
+  import Footer from "$lib/components/ui/footer/Footer.svelte";
+  import Navbar from "$lib/components/ui/navbar/Navbar.svelte";
   import LogoGG from "$lib/showroom/LogoGG.svelte";
-  import Chatbot from "$lib/components/ui/Chatbot.svelte";
-  import ScrollProgressBar from "$lib/components/ui/ScrollProgressBar.svelte";
-  import ScrollToTop from "$lib/components/ui/ScrollToTop.svelte";
-  import SectionNavDock from "$lib/components/ui/SectionNavDock.svelte";
-  import FloatingGroup from "$lib/components/layout/FloatingGroup.svelte";
+  import Chatbot from "$lib/components/ui/chatbot/Chatbot.svelte";
+  import ScrollProgressBar from "$lib/components/ui/scroll-progress-bar/ScrollProgressBar.svelte";
+  import ScrollToTop from "$lib/components/ui/scroll-to-top/ScrollToTop.svelte";
+  import SectionNavDock from "$lib/components/ui/section-nav-dock/SectionNavDock.svelte";
+  import FloatingGroup from "$lib/components/ui/floating-group/FloatingGroup.svelte";
   import {
     AppWindow,
     CalendarCheck,
@@ -20,7 +20,7 @@
     Sparkles,
   } from "@lucide/svelte";
   import knowledge from "./knowledge.json";
-  import ThemeToggle from "$lib/components/ui/ThemeToggle.svelte";
+  import ThemeToggle from "$lib/components/ui/theme-toggle/ThemeToggle.svelte";
 
   let { children } = $props();
 

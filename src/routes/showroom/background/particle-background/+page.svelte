@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ParticleBackground from "$lib/components/backgrounds/ParticleBackground.svelte";
+  import ParticleBackground from "$lib/components/ui/particle-background/ParticleBackground.svelte";
 </script>
 
 <svelte:head><title>Particle Background — UI — My Components</title></svelte:head>

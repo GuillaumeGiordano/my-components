@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import TypeWriter from '$lib/components/ui/TypeWriter.svelte';
+  import TypeWriter from '$lib/components/ui/typewriter/TypeWriter.svelte';
 </script>
 
 <svelte:head><title>TypeWriter — UI — My Components</title></svelte:head>

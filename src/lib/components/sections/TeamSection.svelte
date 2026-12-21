@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { Component } from "svelte";
-  import Badge from "$lib/components/ui/Badge.svelte";
-  import Avatar from "$lib/components/ui/Avatar.svelte";
-  import Card from "$lib/components/ui/Card.svelte";
+  import Badge from "$lib/components/ui/badge/Badge.svelte";
+  import Avatar from "$lib/components/ui/avatar/Avatar.svelte";
+  import Card from "$lib/components/ui/card/Card.svelte";
 
   let {
     badge,

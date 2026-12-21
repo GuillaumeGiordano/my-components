@@ -1,7 +1,7 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import NavbarMobileRadialScroll from '$lib/components/layout/NavbarMobileRadialScroll.svelte';
-  import FloatingGroup from '$lib/components/layout/FloatingGroup.svelte';
+  import NavbarMobileRadialScroll from '$lib/components/ui/navbar-mobile-radial-scroll/NavbarMobileRadialScroll.svelte';
+  import FloatingGroup from '$lib/components/ui/floating-group/FloatingGroup.svelte';
   import {
     LayoutDashboard, Bell, MessageCircle, Settings,
     User, Search, Bookmark, ShoppingCart, Heart, Star,

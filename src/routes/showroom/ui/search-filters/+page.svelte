@@ -1,9 +1,9 @@
 <script lang="ts">
   import "$lib/showroom/demo-page.css";
-  import SearchFilters from "$lib/components/ui/SearchFilters.svelte";
-  import Pagination    from "$lib/components/ui/Pagination.svelte";
-  import FormInput     from "$lib/components/forms/Input.svelte";
-  import Select        from "$lib/components/forms/Select.svelte";
+  import SearchFilters from "$lib/components/ui/search-filters/SearchFilters.svelte";
+  import Pagination    from "$lib/components/ui/pagination/Pagination.svelte";
+  import FormInput     from "$lib/components/ui/input/Input.svelte";
+  import Select        from "$lib/components/ui/select/Select.svelte";
   import { goto }      from '$app/navigation';
   import { page }      from '$app/state';
 

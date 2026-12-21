@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
-	import Input from '$lib/components/forms/Input.svelte';
-	import Textarea from '$lib/components/forms/Textarea.svelte';
-	import Select from '$lib/components/forms/Select.svelte';
-	import Checkbox from '$lib/components/forms/Checkbox.svelte';
-	import RadioGroup from '$lib/components/forms/RadioGroup.svelte';
-	import Button from '$lib/components/buttons/Button.svelte';
+	import Input from '$lib/components/ui/input/Input.svelte';
+	import Textarea from '$lib/components/ui/textarea/Textarea.svelte';
+	import Select from '$lib/components/ui/select/Select.svelte';
+	import Checkbox from '$lib/components/ui/checkbox/Checkbox.svelte';
+	import RadioGroup from '$lib/components/ui/radio-group/RadioGroup.svelte';
+	import Button from '$lib/components/ui/button/Button.svelte';
 	import { Mail, User, Search } from '@lucide/svelte';
 	import '$lib/showroom/demo-page.css';
 

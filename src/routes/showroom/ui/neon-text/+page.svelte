@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import NeonText from '$lib/components/ui/NeonText.svelte';
+  import NeonText from '$lib/components/ui/neon-text/NeonText.svelte';
 </script>
 <svelte:head><title>Neon Text</title></svelte:head>
 <div class="page">

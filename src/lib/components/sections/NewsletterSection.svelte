@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Badge from "$lib/components/ui/Badge.svelte";
-  import Button from "$lib/components/buttons/Button.svelte";
-  import Card from "$lib/components/ui/Card.svelte";
+  import Badge from "$lib/components/ui/badge/Badge.svelte";
+  import Button from "$lib/components/ui/button/Button.svelte";
+  import Card from "$lib/components/ui/card/Card.svelte";
   import { CheckCircle2 } from "@lucide/svelte";
 
   let {

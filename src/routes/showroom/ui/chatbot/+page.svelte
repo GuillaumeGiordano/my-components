@@ -1,8 +1,8 @@
 <script lang="ts">
   import "$lib/showroom/demo-page.css";
-  import Chatbot from "$lib/components/ui/Chatbot.svelte";
+  import Chatbot from "$lib/components/ui/chatbot/Chatbot.svelte";
   import knowledge from "./knowledge.json";
-  import FloatingGroup from "$lib/components/layout/FloatingGroup.svelte";
+  import FloatingGroup from "$lib/components/ui/floating-group/FloatingGroup.svelte";
 </script>
 
 <svelte:head>

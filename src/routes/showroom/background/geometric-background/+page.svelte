@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import GeometricBackground from '$lib/components/backgrounds/GeometricBackground.svelte';
+  import GeometricBackground from '$lib/components/ui/geometric-background/GeometricBackground.svelte';
 </script>
 
 <svelte:head><title>Geometric Background — UI — My Components</title></svelte:head>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
-	import Footer from '$lib/components/layout/Footer.svelte';
+	import Footer from '$lib/components/ui/footer/Footer.svelte';
 	import '$lib/showroom/demo-page.css';
 
 	const columns = [

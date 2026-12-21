@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import MagneticButton from '$lib/components/ui/MagneticButton.svelte';
+  import MagneticButton from '$lib/components/ui/magnetic-button/MagneticButton.svelte';
   import { Zap, Star, ArrowRight } from '@lucide/svelte';
 </script>
 <svelte:head><title>Magnetic Button</title></svelte:head>

@@ -1,9 +1,9 @@
 <script lang="ts">
   import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
-  import StandardLayout from "$lib/components/layout/StandardLayout.svelte";
-  import Navbar from "$lib/components/layout/Navbar.svelte";
-  import Sidebar from "$lib/components/layout/Sidebar.svelte";
-  import Footer from "$lib/components/layout/Footer.svelte";
+  import StandardLayout from "$lib/components/ui/standard-layout/StandardLayout.svelte";
+  import Navbar from "$lib/components/ui/navbar/Navbar.svelte";
+  import Sidebar from "$lib/components/ui/sidebar/Sidebar.svelte";
+  import Footer from "$lib/components/ui/footer/Footer.svelte";
   import { LayoutDashboard, FolderOpen, Users } from "@lucide/svelte";
   import "$lib/showroom/demo-page.css";
 

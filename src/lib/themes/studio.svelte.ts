@@ -7,8 +7,8 @@
 // It composes the slim `theme` store for light/dark mode, and injects the active
 // theme's colors/axes at runtime via style.setProperty + classes on <html>.
 
-import { THEMES, type Theme } from './catalog';
-import { theme } from '../theme.svelte';
+import { THEMES, type Theme } from './catalog.js';
+import { theme } from '../theme.svelte.js';
 
 // ── CSS class lists for cleanup ────────────────────────────────────────────
 

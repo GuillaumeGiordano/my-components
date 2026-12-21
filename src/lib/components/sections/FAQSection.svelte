@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Badge from "$lib/components/ui/Badge.svelte";
-  import Collapse from "$lib/components/ui/Collapse.svelte";
+  import Badge from "$lib/components/ui/badge/Badge.svelte";
+  import Collapse from "$lib/components/ui/collapse/Collapse.svelte";
 
   let {
     id,

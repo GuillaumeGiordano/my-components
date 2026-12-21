@@ -1,8 +1,8 @@
 <script lang="ts">
   import HeroSection from "$lib/components/sections/HeroSection.svelte";
 
-  import Carousel from "$lib/components/ui/Carousel.svelte";
-  import ParticleBackground from "$lib/components/backgrounds/ParticleBackground.svelte";
+  import Carousel from "$lib/components/ui/carousel/Carousel.svelte";
+  import ParticleBackground from "$lib/components/ui/particle-background/ParticleBackground.svelte";
 
   const cardSlides = [
     {

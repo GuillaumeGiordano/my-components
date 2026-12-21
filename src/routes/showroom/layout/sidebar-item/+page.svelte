@@ -1,7 +1,7 @@
 <script lang="ts">
   import "$lib/showroom/demo-page.css";
-  import SidebarItem from "$lib/components/ui/SidebarItem.svelte";
-  import Sidebar from "$lib/components/layout/Sidebar.svelte";
+  import SidebarItem from "$lib/components/ui/sidebar/SidebarItem.svelte";
+  import Sidebar from "$lib/components/ui/sidebar/Sidebar.svelte";
   import {
     LayoutDashboard,
     Users,

@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import Breadcrumb from '$lib/components/ui/Breadcrumb.svelte';
+  import Breadcrumb from '$lib/components/ui/breadcrumb/Breadcrumb.svelte';
 </script>
 
 <svelte:head><title>Breadcrumb — UI — My Components</title></svelte:head>

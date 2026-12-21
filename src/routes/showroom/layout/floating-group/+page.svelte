@@ -1,8 +1,8 @@
 <script lang="ts">
   import "$lib/showroom/demo-page.css";
-  import FloatingGroup from "$lib/components/layout/FloatingGroup.svelte";
-  import ScrollToTop from "$lib/components/ui/ScrollToTop.svelte";
-  import SpeedDial from "$lib/components/ui/SpeedDial.svelte";
+  import FloatingGroup from "$lib/components/ui/floating-group/FloatingGroup.svelte";
+  import ScrollToTop from "$lib/components/ui/scroll-to-top/ScrollToTop.svelte";
+  import SpeedDial from "$lib/components/ui/speed-dial/SpeedDial.svelte";
   import { Settings, Bell, User } from "@lucide/svelte";
 </script>
 

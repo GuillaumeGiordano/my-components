@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import MorphText from '$lib/components/ui/MorphText.svelte';
+  import MorphText from '$lib/components/ui/morph-text/MorphText.svelte';
 </script>
 <svelte:head><title>Morph Text</title></svelte:head>
 <div class="page">

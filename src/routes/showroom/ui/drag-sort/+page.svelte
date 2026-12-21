@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import DragSort from '$lib/components/ui/DragSort.svelte';
+  import DragSort from '$lib/components/ui/drag-sort/DragSort.svelte';
   import { GripVertical } from '@lucide/svelte';
 
   type Task = { id: number; label: string; priority: 'haute' | 'moyenne' | 'basse' };

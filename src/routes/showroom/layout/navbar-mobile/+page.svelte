@@ -1,8 +1,8 @@
 <script lang="ts">
   import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
-  import Navbar from "$lib/components/layout/Navbar.svelte";
-  import NavbarMobile from "$lib/components/layout/NavbarMobile.svelte";
-  import ButtonActionItem from "$lib/components/ui/ButtonActionItem.svelte";
+  import Navbar from "$lib/components/ui/navbar/Navbar.svelte";
+  import NavbarMobile from "$lib/components/ui/navbar-mobile/NavbarMobile.svelte";
+  import ButtonActionItem from "$lib/components/ui/button-action/ButtonActionItem.svelte";
   import { Home, Search, Bell, User, Settings, HelpCircle, LogOut } from "@lucide/svelte";
   import "$lib/showroom/demo-page.css";
 

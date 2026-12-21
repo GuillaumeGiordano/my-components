@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import ZoomReveal from '$lib/components/ui/ZoomReveal.svelte';
+  import ZoomReveal from '$lib/components/ui/zoom-reveal/ZoomReveal.svelte';
   import { Zap, Shield, Star, Globe, Cpu, Lock } from '@lucide/svelte';
 
   const features = [

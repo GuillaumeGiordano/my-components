@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import Progress from '$lib/components/ui/Progress.svelte';
+  import Progress from '$lib/components/ui/progress/Progress.svelte';
 
   let val = $state(65);
 </script>

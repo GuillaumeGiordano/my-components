@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import RainBackground from '$lib/components/backgrounds/RainBackground.svelte';
+  import RainBackground from '$lib/components/ui/rain-background/RainBackground.svelte';
 </script>
 <svelte:head><title>Rain Background</title></svelte:head>
 <div class="page">

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Sidebar from "$lib/components/layout/Sidebar.svelte";
-  import Avatar from "$lib/components/ui/Avatar.svelte";
-  import ThemeToggle from "$lib/components/ui/ThemeToggle.svelte";
+  import Sidebar from "$lib/components/ui/sidebar/Sidebar.svelte";
+  import Avatar from "$lib/components/ui/avatar/Avatar.svelte";
+  import ThemeToggle from "$lib/components/ui/theme-toggle/ThemeToggle.svelte";
   import {
     LayoutDashboard,
     BarChart2,

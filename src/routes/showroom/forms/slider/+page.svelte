@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import Slider from '$lib/components/forms/Slider.svelte';
+  import Slider from '$lib/components/ui/slider/Slider.svelte';
 
   let volume = $state(60);
   let price  = $state(250);

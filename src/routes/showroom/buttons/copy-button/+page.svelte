@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import CopyButton from '$lib/components/ui/CopyButton.svelte';
+  import CopyButton from '$lib/components/ui/copy-button/CopyButton.svelte';
 </script>
 
 <svelte:head><title>CopyButton — UI — My Components</title></svelte:head>

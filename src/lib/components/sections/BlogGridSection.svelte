@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Badge from "$lib/components/ui/Badge.svelte";
-  import Card from "$lib/components/ui/Card.svelte";
-  import Avatar from "$lib/components/ui/Avatar.svelte";
-  import Button from "$lib/components/buttons/Button.svelte";
+  import Badge from "$lib/components/ui/badge/Badge.svelte";
+  import Card from "$lib/components/ui/card/Card.svelte";
+  import Avatar from "$lib/components/ui/avatar/Avatar.svelte";
+  import Button from "$lib/components/ui/button/Button.svelte";
   import { Clock } from "@lucide/svelte";
 
   let {

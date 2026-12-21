@@ -1,6 +1,6 @@
 <script lang="ts">
   import '$lib/showroom/demo-page.css';
-  import Pagination from '$lib/components/ui/Pagination.svelte';
+  import Pagination from '$lib/components/ui/pagination/Pagination.svelte';
 
   let page1    = $state(1);
   let page2    = $state(5);
