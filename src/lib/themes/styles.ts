@@ -246,6 +246,33 @@ export const STYLES: Style[] = [
 	}
 ];
 
+/**
+ * Base values (as in tokens.css) of every token a style may set, palette colors excepted.
+ * The theme studio writes them before a newly picked style, so nothing of the statically
+ * imported style survives the switch.
+ */
+export const STYLE_DEFAULTS: StyleTokens = {
+	'--radius-sm': '4px',
+	'--radius-md': '6px',
+	'--radius-lg': '8px',
+	'--radius-xl': '10px',
+	'--shadow-sm': '0 1px 2px rgba(0, 0, 0, 0.06)',
+	'--shadow-md': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+	'--shadow-lg': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+	'--surface-opacity': '100%',
+	'--surface-backdrop': 'none',
+	'--surface-highlight': '0 0 #0000',
+	'--field-inset': '0 0 #0000',
+	'--control-depth': '0 0 #0000',
+	'--font-display': 'var(--font-sans)',
+	'--font-body': 'var(--font-sans)',
+	'--transition-fast': '0.15s ease',
+	'--transition-base': '0.25s ease',
+	'--heading-weight': '700',
+	'--heading-tracking': '-0.025em',
+	'--leading-base': '1.6'
+};
+
 // ─── CSS ────────────────────────────────────────────────────────────────────
 
 export const TEXTURES: Record<NonNullable<Style['texture']>, string> = {

@@ -43,7 +43,7 @@ The library defines these in `src/lib/styles/tokens.css` (imported via `@guillau
 | `--text-muted` | `#475569` | Secondary text |
 | `--text-subtle` | `#94a3b8` | Placeholders, hints |
 | `--text-heading` | `#0f172a` | Headings |
-| `--primary` | `#2563eb` | Accent color (changes per theme) |
+| `--primary` | `#2563eb` | Accent color (changes per palette) |
 | `--primary-hover` | `#1d4ed8` | Accent hover |
 | `--primary-fg` | `#ffffff` | Text on primary bg |
 | `--primary-subtle` | `#dbeafe` | Light accent bg |
@@ -109,7 +109,8 @@ Dark mode: overridden via `.dark` class on `<html>`. Applied automatically by `t
 | `<CopyButton>` | Copy to clipboard. Props: `text` |
 | `<Toaster>` | Toast container — add once in root layout |
 | `<ThemeToggle>` | Light/dark toggle button — no props |
-| `<ThemePicker>` | Full theme picker grid — no props |
+| `<ThemePicker>` | Palette + style picker (runtime switching) — no props, needs `themeStudio.init({ palette, style })` (the statically imported ids) |
+| `<LiquidGlassFilter>` | SVG refraction for the `liquid-glass` style (Chromium; others keep frosted glass) — mount once |
 
 ### Layout
 
@@ -131,7 +132,7 @@ belongs to the client: no dependency on this repo, no forced updates. Only the c
 project uses are copied, with their helpers and npm dependencies.
 
 Item names = component folders (`button`, `select`, `date-picker`…), helpers (`id`, `calendar`,
-`theme`, `theme-studio`, `toast`), `tokens`, and themes (`theme-<id>`). Full list:
+`theme`, `theme-studio`, `toast`), `tokens`, palettes (`palette-<id>`) and styles (`style-<id>`). Full list:
 `https://guillaumegiordano.github.io/my-components/r/index.json`.
 
 ### 1. `components.json` at the project root
@@ -163,7 +164,7 @@ the alias is not in `tsconfig.json`, run `pnpm exec svelte-kit sync` first.
 ```bash
 R=https://guillaumegiordano.github.io/my-components/r
 pnpm dlx shadcn-svelte@latest add $R/tokens.json $R/theme.json $R/toaster.json $R/theme-toggle.json
-pnpm dlx shadcn-svelte@latest add $R/theme-tron.json             # optional — omit = blue
+pnpm dlx shadcn-svelte@latest add $R/palette-ember.json $R/style-minimal.json   # optional — omit = blue, flat
 pnpm dlx shadcn-svelte@latest add $R/input.json $R/select.json $R/modal.json   # …as needed
 ```
 Registry dependencies follow automatically (`select` brings `id` and `tokens`, `theme-toggle`
@@ -174,7 +175,8 @@ then review the `git diff` (it replaces local edits).
 ```css
 @import 'tailwindcss';
 @import '../lib/styles/tokens.css';          /* base + BLUE by default ('./lib/…' from src/app.css) */
-@import '../lib/styles/themes/tron.css';     /* optional — ONE theme to override the look */
+@import '../lib/styles/palettes/ember.css';  /* optional — ONE palette: the colors */
+@import '../lib/styles/styles/minimal.css';  /* optional — ONE style: shapes, shadows, fonts, surfaces */
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -185,11 +187,11 @@ html {
 }
 ```
 The `html` rule is required: `tokens.css` only defines variables, so without it the page
-background ignores the theme and dark mode. **Change the theme = add its item and change that one
-import line.** Available ids: `default`, `midnight`, `nature`, `corporate`, `warm`, `playful`,
-`dark-side`, `rebel`, `deadpool`, `man-of-steel`, `tron`, `delorean`, `gotham`, `versailles`,
-`barbie`, `matrix`, `alien`, `avatar`, `stranger-things`, `mandalorian`, `slytherin`, `art-deco`,
-`bauhaus`, `vaporwave`, `memphis`, `lave`, `abyssal`, `sakura`.
+background ignores the theme and dark mode. **The look = one palette × one style**: change either
+by adding its item and changing its import line (palette first, then style). Any palette goes with
+any style. Palettes: `ocean`, `amethyst`, `marble`, `ember`, `crimson`, `gilded`, `blossom`, `graphite`. Styles: `default`, `minimal`, `maximal`, `neumorphism`, `claymorphism`, `skeuomorphism`, `glassmorphism`,
+`liquid-glass`, `spatial`.
+The `liquid-glass` style refracts only with `<LiquidGlassFilter />` mounted in the root layout.
 
 ### 4. `app.html` — anti-flash script in `<head>` (paste verbatim, dark-mode only)
 ```html
@@ -225,10 +227,11 @@ import { toast } from '#lib/stores/toast.svelte.js';
 ```
 The props tables above are the same; only the import path changes.
 
-> **Runtime theme switching (optional):** to let end-users flip between all 28 themes live, add
-> `theme-picker` (brings `theme-studio`), call `themeStudio.init()` on mount and swap the
-> anti-flash script for `THEME_STUDIO_INIT_SCRIPT`. This ships the whole catalog — most apps
-> don't need it.
+> **Runtime theme switching (optional):** to let end-users pick the palette and the style live,
+> add `theme-picker` (brings `theme-studio`), call `themeStudio.init({ palette: 'ember', style: 'minimal' })`
+> on mount (the ids of your static imports; the studio only overrides what the user picks) and swap the
+> anti-flash script for `THEME_STUDIO_INIT_SCRIPT`. This ships every palette and style — most
+> apps don't need it.
 
 ### Legacy: apps installed with `github:GuillaumeGiordano/my-components`
 Older apps still import from `@guillaumeg/ui`, served from the committed `package/` folder. They
@@ -294,7 +297,7 @@ Those apps then run `pnpm update @guillaumeg/ui`.
 ```bash
 pnpm dev              # Showcase app (localhost:5173)
 pnpm check            # TypeScript check
-pnpm generate:themes  # Regenerate src/lib/styles/themes/*.css from THEMES
+pnpm generate:themes  # Regenerate the palette and style CSS (fails on a contrast error)
 pnpm package          # Build library → /package (runs generate:themes first)
 pnpm registry:build   # Generate registry.json, then build the registry → static/r
 ```
@@ -305,5 +308,7 @@ pnpm registry:build   # Generate registry.json, then build the registry → stat
 > `scripts/registry-categories.json`. Every push to `main` publishes the registry on GitHub Pages
 > (`.github/workflows/registry.yml`): `https://guillaumegiordano.github.io/my-components/r/<item>.json`.
 
-> To add/edit a theme: change `src/lib/themes/catalog.ts` (`THEMES`), then
-> `pnpm generate:themes`. The CSS files are generated — never edit them by hand.
+> To add/edit a palette or a style: change `src/lib/themes/palettes.ts` (`PALETTES`: main, second,
+> accent — the 60-30-10 rule) or `src/lib/themes/styles.ts` (`STYLES`), then `pnpm generate:themes`.
+> The CSS files in `src/lib/styles/palettes/` and `src/lib/styles/styles/` are generated — never
+> edit them by hand.

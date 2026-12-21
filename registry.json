@@ -12,7 +12,7 @@
 			"name": "tokens",
 			"type": "registry:file",
 			"title": "Design tokens",
-			"description": "CSS design tokens (colors, radii, shadows, field font size) with the default blue theme and dark mode.",
+			"description": "CSS design tokens (colors, radii, shadows, field font size) with the default blue look and dark mode.",
 			"docs": "Import the tokens in your global CSS: @import \"$lib/styles/tokens.css\" (path relative to that file).",
 			"dependencies": [],
 			"devDependencies": [],
@@ -61,7 +61,7 @@
 			"name": "theme",
 			"type": "registry:lib",
 			"title": "theme",
-			"description": "Shared helper: theme.svelte.ts, themes/catalog.ts.",
+			"description": "Shared helper: theme.svelte.ts.",
 			"dependencies": [],
 			"devDependencies": [],
 			"registryDependencies": [],
@@ -70,11 +70,6 @@
 					"path": "src/lib/theme.svelte.ts",
 					"type": "registry:lib",
 					"target": "~/src/lib/theme.svelte.ts"
-				},
-				{
-					"path": "src/lib/themes/catalog.ts",
-					"type": "registry:lib",
-					"target": "~/src/lib/themes/catalog.ts"
 				}
 			]
 		},
@@ -82,17 +77,25 @@
 			"name": "theme-studio",
 			"type": "registry:lib",
 			"title": "theme-studio",
-			"description": "Shared helper: themes/studio.svelte.ts.",
+			"description": "Shared helper: themes/studio.svelte.ts, themes/palettes.ts, themes/styles.ts.",
 			"dependencies": [],
 			"devDependencies": [],
-			"registryDependencies": [
-				"local:theme"
-			],
+			"registryDependencies": [],
 			"files": [
 				{
 					"path": "src/lib/themes/studio.svelte.ts",
 					"type": "registry:lib",
 					"target": "~/src/lib/themes/studio.svelte.ts"
+				},
+				{
+					"path": "src/lib/themes/palettes.ts",
+					"type": "registry:lib",
+					"target": "~/src/lib/themes/palettes.ts"
+				},
+				{
+					"path": "src/lib/themes/styles.ts",
+					"type": "registry:lib",
+					"target": "~/src/lib/themes/styles.ts"
 				}
 			]
 		},
@@ -113,10 +116,10 @@
 			]
 		},
 		{
-			"name": "theme-abyssal",
+			"name": "palette-amethyst",
 			"type": "registry:file",
-			"title": "Theme: abyssal",
-			"description": "Static CSS theme \"abyssal\": import it after tokens.css to override the default blue look.",
+			"title": "Palette: amethyst",
+			"description": "Color palette (60-30-10, light and dark) \"amethyst\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -127,17 +130,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/abyssal.css",
+					"path": "src/lib/styles/palettes/amethyst.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/abyssal.css"
+					"target": "~/src/lib/styles/palettes/amethyst.css"
 				}
 			]
 		},
 		{
-			"name": "theme-alien",
+			"name": "palette-blossom",
 			"type": "registry:file",
-			"title": "Theme: alien",
-			"description": "Static CSS theme \"alien\": import it after tokens.css to override the default blue look.",
+			"title": "Palette: blossom",
+			"description": "Color palette (60-30-10, light and dark) \"blossom\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -148,17 +151,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/alien.css",
+					"path": "src/lib/styles/palettes/blossom.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/alien.css"
+					"target": "~/src/lib/styles/palettes/blossom.css"
 				}
 			]
 		},
 		{
-			"name": "theme-art-deco",
+			"name": "palette-crimson",
 			"type": "registry:file",
-			"title": "Theme: art-deco",
-			"description": "Static CSS theme \"art-deco\": import it after tokens.css to override the default blue look.",
+			"title": "Palette: crimson",
+			"description": "Color palette (60-30-10, light and dark) \"crimson\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -169,17 +172,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/art-deco.css",
+					"path": "src/lib/styles/palettes/crimson.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/art-deco.css"
+					"target": "~/src/lib/styles/palettes/crimson.css"
 				}
 			]
 		},
 		{
-			"name": "theme-avatar",
+			"name": "palette-ember",
 			"type": "registry:file",
-			"title": "Theme: avatar",
-			"description": "Static CSS theme \"avatar\": import it after tokens.css to override the default blue look.",
+			"title": "Palette: ember",
+			"description": "Color palette (60-30-10, light and dark) \"ember\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -190,17 +193,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/avatar.css",
+					"path": "src/lib/styles/palettes/ember.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/avatar.css"
+					"target": "~/src/lib/styles/palettes/ember.css"
 				}
 			]
 		},
 		{
-			"name": "theme-barbie",
+			"name": "palette-gilded",
 			"type": "registry:file",
-			"title": "Theme: barbie",
-			"description": "Static CSS theme \"barbie\": import it after tokens.css to override the default blue look.",
+			"title": "Palette: gilded",
+			"description": "Color palette (60-30-10, light and dark) \"gilded\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -211,17 +214,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/barbie.css",
+					"path": "src/lib/styles/palettes/gilded.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/barbie.css"
+					"target": "~/src/lib/styles/palettes/gilded.css"
 				}
 			]
 		},
 		{
-			"name": "theme-bauhaus",
+			"name": "palette-graphite",
 			"type": "registry:file",
-			"title": "Theme: bauhaus",
-			"description": "Static CSS theme \"bauhaus\": import it after tokens.css to override the default blue look.",
+			"title": "Palette: graphite",
+			"description": "Color palette (60-30-10, light and dark) \"graphite\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -232,17 +235,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/bauhaus.css",
+					"path": "src/lib/styles/palettes/graphite.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/bauhaus.css"
+					"target": "~/src/lib/styles/palettes/graphite.css"
 				}
 			]
 		},
 		{
-			"name": "theme-corporate",
+			"name": "palette-marble",
 			"type": "registry:file",
-			"title": "Theme: corporate",
-			"description": "Static CSS theme \"corporate\": import it after tokens.css to override the default blue look.",
+			"title": "Palette: marble",
+			"description": "Color palette (60-30-10, light and dark) \"marble\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -253,17 +256,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/corporate.css",
+					"path": "src/lib/styles/palettes/marble.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/corporate.css"
+					"target": "~/src/lib/styles/palettes/marble.css"
 				}
 			]
 		},
 		{
-			"name": "theme-dark-side",
+			"name": "palette-ocean",
 			"type": "registry:file",
-			"title": "Theme: dark-side",
-			"description": "Static CSS theme \"dark-side\": import it after tokens.css to override the default blue look.",
+			"title": "Palette: ocean",
+			"description": "Color palette (60-30-10, light and dark) \"ocean\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -274,17 +277,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/dark-side.css",
+					"path": "src/lib/styles/palettes/ocean.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/dark-side.css"
+					"target": "~/src/lib/styles/palettes/ocean.css"
 				}
 			]
 		},
 		{
-			"name": "theme-deadpool",
+			"name": "style-claymorphism",
 			"type": "registry:file",
-			"title": "Theme: deadpool",
-			"description": "Static CSS theme \"deadpool\": import it after tokens.css to override the default blue look.",
+			"title": "Style: claymorphism",
+			"description": "Style (radii, shadows, fonts, surfaces) \"claymorphism\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -295,17 +298,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/deadpool.css",
+					"path": "src/lib/styles/styles/claymorphism.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/deadpool.css"
+					"target": "~/src/lib/styles/styles/claymorphism.css"
 				}
 			]
 		},
 		{
-			"name": "theme-default",
+			"name": "style-default",
 			"type": "registry:file",
-			"title": "Theme: default",
-			"description": "Static CSS theme \"default\": import it after tokens.css to override the default blue look.",
+			"title": "Style: default",
+			"description": "Style (radii, shadows, fonts, surfaces) \"default\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -316,17 +319,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/default.css",
+					"path": "src/lib/styles/styles/default.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/default.css"
+					"target": "~/src/lib/styles/styles/default.css"
 				}
 			]
 		},
 		{
-			"name": "theme-delorean",
+			"name": "style-glassmorphism",
 			"type": "registry:file",
-			"title": "Theme: delorean",
-			"description": "Static CSS theme \"delorean\": import it after tokens.css to override the default blue look.",
+			"title": "Style: glassmorphism",
+			"description": "Style (radii, shadows, fonts, surfaces) \"glassmorphism\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -337,17 +340,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/delorean.css",
+					"path": "src/lib/styles/styles/glassmorphism.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/delorean.css"
+					"target": "~/src/lib/styles/styles/glassmorphism.css"
 				}
 			]
 		},
 		{
-			"name": "theme-gotham",
+			"name": "style-liquid-glass",
 			"type": "registry:file",
-			"title": "Theme: gotham",
-			"description": "Static CSS theme \"gotham\": import it after tokens.css to override the default blue look.",
+			"title": "Style: liquid-glass",
+			"description": "Style (radii, shadows, fonts, surfaces) \"liquid-glass\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -358,17 +361,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/gotham.css",
+					"path": "src/lib/styles/styles/liquid-glass.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/gotham.css"
+					"target": "~/src/lib/styles/styles/liquid-glass.css"
 				}
 			]
 		},
 		{
-			"name": "theme-lave",
+			"name": "style-maximal",
 			"type": "registry:file",
-			"title": "Theme: lave",
-			"description": "Static CSS theme \"lave\": import it after tokens.css to override the default blue look.",
+			"title": "Style: maximal",
+			"description": "Style (radii, shadows, fonts, surfaces) \"maximal\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -379,17 +382,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/lave.css",
+					"path": "src/lib/styles/styles/maximal.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/lave.css"
+					"target": "~/src/lib/styles/styles/maximal.css"
 				}
 			]
 		},
 		{
-			"name": "theme-man-of-steel",
+			"name": "style-minimal",
 			"type": "registry:file",
-			"title": "Theme: man-of-steel",
-			"description": "Static CSS theme \"man-of-steel\": import it after tokens.css to override the default blue look.",
+			"title": "Style: minimal",
+			"description": "Style (radii, shadows, fonts, surfaces) \"minimal\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -400,17 +403,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/man-of-steel.css",
+					"path": "src/lib/styles/styles/minimal.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/man-of-steel.css"
+					"target": "~/src/lib/styles/styles/minimal.css"
 				}
 			]
 		},
 		{
-			"name": "theme-mandalorian",
+			"name": "style-neumorphism",
 			"type": "registry:file",
-			"title": "Theme: mandalorian",
-			"description": "Static CSS theme \"mandalorian\": import it after tokens.css to override the default blue look.",
+			"title": "Style: neumorphism",
+			"description": "Style (radii, shadows, fonts, surfaces) \"neumorphism\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -421,17 +424,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/mandalorian.css",
+					"path": "src/lib/styles/styles/neumorphism.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/mandalorian.css"
+					"target": "~/src/lib/styles/styles/neumorphism.css"
 				}
 			]
 		},
 		{
-			"name": "theme-matrix",
+			"name": "style-skeuomorphism",
 			"type": "registry:file",
-			"title": "Theme: matrix",
-			"description": "Static CSS theme \"matrix\": import it after tokens.css to override the default blue look.",
+			"title": "Style: skeuomorphism",
+			"description": "Style (radii, shadows, fonts, surfaces) \"skeuomorphism\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -442,17 +445,17 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/matrix.css",
+					"path": "src/lib/styles/styles/skeuomorphism.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/matrix.css"
+					"target": "~/src/lib/styles/styles/skeuomorphism.css"
 				}
 			]
 		},
 		{
-			"name": "theme-memphis",
+			"name": "style-spatial",
 			"type": "registry:file",
-			"title": "Theme: memphis",
-			"description": "Static CSS theme \"memphis\": import it after tokens.css to override the default blue look.",
+			"title": "Style: spatial",
+			"description": "Style (radii, shadows, fonts, surfaces) \"spatial\": import it after tokens.css.",
 			"categories": [
 				"themes"
 			],
@@ -463,240 +466,9 @@
 			],
 			"files": [
 				{
-					"path": "src/lib/styles/themes/memphis.css",
+					"path": "src/lib/styles/styles/spatial.css",
 					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/memphis.css"
-				}
-			]
-		},
-		{
-			"name": "theme-midnight",
-			"type": "registry:file",
-			"title": "Theme: midnight",
-			"description": "Static CSS theme \"midnight\": import it after tokens.css to override the default blue look.",
-			"categories": [
-				"themes"
-			],
-			"dependencies": [],
-			"devDependencies": [],
-			"registryDependencies": [
-				"local:tokens"
-			],
-			"files": [
-				{
-					"path": "src/lib/styles/themes/midnight.css",
-					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/midnight.css"
-				}
-			]
-		},
-		{
-			"name": "theme-nature",
-			"type": "registry:file",
-			"title": "Theme: nature",
-			"description": "Static CSS theme \"nature\": import it after tokens.css to override the default blue look.",
-			"categories": [
-				"themes"
-			],
-			"dependencies": [],
-			"devDependencies": [],
-			"registryDependencies": [
-				"local:tokens"
-			],
-			"files": [
-				{
-					"path": "src/lib/styles/themes/nature.css",
-					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/nature.css"
-				}
-			]
-		},
-		{
-			"name": "theme-playful",
-			"type": "registry:file",
-			"title": "Theme: playful",
-			"description": "Static CSS theme \"playful\": import it after tokens.css to override the default blue look.",
-			"categories": [
-				"themes"
-			],
-			"dependencies": [],
-			"devDependencies": [],
-			"registryDependencies": [
-				"local:tokens"
-			],
-			"files": [
-				{
-					"path": "src/lib/styles/themes/playful.css",
-					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/playful.css"
-				}
-			]
-		},
-		{
-			"name": "theme-rebel",
-			"type": "registry:file",
-			"title": "Theme: rebel",
-			"description": "Static CSS theme \"rebel\": import it after tokens.css to override the default blue look.",
-			"categories": [
-				"themes"
-			],
-			"dependencies": [],
-			"devDependencies": [],
-			"registryDependencies": [
-				"local:tokens"
-			],
-			"files": [
-				{
-					"path": "src/lib/styles/themes/rebel.css",
-					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/rebel.css"
-				}
-			]
-		},
-		{
-			"name": "theme-sakura",
-			"type": "registry:file",
-			"title": "Theme: sakura",
-			"description": "Static CSS theme \"sakura\": import it after tokens.css to override the default blue look.",
-			"categories": [
-				"themes"
-			],
-			"dependencies": [],
-			"devDependencies": [],
-			"registryDependencies": [
-				"local:tokens"
-			],
-			"files": [
-				{
-					"path": "src/lib/styles/themes/sakura.css",
-					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/sakura.css"
-				}
-			]
-		},
-		{
-			"name": "theme-slytherin",
-			"type": "registry:file",
-			"title": "Theme: slytherin",
-			"description": "Static CSS theme \"slytherin\": import it after tokens.css to override the default blue look.",
-			"categories": [
-				"themes"
-			],
-			"dependencies": [],
-			"devDependencies": [],
-			"registryDependencies": [
-				"local:tokens"
-			],
-			"files": [
-				{
-					"path": "src/lib/styles/themes/slytherin.css",
-					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/slytherin.css"
-				}
-			]
-		},
-		{
-			"name": "theme-stranger-things",
-			"type": "registry:file",
-			"title": "Theme: stranger-things",
-			"description": "Static CSS theme \"stranger-things\": import it after tokens.css to override the default blue look.",
-			"categories": [
-				"themes"
-			],
-			"dependencies": [],
-			"devDependencies": [],
-			"registryDependencies": [
-				"local:tokens"
-			],
-			"files": [
-				{
-					"path": "src/lib/styles/themes/stranger-things.css",
-					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/stranger-things.css"
-				}
-			]
-		},
-		{
-			"name": "theme-tron",
-			"type": "registry:file",
-			"title": "Theme: tron",
-			"description": "Static CSS theme \"tron\": import it after tokens.css to override the default blue look.",
-			"categories": [
-				"themes"
-			],
-			"dependencies": [],
-			"devDependencies": [],
-			"registryDependencies": [
-				"local:tokens"
-			],
-			"files": [
-				{
-					"path": "src/lib/styles/themes/tron.css",
-					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/tron.css"
-				}
-			]
-		},
-		{
-			"name": "theme-vaporwave",
-			"type": "registry:file",
-			"title": "Theme: vaporwave",
-			"description": "Static CSS theme \"vaporwave\": import it after tokens.css to override the default blue look.",
-			"categories": [
-				"themes"
-			],
-			"dependencies": [],
-			"devDependencies": [],
-			"registryDependencies": [
-				"local:tokens"
-			],
-			"files": [
-				{
-					"path": "src/lib/styles/themes/vaporwave.css",
-					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/vaporwave.css"
-				}
-			]
-		},
-		{
-			"name": "theme-versailles",
-			"type": "registry:file",
-			"title": "Theme: versailles",
-			"description": "Static CSS theme \"versailles\": import it after tokens.css to override the default blue look.",
-			"categories": [
-				"themes"
-			],
-			"dependencies": [],
-			"devDependencies": [],
-			"registryDependencies": [
-				"local:tokens"
-			],
-			"files": [
-				{
-					"path": "src/lib/styles/themes/versailles.css",
-					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/versailles.css"
-				}
-			]
-		},
-		{
-			"name": "theme-warm",
-			"type": "registry:file",
-			"title": "Theme: warm",
-			"description": "Static CSS theme \"warm\": import it after tokens.css to override the default blue look.",
-			"categories": [
-				"themes"
-			],
-			"dependencies": [],
-			"devDependencies": [],
-			"registryDependencies": [
-				"local:tokens"
-			],
-			"files": [
-				{
-					"path": "src/lib/styles/themes/warm.css",
-					"type": "registry:file",
-					"target": "~/src/lib/styles/themes/warm.css"
+					"target": "~/src/lib/styles/styles/spatial.css"
 				}
 			]
 		},
@@ -3235,7 +3007,6 @@
 			],
 			"devDependencies": [],
 			"registryDependencies": [
-				"local:theme",
 				"local:theme-studio",
 				"local:tokens"
 			],
