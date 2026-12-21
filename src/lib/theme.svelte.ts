@@ -1,25 +1,10 @@
 // Consumer theme store — light/dark mode only.
 //
-// The visual identity (colors, shape, font…) is now applied as STATIC CSS by
-// importing one file from "@guillaumeg/ui/themes/<id>.css" (blue by default via
-// tokens.css). This store therefore only toggles the `.dark` class + persists it.
+// The look (colors, shapes, shadows, fonts…) is static CSS: one palette file and one style file
+// imported after tokens.css (ocean + default by default, through tokens.css). This store only
+// toggles the `.dark` class and persists it.
 //
-// For the interactive theme *preview* (the 28-theme picker used in the library
-// showroom), see ./themes/studio.svelte.ts — it is opt-in and not needed by apps.
-
-// Re-export the catalog so existing imports (`import { THEMES } from …`) keep working.
-export { THEMES, COLOR_THEMES } from './themes/catalog.js';
-export type {
-  Theme,
-  ColorTheme,
-  ShapeVariant,
-  ShadowVariant,
-  TypographyVariant,
-  FontVariant,
-  TransitionVariant,
-  TextureVariant,
-  TrackingVariant,
-} from './themes/catalog.js';
+// For live palette × style switching (ThemePicker), see ./themes/studio.svelte.ts — opt-in.
 
 function createTheme() {
   let mode = $state<'light' | 'dark'>('light');
@@ -52,7 +37,7 @@ function createTheme() {
     },
     init,
     toggle,
-    /** Subscribe to mode changes (used by the showroom studio to re-inject colors). */
+    /** Subscribe to mode changes. */
     onChange(fn: () => void): () => void {
       listeners.add(fn);
       return () => listeners.delete(fn);

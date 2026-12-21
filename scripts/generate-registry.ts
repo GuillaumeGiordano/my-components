@@ -2,7 +2,8 @@
 // Run with: pnpm registry:build   (Node 24+ runs TypeScript natively)
 //
 // - Every folder of src/lib/components/ui/ becomes one `registry:ui` item.
-// - Shared helpers become `registry:lib` items, tokens.css and each theme CSS a `registry:file` item.
+// - Shared helpers become `registry:lib` items; tokens.css and each palette and style CSS a
+//   `registry:file` item (palette-<id>, style-<id>).
 // - npm and registry dependencies are detected from the imports, so registry.json is never edited
 //   by hand. Imports that would break once copied into a client project fail the script.
 
@@ -12,7 +13,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const UI_DIR = 'src/lib/components/ui';
-const THEMES_DIR = 'src/lib/styles/themes';
+const LOOKS = [
+	{ prefix: 'palette', dir: 'src/lib/styles/palettes', what: 'Color palette (60-30-10, light and dark)' },
+	{ prefix: 'style', dir: 'src/lib/styles/styles', what: 'Style (radii, shadows, fonts, surfaces)' }
+];
 const HOMEPAGE = 'https://guillaumegiordano.github.io/my-components';
 
 // Category of each component folder. A new component must be added here.
@@ -24,8 +28,8 @@ const categories: Record<string, string> = JSON.parse(
 const LIB_ITEMS: { name: string; files: string[] }[] = [
 	{ name: 'id', files: ['utils/id.ts'] },
 	{ name: 'calendar', files: ['utils/calendar.ts'] },
-	{ name: 'theme', files: ['theme.svelte.ts', 'themes/catalog.ts'] },
-	{ name: 'theme-studio', files: ['themes/studio.svelte.ts'] },
+	{ name: 'theme', files: ['theme.svelte.ts'] },
+	{ name: 'theme-studio', files: ['themes/studio.svelte.ts', 'themes/palettes.ts', 'themes/styles.ts'] },
 	{ name: 'toast', files: ['stores/toast.svelte.ts'] }
 ];
 
@@ -134,7 +138,7 @@ items.push({
 	name: 'tokens',
 	type: 'registry:file',
 	title: 'Design tokens',
-	description: 'CSS design tokens (colors, radii, shadows, field font size) with the default blue theme and dark mode.',
+	description: 'CSS design tokens (colors, radii, shadows, field font size) with the default blue look and dark mode.',
 	docs: 'Import the tokens in your global CSS: @import "$lib/styles/tokens.css" (path relative to that file).',
 	dependencies: [],
 	devDependencies: [],
@@ -162,19 +166,21 @@ for (const lib of LIB_ITEMS) {
 	});
 }
 
-for (const file of readdirSync(resolve(root, THEMES_DIR)).filter((f) => f.endsWith('.css')).sort()) {
-	const id = file.replace(/\.css$/, '');
-	items.push({
-		name: `theme-${id}`,
-		type: 'registry:file',
-		title: `Theme: ${id}`,
-		description: `Static CSS theme "${id}": import it after tokens.css to override the default blue look.`,
-		categories: ['themes'],
-		dependencies: [],
-		devDependencies: [],
-		registryDependencies: ['local:tokens'],
-		files: [{ path: `${THEMES_DIR}/${file}`, type: 'registry:file', target: `~/${THEMES_DIR}/${file}` }]
-	});
+for (const look of LOOKS) {
+	for (const file of readdirSync(resolve(root, look.dir)).filter((f) => f.endsWith('.css')).sort()) {
+		const id = file.replace(/\.css$/, '');
+		items.push({
+			name: `${look.prefix}-${id}`,
+			type: 'registry:file',
+			title: `${look.prefix === 'palette' ? 'Palette' : 'Style'}: ${id}`,
+			description: `${look.what} "${id}": import it after tokens.css.`,
+			categories: ['themes'],
+			dependencies: [],
+			devDependencies: [],
+			registryDependencies: ['local:tokens'],
+			files: [{ path: `${look.dir}/${file}`, type: 'registry:file', target: `~/${look.dir}/${file}` }]
+		});
+	}
 }
 
 const showroom = showroomEntries();

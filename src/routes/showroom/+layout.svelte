@@ -2,10 +2,11 @@
   import { page } from "$app/state";
   import { onMount } from "svelte";
   import { categories } from "$lib/showroom/catalog";
-  import { theme, THEMES } from "$lib/theme.svelte";
+  import { theme } from "$lib/theme.svelte";
   import { themeStudio } from "$lib/themes/studio.svelte";
   import ThemeToggle from "$lib/components/ui/theme-toggle/ThemeToggle.svelte";
   import ThemePicker from "$lib/components/ui/theme-picker/ThemePicker.svelte";
+  import LiquidGlassFilter from "$lib/components/ui/liquid-glass-filter/LiquidGlassFilter.svelte";
   import Toaster from "$lib/components/ui/toaster/Toaster.svelte";
   import Sidebar from "$lib/components/ui/sidebar/Sidebar.svelte";
   import SidebarItem from "$lib/components/ui/sidebar/SidebarItem.svelte";
@@ -71,7 +72,7 @@
     {/snippet}
 
     <!-- Appended after the nav groups (just below "Backgrounds") -->
-    <SidebarItem icon={Palette} label="Identité visuelle" badge={THEMES.length}>
+    <SidebarItem icon={Palette} label="Identité visuelle">
       {#snippet content()}
         <ThemePicker />
       {/snippet}
@@ -84,6 +85,7 @@
 </div>
 
 <Toaster />
+<LiquidGlassFilter />
 
 <style>
   .app {
