@@ -1,0 +1,43 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry.json",
+	"name": "guillaumeg-ui",
+	"homepage": "https://github.com/GuillaumeGiordano/my-components",
+	"items": [
+		{
+			"name": "tokens",
+			"type": "registry:file",
+			"title": "Design tokens",
+			"description": "CSS design tokens (colors, radii, shadows, field font size) with the default blue theme and dark mode.",
+			"files": [
+				{
+					"path": "src/lib/styles/tokens.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/tokens.css"
+				}
+			],
+			"docs": "Import the tokens in src/app.css: @import \"./lib/styles/tokens.css\";",
+			"dependencies": [],
+			"registryDependencies": [],
+			"devDependencies": []
+		},
+		{
+			"name": "button",
+			"type": "registry:ui",
+			"title": "Button",
+			"description": "Button with variants, sizes, icons, loading state and link mode.",
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/buttons/Button.svelte",
+					"type": "registry:ui"
+				}
+			],
+			"devDependencies": []
+		}
+	]
+}
