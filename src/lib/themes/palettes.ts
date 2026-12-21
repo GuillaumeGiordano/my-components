@@ -25,7 +25,8 @@ export const PALETTES: Palette[] = [
 	{ id: 'crimson', label: 'Crimson', description: 'Blanc cassé · noir rougeâtre · rouge', main: '#faf7f6', second: '#2a1214', accent: '#dc2626' },
 	{ id: 'gilded', label: 'Gilded', description: 'Ivoire · noir profond · or', main: '#fbf8f1', second: '#16130e', accent: '#c9950c' },
 	{ id: 'blossom', label: 'Blossom', description: 'Rose poudré · prune · rose vif', main: '#fcf5f7', second: '#3a1628', accent: '#db2777' },
-	{ id: 'graphite', label: 'Graphite', description: 'Gris clair · anthracite · cyan', main: '#f4f6f7', second: '#1c2326', accent: '#0891b2' }
+	{ id: 'graphite', label: 'Graphite', description: 'Gris clair · anthracite · cyan', main: '#f4f6f7', second: '#1c2326', accent: '#0891b2' },
+	{ id: 'olive', label: 'Olive', description: 'Vert feuille pâle · olive profond · olive', main: '#f3f4ee', second: '#363c1c', accent: '#565c2f' }
 ];
 
 // ─── Color math (sRGB ⇄ OKLab / OKLCH) ──────────────────────────────────────

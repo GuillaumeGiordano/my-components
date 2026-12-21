@@ -636,9 +636,9 @@ export const categories: ComponentCategory[] = [
 		slug: 'themes',
 		label: 'Thèmes',
 		components: [
-			{ slug: 'palettes', label: 'Palettes', description: '8 palettes 60-30-10 (main, second, accent) dérivées en clair et en sombre, contraste vérifié au build' },
+			{ slug: 'palettes', label: 'Palettes', description: '9 palettes 60-30-10 (main, second, accent) dérivées en clair et en sombre, contraste vérifié au build' },
 			{ slug: 'styles', label: 'Styles', description: 'Matière et personnalité (rayons, ombres, polices, surfaces, verre), combinables avec toutes les palettes' },
-			{ slug: 'matrix', label: 'Matrice', description: 'Les 8 palettes × 9 styles, avec le plus faible contraste de texte de chaque combinaison' }
+			{ slug: 'matrix', label: 'Matrice', description: 'Les 9 palettes × 9 styles, avec le plus faible contraste de texte de chaque combinaison' }
 		]
 	}
 ];

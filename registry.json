@@ -284,6 +284,27 @@
 			]
 		},
 		{
+			"name": "palette-olive",
+			"type": "registry:file",
+			"title": "Palette: olive",
+			"description": "Color palette (60-30-10, light and dark) \"olive\": import it after tokens.css.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/palettes/olive.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/palettes/olive.css"
+				}
+			]
+		},
+		{
 			"name": "style-claymorphism",
 			"type": "registry:file",
 			"title": "Style: claymorphism",
