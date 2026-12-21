@@ -14,7 +14,7 @@
 
 <script lang="ts">
   import { Menu, X, ChevronDown } from "@lucide/svelte";
-  import { browser } from "$app/environment";
+  import { BROWSER as browser } from "esm-env";
   import { fade, slide } from "svelte/transition";
   import { goto } from "$app/navigation";
 

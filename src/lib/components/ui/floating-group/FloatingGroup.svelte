@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { onMount, onDestroy } from "svelte";
-  import { browser } from "$app/environment";
+  import { BROWSER as browser } from "esm-env";
 
   let {
     children,

@@ -24,7 +24,7 @@
 
 <script lang="ts">
   import { Settings, X } from "@lucide/svelte";
-  import { browser } from "$app/environment";
+  import { BROWSER as browser } from "esm-env";
   import { fade, fly } from "svelte/transition";
 
   let {

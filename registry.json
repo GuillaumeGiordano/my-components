@@ -1,33 +1,865 @@
 {
 	"$schema": "https://shadcn-svelte.com/schema/registry.json",
 	"name": "guillaumeg-ui",
-	"homepage": "https://github.com/GuillaumeGiordano/my-components",
+	"homepage": "https://guillaumegiordano.github.io/my-components",
+	"aliases": {
+		"lib": "$lib",
+		"ui": "$lib/components/ui",
+		"utils": "$lib/utils"
+	},
 	"items": [
 		{
 			"name": "tokens",
 			"type": "registry:file",
 			"title": "Design tokens",
 			"description": "CSS design tokens (colors, radii, shadows, field font size) with the default blue theme and dark mode.",
+			"docs": "Import the tokens in your global CSS: @import \"$lib/styles/tokens.css\" (path relative to that file).",
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [],
 			"files": [
 				{
 					"path": "src/lib/styles/tokens.css",
 					"type": "registry:file",
 					"target": "~/src/lib/styles/tokens.css"
 				}
-			],
-			"docs": "Import the tokens in src/app.css: @import \"./lib/styles/tokens.css\";",
+			]
+		},
+		{
+			"name": "id",
+			"type": "registry:lib",
+			"title": "id",
+			"description": "Shared helper: utils/id.ts.",
 			"dependencies": [],
+			"devDependencies": [],
 			"registryDependencies": [],
-			"devDependencies": []
+			"files": [
+				{
+					"path": "src/lib/utils/id.ts",
+					"type": "registry:lib",
+					"target": "~/src/lib/utils/id.ts"
+				}
+			]
+		},
+		{
+			"name": "calendar",
+			"type": "registry:lib",
+			"title": "calendar",
+			"description": "Shared helper: utils/calendar.ts.",
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "src/lib/utils/calendar.ts",
+					"type": "registry:lib",
+					"target": "~/src/lib/utils/calendar.ts"
+				}
+			]
+		},
+		{
+			"name": "theme",
+			"type": "registry:lib",
+			"title": "theme",
+			"description": "Shared helper: theme.svelte.ts, themes/catalog.ts.",
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "src/lib/theme.svelte.ts",
+					"type": "registry:lib",
+					"target": "~/src/lib/theme.svelte.ts"
+				},
+				{
+					"path": "src/lib/themes/catalog.ts",
+					"type": "registry:lib",
+					"target": "~/src/lib/themes/catalog.ts"
+				}
+			]
+		},
+		{
+			"name": "theme-studio",
+			"type": "registry:lib",
+			"title": "theme-studio",
+			"description": "Shared helper: themes/studio.svelte.ts.",
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:theme"
+			],
+			"files": [
+				{
+					"path": "src/lib/themes/studio.svelte.ts",
+					"type": "registry:lib",
+					"target": "~/src/lib/themes/studio.svelte.ts"
+				}
+			]
+		},
+		{
+			"name": "toast",
+			"type": "registry:lib",
+			"title": "toast",
+			"description": "Shared helper: stores/toast.svelte.ts.",
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "src/lib/stores/toast.svelte.ts",
+					"type": "registry:lib",
+					"target": "~/src/lib/stores/toast.svelte.ts"
+				}
+			]
+		},
+		{
+			"name": "theme-abyssal",
+			"type": "registry:file",
+			"title": "Theme: abyssal",
+			"description": "Static CSS theme \"abyssal\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/abyssal.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/abyssal.css"
+				}
+			]
+		},
+		{
+			"name": "theme-alien",
+			"type": "registry:file",
+			"title": "Theme: alien",
+			"description": "Static CSS theme \"alien\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/alien.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/alien.css"
+				}
+			]
+		},
+		{
+			"name": "theme-art-deco",
+			"type": "registry:file",
+			"title": "Theme: art-deco",
+			"description": "Static CSS theme \"art-deco\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/art-deco.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/art-deco.css"
+				}
+			]
+		},
+		{
+			"name": "theme-avatar",
+			"type": "registry:file",
+			"title": "Theme: avatar",
+			"description": "Static CSS theme \"avatar\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/avatar.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/avatar.css"
+				}
+			]
+		},
+		{
+			"name": "theme-barbie",
+			"type": "registry:file",
+			"title": "Theme: barbie",
+			"description": "Static CSS theme \"barbie\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/barbie.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/barbie.css"
+				}
+			]
+		},
+		{
+			"name": "theme-bauhaus",
+			"type": "registry:file",
+			"title": "Theme: bauhaus",
+			"description": "Static CSS theme \"bauhaus\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/bauhaus.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/bauhaus.css"
+				}
+			]
+		},
+		{
+			"name": "theme-corporate",
+			"type": "registry:file",
+			"title": "Theme: corporate",
+			"description": "Static CSS theme \"corporate\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/corporate.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/corporate.css"
+				}
+			]
+		},
+		{
+			"name": "theme-dark-side",
+			"type": "registry:file",
+			"title": "Theme: dark-side",
+			"description": "Static CSS theme \"dark-side\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/dark-side.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/dark-side.css"
+				}
+			]
+		},
+		{
+			"name": "theme-deadpool",
+			"type": "registry:file",
+			"title": "Theme: deadpool",
+			"description": "Static CSS theme \"deadpool\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/deadpool.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/deadpool.css"
+				}
+			]
+		},
+		{
+			"name": "theme-default",
+			"type": "registry:file",
+			"title": "Theme: default",
+			"description": "Static CSS theme \"default\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/default.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/default.css"
+				}
+			]
+		},
+		{
+			"name": "theme-delorean",
+			"type": "registry:file",
+			"title": "Theme: delorean",
+			"description": "Static CSS theme \"delorean\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/delorean.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/delorean.css"
+				}
+			]
+		},
+		{
+			"name": "theme-gotham",
+			"type": "registry:file",
+			"title": "Theme: gotham",
+			"description": "Static CSS theme \"gotham\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/gotham.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/gotham.css"
+				}
+			]
+		},
+		{
+			"name": "theme-lave",
+			"type": "registry:file",
+			"title": "Theme: lave",
+			"description": "Static CSS theme \"lave\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/lave.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/lave.css"
+				}
+			]
+		},
+		{
+			"name": "theme-man-of-steel",
+			"type": "registry:file",
+			"title": "Theme: man-of-steel",
+			"description": "Static CSS theme \"man-of-steel\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/man-of-steel.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/man-of-steel.css"
+				}
+			]
+		},
+		{
+			"name": "theme-mandalorian",
+			"type": "registry:file",
+			"title": "Theme: mandalorian",
+			"description": "Static CSS theme \"mandalorian\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/mandalorian.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/mandalorian.css"
+				}
+			]
+		},
+		{
+			"name": "theme-matrix",
+			"type": "registry:file",
+			"title": "Theme: matrix",
+			"description": "Static CSS theme \"matrix\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/matrix.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/matrix.css"
+				}
+			]
+		},
+		{
+			"name": "theme-memphis",
+			"type": "registry:file",
+			"title": "Theme: memphis",
+			"description": "Static CSS theme \"memphis\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/memphis.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/memphis.css"
+				}
+			]
+		},
+		{
+			"name": "theme-midnight",
+			"type": "registry:file",
+			"title": "Theme: midnight",
+			"description": "Static CSS theme \"midnight\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/midnight.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/midnight.css"
+				}
+			]
+		},
+		{
+			"name": "theme-nature",
+			"type": "registry:file",
+			"title": "Theme: nature",
+			"description": "Static CSS theme \"nature\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/nature.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/nature.css"
+				}
+			]
+		},
+		{
+			"name": "theme-playful",
+			"type": "registry:file",
+			"title": "Theme: playful",
+			"description": "Static CSS theme \"playful\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/playful.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/playful.css"
+				}
+			]
+		},
+		{
+			"name": "theme-rebel",
+			"type": "registry:file",
+			"title": "Theme: rebel",
+			"description": "Static CSS theme \"rebel\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/rebel.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/rebel.css"
+				}
+			]
+		},
+		{
+			"name": "theme-sakura",
+			"type": "registry:file",
+			"title": "Theme: sakura",
+			"description": "Static CSS theme \"sakura\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/sakura.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/sakura.css"
+				}
+			]
+		},
+		{
+			"name": "theme-slytherin",
+			"type": "registry:file",
+			"title": "Theme: slytherin",
+			"description": "Static CSS theme \"slytherin\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/slytherin.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/slytherin.css"
+				}
+			]
+		},
+		{
+			"name": "theme-stranger-things",
+			"type": "registry:file",
+			"title": "Theme: stranger-things",
+			"description": "Static CSS theme \"stranger-things\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/stranger-things.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/stranger-things.css"
+				}
+			]
+		},
+		{
+			"name": "theme-tron",
+			"type": "registry:file",
+			"title": "Theme: tron",
+			"description": "Static CSS theme \"tron\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/tron.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/tron.css"
+				}
+			]
+		},
+		{
+			"name": "theme-vaporwave",
+			"type": "registry:file",
+			"title": "Theme: vaporwave",
+			"description": "Static CSS theme \"vaporwave\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/vaporwave.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/vaporwave.css"
+				}
+			]
+		},
+		{
+			"name": "theme-versailles",
+			"type": "registry:file",
+			"title": "Theme: versailles",
+			"description": "Static CSS theme \"versailles\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/versailles.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/versailles.css"
+				}
+			]
+		},
+		{
+			"name": "theme-warm",
+			"type": "registry:file",
+			"title": "Theme: warm",
+			"description": "Static CSS theme \"warm\": import it after tokens.css to override the default blue look.",
+			"categories": [
+				"themes"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/styles/themes/warm.css",
+					"type": "registry:file",
+					"target": "~/src/lib/styles/themes/warm.css"
+				}
+			]
+		},
+		{
+			"name": "alert",
+			"type": "registry:ui",
+			"title": "Alert",
+			"description": "Bloc de notification inline — 4 variantes, titre optionnel, dismissible",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/alert/Alert.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/alert/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "aurora-background",
+			"type": "registry:ui",
+			"title": "Aurora",
+			"description": "Aurore boréale CSS — 4 couches floues animées indépendamment, fond sombre recommandé",
+			"categories": [
+				"backgrounds"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/aurora-background/AuroraBackground.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/aurora-background/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "avatar",
+			"type": "registry:ui",
+			"title": "Avatar",
+			"description": "Photo ou initiales, 5 tailles, formes circle/square, fallback automatique",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/avatar/Avatar.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/avatar/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "badge",
+			"type": "registry:ui",
+			"title": "Badge",
+			"description": "Étiquette compacte, 5 variantes de couleur, tailles sm/md, point animé optionnel",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/badge/Badge.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/badge/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "breadcrumb",
+			"type": "registry:ui",
+			"title": "Breadcrumb",
+			"description": "Fil d'Ariane accessible avec icône home et collapse automatique",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/breadcrumb/Breadcrumb.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/breadcrumb/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "bubble-background",
+			"type": "registry:ui",
+			"title": "Bubbles",
+			"description": "Bulles transparentes qui montent avec reflet spéculaire — dérive aléatoire, canvas",
+			"categories": [
+				"backgrounds"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/bubble-background/BubbleBackground.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/bubble-background/index.ts",
+					"type": "registry:ui"
+				}
+			]
 		},
 		{
 			"name": "button",
 			"type": "registry:ui",
 			"title": "Button",
-			"description": "Button with variants, sizes, icons, loading state and link mode.",
+			"description": "5 variants, 3 tailles, loading/disabled, icônes, rendu en lien",
+			"categories": [
+				"buttons"
+			],
 			"dependencies": [
 				"@lucide/svelte"
 			],
+			"devDependencies": [],
 			"registryDependencies": [
 				"local:tokens"
 			],
@@ -35,9 +867,2588 @@
 				{
 					"path": "src/lib/components/ui/button/Button.svelte",
 					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/button/index.ts",
+					"type": "registry:ui"
 				}
+			]
+		},
+		{
+			"name": "button-action",
+			"type": "registry:ui",
+			"title": "Button Action",
+			"description": "Bouton d'action avec icône et texte, 3 variantes visuelles",
+			"categories": [
+				"ui"
 			],
-			"devDependencies": []
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/button-action/ButtonAction.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/button-action/ButtonActionItem.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/button-action/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "card",
+			"type": "registry:ui",
+			"title": "Card",
+			"description": "Conteneur polyvalent avec bordure, ombre, hover et padding configurable",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/card/Card.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/card/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "carousel",
+			"type": "registry:ui",
+			"title": "Carousel",
+			"description": "Carrousel de diapositives — flèches, points, autoplay, swipe tactile, navigation clavier",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/carousel/Carousel.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/carousel/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "chatbot",
+			"type": "registry:ui",
+			"title": "Chatbot",
+			"description": "Widget conversationnel flottant — branchez votre propre handler IA (Claude, OpenAI…)",
+			"categories": [
+				"ui"
+			],
+			"docs": "Chatbot posts to `apiEndpoint` (default /api/chat): add that server route to your project.",
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/chatbot/Chatbot.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/chatbot/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "checkbox",
+			"type": "registry:ui",
+			"title": "Checkbox",
+			"description": "Checkbox component.",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:id",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/checkbox/Checkbox.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/checkbox/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "collapse",
+			"type": "registry:ui",
+			"title": "Collapse",
+			"description": "Accordéon natif <details>/<summary> avec animation CSS fluide",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/collapse/Collapse.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/collapse/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "command-palette",
+			"type": "registry:ui",
+			"title": "Command Palette",
+			"description": "Palette de commandes ⌘K — recherche fuzzy, navigation clavier, groupes, raccourcis",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/command-palette/CommandPalette.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/command-palette/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "confetti-button",
+			"type": "registry:ui",
+			"title": "Confetti Button",
+			"description": "Clic → pluie de confettis canvas — formes mixtes, gravité, drag, couleurs configurables",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/confetti-button/ConfettiButton.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/confetti-button/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "copy-button",
+			"type": "registry:ui",
+			"title": "Copy Button",
+			"description": "Bouton copier avec feedback visuel automatique après 2 secondes",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/copy-button/CopyButton.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/copy-button/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "count-up",
+			"type": "registry:ui",
+			"title": "Count Up",
+			"description": "Chiffre animé de 0 à sa valeur quand il entre dans le viewport — IntersectionObserver + easing cubique",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/count-up/CountUp.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/count-up/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "cursor-trail",
+			"type": "registry:ui",
+			"title": "Cursor Trail",
+			"description": "Traînée de particules qui suit le curseur — canvas fixed pointer-events:none, couleur configurable",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/cursor-trail/CursorTrail.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/cursor-trail/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "date-picker",
+			"type": "registry:ui",
+			"title": "DatePicker",
+			"description": "DatePicker component.",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:calendar",
+				"local:id",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/date-picker/DatePicker.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/date-picker/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "date-range-picker",
+			"type": "registry:ui",
+			"title": "DateRangePicker",
+			"description": "DateRangePicker component.",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:calendar",
+				"local:id",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/date-range-picker/DateRangePicker.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/date-range-picker/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "divider",
+			"type": "registry:ui",
+			"title": "Divider",
+			"description": "Séparateur horizontal/vertical avec label optionnel",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/divider/Divider.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/divider/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "drag-sort",
+			"type": "registry:ui",
+			"title": "Drag Sort",
+			"description": "Liste réordonnée par glisser-déposer — HTML5 natif, composant générique <T>, sans dépendance",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/drag-sort/DragSort.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/drag-sort/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "empty-state",
+			"type": "registry:ui",
+			"title": "Empty State",
+			"description": "Placeholder affiché quand une liste est vide — icône, titre, CTA",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:button",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/empty-state/EmptyState.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/empty-state/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "file-input",
+			"type": "registry:ui",
+			"title": "FileInput",
+			"description": "FileInput component.",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:id",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/file-input/FileInput.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/file-input/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "fire-background",
+			"type": "registry:ui",
+			"title": "Fire",
+			"description": "Flammes canvas — particules HSL jaune→orange→rouge avec turbulence sinusoïdale",
+			"categories": [
+				"backgrounds"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/fire-background/FireBackground.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/fire-background/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "floating-group",
+			"type": "registry:ui",
+			"title": "Floating Group",
+			"description": "Conteneur fixe bas gauche/droite pour regrouper plusieurs éléments flottants (SpeedDial, ScrollToTop…)",
+			"categories": [
+				"layout"
+			],
+			"dependencies": [
+				"esm-env"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/floating-group/FloatingGroup.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/floating-group/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"type": "registry:ui",
+			"title": "Footer",
+			"description": "Pied de page avec colonnes de liens",
+			"categories": [
+				"layout"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/footer/Footer.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/footer/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "geometric-background",
+			"type": "registry:ui",
+			"title": "Geometric",
+			"description": "Formes géométriques flottantes CSS — positions déterministes (stable SSR), animations indépendantes",
+			"categories": [
+				"backgrounds"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/geometric-background/GeometricBackground.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/geometric-background/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "glitch-text",
+			"type": "registry:ui",
+			"title": "Glitch Text",
+			"description": "Effet glitch RGB — deux clones décalés avec clip-path aléatoire, fréquence et intensité configurables",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/glitch-text/GlitchText.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/glitch-text/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "glow-card",
+			"type": "registry:ui",
+			"title": "Glow Card",
+			"description": "Carte avec une lueur colorée qui suit la position du curseur — pseudo-element + CSS custom properties",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/glow-card/GlowCard.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/glow-card/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "gradient-background",
+			"type": "registry:ui",
+			"title": "Gradient",
+			"description": "Dégradé animé CSS pur — background-size 400%, couleurs et vitesse configurables, zéro JS runtime",
+			"categories": [
+				"backgrounds"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/gradient-background/GradientBackground.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/gradient-background/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "grid",
+			"type": "registry:ui",
+			"title": "Grid",
+			"description": "Grille responsive (container queries) — chaque item choisit sa largeur, sa hauteur et sa position",
+			"categories": [
+				"layout"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/grid/Grid.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/grid/GridItem.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/grid/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "highlighted-title",
+			"type": "registry:ui",
+			"title": "HighlightedTitle",
+			"description": "HighlightedTitle component.",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/highlighted-title/HighlightedTitle.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/highlighted-title/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "horizontal-scroll",
+			"type": "registry:ui",
+			"title": "Horizontal Scroll",
+			"description": "Scroll vertical → défilement horizontal piloté — technique portfolio / timeline",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/horizontal-scroll/HorizontalScroll.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/horizontal-scroll/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "infinite-scroll",
+			"type": "registry:ui",
+			"title": "Infinite Scroll",
+			"description": "Sentinel IntersectionObserver qui déclenche le chargement des données suivantes automatiquement",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/infinite-scroll/InfiniteScroll.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/infinite-scroll/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "input",
+			"type": "registry:ui",
+			"title": "Champs de base",
+			"description": "Input, Textarea, Checkbox, RadioGroup — RGAA",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:id",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/input/Input.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/input/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "kbd",
+			"type": "registry:ui",
+			"title": "Kbd",
+			"description": "Affichage de raccourcis clavier stylisés",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/kbd/Kbd.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/kbd/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "konami-code",
+			"type": "registry:ui",
+			"title": "Konami Code",
+			"description": "Déclenche un easter egg quand l'utilisateur tape une séquence de touches configurable",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/konami-code/KonamiCode.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/konami-code/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "magnetic-button",
+			"type": "registry:ui",
+			"title": "Magnetic Button",
+			"description": "Bouton qui s'attire vers le curseur dans un rayon — force proportionnelle à la proximité",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/magnetic-button/MagneticButton.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/magnetic-button/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "marquee",
+			"type": "registry:ui",
+			"title": "Marquee",
+			"description": "Scroll horizontal infini — CSS pur, duplication seamless, pause au survol, direction configurable",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/marquee/Marquee.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/marquee/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "matrix-background",
+			"type": "registry:ui",
+			"title": "Matrix",
+			"description": "Pluie de caractères katakana style Matrix — fond semi-transparent pour les traînées, canvas",
+			"categories": [
+				"backgrounds"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/matrix-background/MatrixBackground.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/matrix-background/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "modal",
+			"type": "registry:ui",
+			"title": "Modal",
+			"description": "Dialog natif showModal() — centré, drawer, bottom-sheet — focus trap natif",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:id",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/modal/Modal.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/modal/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "morph-text",
+			"type": "registry:ui",
+			"title": "Morph Text",
+			"description": "Transition blur entre les mots — filter:blur CSS pur, zéro canvas",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/morph-text/MorphText.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/morph-text/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "nav-section-wheel",
+			"type": "registry:ui",
+			"title": "Nav Section Wheel",
+			"description": "Roue de navigation verticale fixée sur le bord droit — 3 sections visibles, coupée en haut/bas, synchronisée avec le scroll",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/nav-section-wheel/NavSectionWheel.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/nav-section-wheel/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "navbar",
+			"type": "registry:ui",
+			"title": "Navbar",
+			"description": "Barre de navigation responsive avec menu hamburger",
+			"categories": [
+				"layout"
+			],
+			"dependencies": [
+				"@lucide/svelte",
+				"esm-env"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/navbar/Navbar.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/navbar/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "navbar-menu",
+			"type": "registry:ui",
+			"title": "NavbarMenu",
+			"description": "NavbarMenu component.",
+			"categories": [
+				"layout"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/navbar-menu/NavbarMenu.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/navbar-menu/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "navbar-mobile",
+			"type": "registry:ui",
+			"title": "Navbar Mobile",
+			"description": "Barre de navigation pour les appareils mobiles",
+			"categories": [
+				"layout"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/navbar-mobile/NavbarMobile.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/navbar-mobile/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "navbar-mobile-radial",
+			"type": "registry:ui",
+			"title": "Navbar Mobile Radial",
+			"description": "Bouton flottant en bas à droite — menu radial en arc avec animation staggerée",
+			"categories": [
+				"layout"
+			],
+			"dependencies": [
+				"@lucide/svelte",
+				"esm-env"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/navbar-mobile-radial/NavbarMobileRadial.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/navbar-mobile-radial/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "navbar-mobile-radial-scroll",
+			"type": "registry:ui",
+			"title": "Radial Défilant",
+			"description": "FAB radial avec 4 items visibles — glisser pour faire défiler les items en arc",
+			"categories": [
+				"layout"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/navbar-mobile-radial-scroll/NavbarMobileRadialScroll.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/navbar-mobile-radial-scroll/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "navbar-mobile-sheet",
+			"type": "registry:ui",
+			"title": "Mobile Sheet",
+			"description": "FAB flottant qui ouvre un menu plein écran — slide depuis le bas, items sidebar avec badge, collapse et swipe-to-close",
+			"categories": [
+				"layout"
+			],
+			"dependencies": [
+				"@lucide/svelte",
+				"esm-env"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/navbar-mobile-sheet/NavbarMobileSheet.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/navbar-mobile-sheet/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "navbar-mobile-wheel",
+			"type": "registry:ui",
+			"title": "Navbar Mobile Wheel",
+			"description": "Roue rotative flottante — 3 items visibles, snap automatique, synchronisée avec le scroll de la page",
+			"categories": [
+				"layout"
+			],
+			"dependencies": [
+				"@lucide/svelte",
+				"esm-env"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/navbar-mobile-wheel/NavbarMobileWheel.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/navbar-mobile-wheel/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "neon-grid-background",
+			"type": "registry:ui",
+			"title": "Neon Grid",
+			"description": "Grille synthwave perspective animée — lignes convergentes, soleil rétro, glow canvas",
+			"categories": [
+				"backgrounds"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/neon-grid-background/NeonGridBackground.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/neon-grid-background/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "neon-text",
+			"type": "registry:ui",
+			"title": "Neon Text",
+			"description": "Lueur néon CSS — couches de text-shadow, mode pulse lent ou flicker aléatoire",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/neon-text/NeonText.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/neon-text/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "noise-background",
+			"type": "registry:ui",
+			"title": "Noise",
+			"description": "Blobs flous en mouvement lent — effet liquid noise / lava lamp coloré, canvas + blur",
+			"categories": [
+				"backgrounds"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/noise-background/NoiseBackground.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/noise-background/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "number-input",
+			"type": "registry:ui",
+			"title": "Number Input",
+			"description": "Champ numérique avec boutons +/− — min, max, step configurables",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/number-input/NumberInput.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/number-input/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "ocean-background",
+			"type": "registry:ui",
+			"title": "Ocean",
+			"description": "Fond marin animé — rayons lumineux, caustiques par interférence sinusoïdale, bulles flottantes",
+			"categories": [
+				"backgrounds"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/ocean-background/OceanBackground.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/ocean-background/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "otp-input",
+			"type": "registry:ui",
+			"title": "OtpInput",
+			"description": "OtpInput component.",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/otp-input/OtpInput.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/otp-input/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "pagination",
+			"type": "registry:ui",
+			"title": "Pagination",
+			"description": "Navigation entre pages avec collapse automatique des numéros intermédiaires",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/pagination/Pagination.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/pagination/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "parallax-section",
+			"type": "registry:ui",
+			"title": "Parallax Section",
+			"description": "Couche fond à vitesse réduite + contenu à vitesse normale — illusion de profondeur 3D",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/parallax-section/ParallaxSection.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/parallax-section/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "particle-background",
+			"type": "registry:ui",
+			"title": "Particles",
+			"description": "Réseau de particules animées sur canvas — rebond sur les bords, connexions selon la distance",
+			"categories": [
+				"backgrounds"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/particle-background/ParticleBackground.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/particle-background/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "progress",
+			"type": "registry:ui",
+			"title": "Progress",
+			"description": "Barre linéaire et anneau circulaire — 4 couleurs, 3 tailles",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/progress/Progress.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/progress/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "radio-group",
+			"type": "registry:ui",
+			"title": "RadioGroup",
+			"description": "RadioGroup component.",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:id",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/radio-group/RadioGroup.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/radio-group/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "rain-background",
+			"type": "registry:ui",
+			"title": "Rain",
+			"description": "Pluie canvas — gouttes diagonales (vent configurable), ripples elliptiques à l'impact",
+			"categories": [
+				"backgrounds"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/rain-background/RainBackground.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/rain-background/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "rating",
+			"type": "registry:ui",
+			"title": "Rating",
+			"description": "Évaluation par étoiles — interactif ou lecture seule, 1 à N étoiles",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/rating/Rating.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/rating/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "sand-background",
+			"type": "registry:ui",
+			"title": "Sand",
+			"description": "Tempête de sable canvas — grains elliptiques avec parallaxe de profondeur, turbulence sinusoïdale",
+			"categories": [
+				"backgrounds"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/sand-background/SandBackground.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/sand-background/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "scramble-text",
+			"type": "registry:ui",
+			"title": "Scramble Text",
+			"description": "Lettres aléatoires avant révélation de gauche à droite — clic pour rejouer",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/scramble-text/ScrambleText.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/scramble-text/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "scratch-card",
+			"type": "registry:ui",
+			"title": "Scratch Card",
+			"description": "Effet gratte-carte canvas — destination-out pour effacer, révélation automatique selon un seuil",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/scratch-card/ScratchCard.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/scratch-card/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "scroll-counter",
+			"type": "registry:ui",
+			"title": "Scroll Counter",
+			"description": "Nombre directement lié à la position de scroll — monte et descend avec le scroll",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/scroll-counter/ScrollCounter.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/scroll-counter/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "scroll-progress",
+			"type": "registry:ui",
+			"title": "Scroll Progress",
+			"description": "Sidebar fixe : ligne de progression + dots de section cliquables avec smooth scroll",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/scroll-progress/ScrollProgress.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/scroll-progress/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "scroll-progress-bar",
+			"type": "registry:ui",
+			"title": "Scroll Progress Bar",
+			"description": "Barre de progression fine pleine largeur, fixée en haut de la page, qui se remplit au scroll",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/scroll-progress-bar/ScrollProgressBar.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/scroll-progress-bar/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "scroll-reveal",
+			"type": "registry:ui",
+			"title": "Scroll Reveal",
+			"description": "IntersectionObserver + stagger CSS via --i sur chaque enfant. 5 animations : fade-up, fade, zoom, slide-right, flip",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/scroll-reveal/ScrollReveal.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/scroll-reveal/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "scroll-to-top",
+			"type": "registry:ui",
+			"title": "Scroll To Top",
+			"description": "Bouton fixe de retour en haut — apparaît après 300px de scroll, animation fluide",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte",
+				"esm-env"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/scroll-to-top/ScrollToTop.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/scroll-to-top/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "search-filters",
+			"type": "registry:ui",
+			"title": "Search Filters",
+			"description": "Barre de filtres collapsible au-dessus d'un tableau ou d'une grille — champs libres via slot, grille configurable, badge filtres actifs",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/search-filters/SearchFilters.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/search-filters/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "section-nav-dock",
+			"type": "registry:ui",
+			"title": "Section Nav Dock",
+			"description": "Cercles d'icônes avec tooltip au survol + palet draggable couleur primary à déposer sur la section cible",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:section-scrollbar",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/section-nav-dock/SectionNavDock.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/section-nav-dock/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "section-nav-rail",
+			"type": "registry:ui",
+			"title": "Section Nav Rail",
+			"description": "Rail vertical d'icônes fixé à gauche — se déploie au survol pour révéler les libellés, clic = scroll vers la section",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:section-scrollbar",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/section-nav-rail/SectionNavRail.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/section-nav-rail/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "section-scrollbar",
+			"type": "registry:ui",
+			"title": "Section Scrollbar",
+			"description": "Barre de scroll verticale avec points de section cliquables et thumb draggable — synchronisée avec la page",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/section-scrollbar/SectionScrollbar.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/section-scrollbar/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "select",
+			"type": "registry:ui",
+			"title": "Select",
+			"description": "Select component.",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:id",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/select/Select.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/select/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "select-multi",
+			"type": "registry:ui",
+			"title": "SelectMulti",
+			"description": "SelectMulti component.",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:id",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/select-multi/SelectMulti.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/select-multi/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "select-search",
+			"type": "registry:ui",
+			"title": "SelectSearch",
+			"description": "SelectSearch component.",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:id",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/select-search/SelectSearch.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/select-search/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "select-search-multi",
+			"type": "registry:ui",
+			"title": "SelectSearchMulti",
+			"description": "SelectSearchMulti component.",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:id",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/select-search-multi/SelectSearchMulti.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/select-search-multi/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "sidebar",
+			"type": "registry:ui",
+			"title": "Sidebar",
+			"description": "Navigation latérale collapsible avec groupes",
+			"categories": [
+				"layout"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/sidebar/Sidebar.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/sidebar/SidebarItem.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/sidebar/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "skeleton",
+			"type": "registry:ui",
+			"title": "Skeleton",
+			"description": "Placeholder shimmer animé — rect, text, circle",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/skeleton/Skeleton.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/skeleton/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "slider",
+			"type": "registry:ui",
+			"title": "Slider",
+			"description": "Curseur de valeur numérique — min/max/step, formatage personnalisé",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/slider/Slider.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/slider/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "snow-background",
+			"type": "registry:ui",
+			"title": "Snow",
+			"description": "Flocons canvas — oscillation sinusoïdale par phase individuelle, vent configurable",
+			"categories": [
+				"backgrounds"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/snow-background/SnowBackground.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/snow-background/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "speed-dial",
+			"type": "registry:ui",
+			"title": "Speed Dial",
+			"description": "Bouton FAB fixe qui déploie un menu vertical vers le haut — items icône avec label au hover",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/speed-dial/SpeedDial.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/speed-dial/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "speed-dial-bar",
+			"type": "registry:ui",
+			"title": "Speed Dial Bar",
+			"description": "Barre fixe en bas avec scroll horizontal infini en boucle et sous-menus au-dessus",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte",
+				"esm-env"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/speed-dial-bar/SpeedDialBar.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/speed-dial-bar/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "spinner",
+			"type": "registry:ui",
+			"title": "Spinner",
+			"description": "Indicateur de chargement circulaire — 5 tailles, 3 couleurs",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/spinner/Spinner.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/spinner/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "spotlight",
+			"type": "registry:ui",
+			"title": "Spotlight",
+			"description": "Section sombre avec un halo lumineux qui suit la souris — effet torche",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/spotlight/Spotlight.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/spotlight/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "standard-layout",
+			"type": "registry:ui",
+			"title": "Standard Layout",
+			"description": "Combinaison Navbar + Sidebar + Main + Footer",
+			"categories": [
+				"layout"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/standard-layout/StandardLayout.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/standard-layout/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "starfield-background",
+			"type": "registry:ui",
+			"title": "Starfield",
+			"description": "Voyage dans les étoiles — projection 3D→2D avec traînées de motion blur sur canvas",
+			"categories": [
+				"backgrounds"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/starfield-background/StarfieldBackground.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/starfield-background/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "stepper",
+			"type": "registry:ui",
+			"title": "Stepper",
+			"description": "Indicateur multi-étapes — horizontal/vertical, numéroté/pointillé",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/stepper/Stepper.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/stepper/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "sticky-story",
+			"type": "registry:ui",
+			"title": "Sticky Story",
+			"description": "Section qui se colle au viewport — scroll budget par slide, transitions entre slides. Style Apple / Stripe",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/sticky-story/StickyStory.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/sticky-story/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "swipe-card",
+			"type": "registry:ui",
+			"title": "Swipe Card",
+			"description": "Cartes empilées swipables gauche/droite — Pointer Events, rotation physique, générique <T>",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/swipe-card/SwipeCard.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/swipe-card/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "switch",
+			"type": "registry:ui",
+			"title": "Switch",
+			"description": "Bascule accessible avec role=\"switch\"",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:id",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/switch/Switch.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/switch/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "table",
+			"type": "registry:ui",
+			"title": "Table",
+			"description": "Tableau de données avec tri, sélection par checkbox",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/table/Table.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/table/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "tabs",
+			"type": "registry:ui",
+			"title": "Tabs",
+			"description": "Navigation par onglets accessible, 3 variantes visuelles, flèches clavier",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:id",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/tabs/Tabs.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/tabs/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "tag-input",
+			"type": "registry:ui",
+			"title": "Tag Input",
+			"description": "Saisie de tags — Entrée ou virgule pour valider, Backspace pour supprimer",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/tag-input/TagInput.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/tag-input/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "text-reveal",
+			"type": "registry:ui",
+			"title": "Text Reveal",
+			"description": "Chaque mot s'allume en passant une ligne de lecture virtuelle synchronisée avec le scroll",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/text-reveal/TextReveal.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/text-reveal/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "textarea",
+			"type": "registry:ui",
+			"title": "Textarea",
+			"description": "Textarea component.",
+			"categories": [
+				"forms"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:id",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/textarea/Textarea.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/textarea/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "theme-picker",
+			"type": "registry:ui",
+			"title": "ThemePicker",
+			"description": "ThemePicker component.",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:theme",
+				"local:theme-studio",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/theme-picker/ThemePicker.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/theme-picker/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "theme-toggle",
+			"type": "registry:ui",
+			"title": "ThemeToggle",
+			"description": "ThemeToggle component.",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:button",
+				"local:theme",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/theme-toggle/ThemeToggle.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/theme-toggle/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "thunder-background",
+			"type": "registry:ui",
+			"title": "Thunder",
+			"description": "Orage canvas — éclairs par déplacement récursif, flash de scène, timing aléatoire",
+			"categories": [
+				"backgrounds"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/thunder-background/ThunderBackground.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/thunder-background/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "tilt-3d",
+			"type": "registry:ui",
+			"title": "Tilt 3D",
+			"description": "Carte pivotante en 3D selon la position du curseur — rotateX/Y + reflet glare optionnel",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/tilt-3d/Tilt3D.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/tilt-3d/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "timeline",
+			"type": "registry:ui",
+			"title": "Timeline",
+			"description": "Historique chronologique vertical avec icônes et variantes de couleur",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/timeline/Timeline.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/timeline/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "toaster",
+			"type": "registry:ui",
+			"title": "Toaster",
+			"description": "Toaster component.",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:toast",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/toaster/Toaster.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/toaster/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "tooltip",
+			"type": "registry:ui",
+			"title": "Tooltip",
+			"description": "Info-bulle accessible sur hover/focus, 4 positions, flèche CSS",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:id",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/tooltip/Tooltip.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/tooltip/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "typewriter",
+			"type": "registry:ui",
+			"title": "Type Writer",
+			"description": "Préfixe statique + mots animés lettre par lettre en boucle — effet machine à écrire",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/typewriter/TypeWriter.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/typewriter/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "word-cloud",
+			"type": "registry:ui",
+			"title": "Word Cloud",
+			"description": "Nuage de mots — taille proportionnelle au poids, rotation déterministe, hover interactif",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/word-cloud/WordCloud.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/word-cloud/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "zoom-reveal",
+			"type": "registry:ui",
+			"title": "Zoom Reveal",
+			"description": "Élément scale(0.72→1) + fade en entrant dans le viewport — easing cubique",
+			"categories": [
+				"ui"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/zoom-reveal/ZoomReveal.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/zoom-reveal/index.ts",
+					"type": "registry:ui"
+				}
+			]
 		}
 	]
 }
