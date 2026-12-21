@@ -1,6 +1,6 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
-  import AppShowcase from "$lib/components/ui/AppShowcase.svelte";
+  import "$lib/showroom/demo-page.css";
+  import AppShowcase from "$lib/components/sections/AppShowcase.svelte";
 </script>
 
 <svelte:head>

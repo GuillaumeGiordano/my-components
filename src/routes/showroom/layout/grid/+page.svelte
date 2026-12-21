@@ -1,9 +1,9 @@
 <script lang="ts">
-	import ComponentPreview from '$lib/ComponentPreview.svelte';
+	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
 	import Card from '$lib/components/ui/Card.svelte';
 	import Grid from '$lib/components/layout/Grid.svelte';
 	import GridItem from '$lib/components/layout/GridItem.svelte';
-	import '$lib/styles/demo-page.css';
+	import '$lib/showroom/demo-page.css';
 </script>
 
 <svelte:head>

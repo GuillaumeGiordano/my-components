@@ -1,9 +1,9 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
-  import ComponentPreview from "$lib/ComponentPreview.svelte";
+  import "$lib/showroom/demo-page.css";
+  import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
   import Navbar from "$lib/components/layout/Navbar.svelte";
   import Button from "$lib/components/buttons/Button.svelte";
-  import LogoGG from "$lib/components/logo/LogoGG.svelte";
+  import LogoGG from "$lib/showroom/LogoGG.svelte";
   import {
     LayoutDashboard,
     FileText,

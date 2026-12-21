@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import ZoomReveal from '$lib/components/ui/ZoomReveal.svelte';
   import { Zap, Shield, Star, Globe, Cpu, Lock } from '@lucide/svelte';
 

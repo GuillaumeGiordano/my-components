@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import Alert from '$lib/components/ui/Alert.svelte';
   import { Rocket } from '@lucide/svelte';
 

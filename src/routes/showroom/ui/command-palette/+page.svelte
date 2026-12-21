@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import CommandPalette from '$lib/components/ui/CommandPalette.svelte';
   import type { CommandItem } from '$lib/components/ui/CommandPalette.svelte';
   import { goto } from '$app/navigation';

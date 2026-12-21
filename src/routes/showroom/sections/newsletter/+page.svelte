@@ -1,6 +1,6 @@
 <script lang="ts">
   import NewsletterSection from '$lib/components/sections/NewsletterSection.svelte';
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
 </script>
 
 <svelte:head>

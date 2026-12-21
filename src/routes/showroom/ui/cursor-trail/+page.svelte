@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import CursorTrail from '$lib/components/ui/CursorTrail.svelte';
 </script>
 <svelte:head><title>Cursor Trail</title></svelte:head>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import MorphText from '$lib/components/ui/MorphText.svelte';
 </script>
 <svelte:head><title>Morph Text</title></svelte:head>

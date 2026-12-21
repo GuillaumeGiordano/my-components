@@ -1,7 +1,7 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import SpeedDialBar from '$lib/components/ui/SpeedDialBar.svelte';
-  import FloatingGroup from '$lib/FloatingGroup.svelte';
+  import FloatingGroup from '$lib/components/layout/FloatingGroup.svelte';
   import {
     LayoutDashboard, Bell, MessageCircle, Settings, User,
     Search, Bookmark, ShoppingCart, Star,

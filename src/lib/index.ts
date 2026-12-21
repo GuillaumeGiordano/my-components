@@ -43,7 +43,7 @@ export { default as Progress }            from './components/ui/Progress.svelte'
 export { default as Rating }              from './components/ui/Rating.svelte';
 export { default as SearchFilters }       from './components/ui/SearchFilters.svelte';
 export { default as Skeleton }            from './components/ui/Skeleton.svelte';
-export { default as FloatingGroup }       from './FloatingGroup.svelte';
+export { default as FloatingGroup }       from './components/layout/FloatingGroup.svelte';
 export { default as NavSectionWheel }     from './components/ui/NavSectionWheel.svelte';
 export { default as SectionScrollbar }    from './components/ui/SectionScrollbar.svelte';
 export type { ScrollSection }             from './components/ui/SectionScrollbar.svelte';
@@ -70,25 +70,25 @@ export { default as GlowCard }            from './components/ui/GlowCard.svelte'
 export { default as HighlightedTitle }    from './components/ui/HighlightedTitle.svelte';
 export { default as InfiniteScroll }      from './components/ui/InfiniteScroll.svelte';
 export { default as KonamiCode }          from './components/ui/KonamiCode.svelte';
-export { default as ParticleBackground }  from './components/ui/ParticleBackground.svelte';
+export { default as ParticleBackground }  from './components/backgrounds/ParticleBackground.svelte';
 export { default as Spotlight }           from './components/ui/Spotlight.svelte';
 export { default as SwipeCard }           from './components/ui/SwipeCard.svelte';
 export { default as WordCloud }           from './components/ui/WordCloud.svelte';
-export { default as AuroraBackground }    from './components/ui/AuroraBackground.svelte';
-export { default as BubbleBackground }    from './components/ui/BubbleBackground.svelte';
-export { default as GeometricBackground } from './components/ui/GeometricBackground.svelte';
-export { default as GradientBackground }  from './components/ui/GradientBackground.svelte';
-export { default as MatrixBackground }    from './components/ui/MatrixBackground.svelte';
-export { default as NoiseBackground }     from './components/ui/NoiseBackground.svelte';
-export { default as StarfieldBackground } from './components/ui/StarfieldBackground.svelte';
-export { default as OceanBackground }     from './components/ui/OceanBackground.svelte';
+export { default as AuroraBackground }    from './components/backgrounds/AuroraBackground.svelte';
+export { default as BubbleBackground }    from './components/backgrounds/BubbleBackground.svelte';
+export { default as GeometricBackground } from './components/backgrounds/GeometricBackground.svelte';
+export { default as GradientBackground }  from './components/backgrounds/GradientBackground.svelte';
+export { default as MatrixBackground }    from './components/backgrounds/MatrixBackground.svelte';
+export { default as NoiseBackground }     from './components/backgrounds/NoiseBackground.svelte';
+export { default as StarfieldBackground } from './components/backgrounds/StarfieldBackground.svelte';
+export { default as OceanBackground }     from './components/backgrounds/OceanBackground.svelte';
 // ─── Fun / interactive ────────────────────────────────────────────────────────
-export { default as FireBackground }      from './components/ui/FireBackground.svelte';
-export { default as RainBackground }      from './components/ui/RainBackground.svelte';
-export { default as SnowBackground }      from './components/ui/SnowBackground.svelte';
-export { default as ThunderBackground }   from './components/ui/ThunderBackground.svelte';
-export { default as SandBackground }      from './components/ui/SandBackground.svelte';
-export { default as NeonGridBackground }  from './components/ui/NeonGridBackground.svelte';
+export { default as FireBackground }      from './components/backgrounds/FireBackground.svelte';
+export { default as RainBackground }      from './components/backgrounds/RainBackground.svelte';
+export { default as SnowBackground }      from './components/backgrounds/SnowBackground.svelte';
+export { default as ThunderBackground }   from './components/backgrounds/ThunderBackground.svelte';
+export { default as SandBackground }      from './components/backgrounds/SandBackground.svelte';
+export { default as NeonGridBackground }  from './components/backgrounds/NeonGridBackground.svelte';
 export { default as GlitchText }          from './components/ui/GlitchText.svelte';
 export { default as NeonText }            from './components/ui/NeonText.svelte';
 export { default as ScrambleText }        from './components/ui/ScrambleText.svelte';
@@ -102,12 +102,12 @@ export { default as ConfettiButton }      from './components/ui/ConfettiButton.s
 export { default as CommandPalette }      from './components/ui/CommandPalette.svelte';
 export type { CommandItem }               from './components/ui/CommandPalette.svelte';
 export { default as Marquee }             from './components/ui/Marquee.svelte';
-export { default as OfferShowcase }       from './components/ui/OfferShowcase.svelte';
-export { default as DeviceShowcase }      from './components/ui/DeviceShowcase.svelte';
-export { default as WebsiteShowcase }     from './components/ui/WebsiteShowcase.svelte';
-export { default as PortfolioShowcase }   from './components/ui/PortfolioShowcase.svelte';
-export { default as EcommerceShowcase }   from './components/ui/EcommerceShowcase.svelte';
-export { default as AppShowcase }         from './components/ui/AppShowcase.svelte';
+export { default as OfferShowcase }       from './components/sections/OfferShowcase.svelte';
+export { default as DeviceShowcase }      from './components/sections/DeviceShowcase.svelte';
+export { default as WebsiteShowcase }     from './components/sections/WebsiteShowcase.svelte';
+export { default as PortfolioShowcase }   from './components/sections/PortfolioShowcase.svelte';
+export { default as EcommerceShowcase }   from './components/sections/EcommerceShowcase.svelte';
+export { default as AppShowcase }         from './components/sections/AppShowcase.svelte';
 // ─── Scroll interactions ──────────────────────────────────────────────────────
 export { default as StickyStory }         from './components/ui/StickyStory.svelte';
 export type { StorySlide }                from './components/ui/StickyStory.svelte';
@@ -124,7 +124,7 @@ export { default as Toaster }             from './components/ui/Toaster.svelte';
 export { default as Tooltip }             from './components/ui/Tooltip.svelte';
 
 // ─── Logo ────────────────────────────────────────────────────────────────────
-export { default as LogoGG }              from './components/logo/LogoGG.svelte';
+export { default as LogoGG }              from './showroom/LogoGG.svelte';
 
 // ─── Layout ──────────────────────────────────────────────────────────────────
 export { default as Footer }              from './components/layout/Footer.svelte';

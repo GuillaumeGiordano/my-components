@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import Pagination from '$lib/components/ui/Pagination.svelte';
 
   let page1    = $state(1);

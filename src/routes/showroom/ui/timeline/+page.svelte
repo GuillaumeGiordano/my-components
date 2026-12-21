@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import Timeline from '$lib/components/ui/Timeline.svelte';
   import { Rocket, CheckCircle, AlertTriangle, Code2, Package } from '@lucide/svelte';
 </script>

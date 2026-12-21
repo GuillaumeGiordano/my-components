@@ -1,9 +1,9 @@
 <script lang="ts">
   import { untrack } from "svelte";
   import { ArrowRight } from "@lucide/svelte";
-  import MorphText from "./MorphText.svelte";
-  import ScrambleText from "./ScrambleText.svelte";
-  import Tilt3D from "./Tilt3D.svelte";
+  import MorphText from "../ui/MorphText.svelte";
+  import ScrambleText from "../ui/ScrambleText.svelte";
+  import Tilt3D from "../ui/Tilt3D.svelte";
   import Button from "../buttons/Button.svelte";
 
   type Offer = { label: string; price: number | string; accent?: string };

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { categories } from '$lib/registry';
+	import { categories } from '$lib/showroom/catalog';
 </script>
 
 <svelte:head>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import AboutSection   from '$lib/components/sections/AboutSection.svelte';
   import AboutSectionV2 from '$lib/components/sections/AboutSectionV2.svelte';
   import AboutSectionV3 from '$lib/components/sections/AboutSectionV3.svelte';

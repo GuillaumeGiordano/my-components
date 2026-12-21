@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import KonamiCode from '$lib/components/ui/KonamiCode.svelte';
 
   let activated = $state(false);

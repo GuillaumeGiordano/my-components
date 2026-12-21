@@ -1,7 +1,7 @@
 <script lang="ts">
-	import ComponentPreview from '$lib/ComponentPreview.svelte';
+	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
 	import Switch from '$lib/components/forms/Switch.svelte';
-	import '$lib/styles/demo-page.css';
+	import '$lib/showroom/demo-page.css';
 
 	let notifications = $state(true);
 	let marketing = $state(false);

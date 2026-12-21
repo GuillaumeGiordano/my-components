@@ -1,5 +1,5 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
   import ScrollProgressBar from "$lib/components/ui/ScrollProgressBar.svelte";
 
   const blocks = Array.from({ length: 6 }, (_, i) => i + 1);

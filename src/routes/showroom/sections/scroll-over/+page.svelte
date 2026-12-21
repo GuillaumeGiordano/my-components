@@ -1,7 +1,7 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
   import ScrollOverSection from "$lib/components/sections/ScrollOverSection.svelte";
-  import ParticleBackground from "$lib/components/ui/ParticleBackground.svelte";
+  import ParticleBackground from "$lib/components/backgrounds/ParticleBackground.svelte";
 </script>
 
 <svelte:head>

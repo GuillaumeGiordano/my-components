@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import ComparisonSection from '$lib/components/sections/ComparisonSection.svelte';
 
   const plans = [

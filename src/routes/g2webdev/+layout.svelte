@@ -2,12 +2,12 @@
   import Button from "$lib/components/buttons/Button.svelte";
   import Footer from "$lib/components/layout/Footer.svelte";
   import Navbar from "$lib/components/layout/Navbar.svelte";
-  import LogoGG from "$lib/components/logo/LogoGG.svelte";
+  import LogoGG from "$lib/showroom/LogoGG.svelte";
   import Chatbot from "$lib/components/ui/Chatbot.svelte";
   import ScrollProgressBar from "$lib/components/ui/ScrollProgressBar.svelte";
   import ScrollToTop from "$lib/components/ui/ScrollToTop.svelte";
   import SectionNavDock from "$lib/components/ui/SectionNavDock.svelte";
-  import FloatingGroup from "$lib/FloatingGroup.svelte";
+  import FloatingGroup from "$lib/components/layout/FloatingGroup.svelte";
   import {
     AppWindow,
     CalendarCheck,

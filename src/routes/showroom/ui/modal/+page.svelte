@@ -1,9 +1,9 @@
 <script lang="ts">
-  import ComponentPreview from "$lib/ComponentPreview.svelte";
+  import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
   import Modal from "$lib/components/ui/Modal.svelte";
   import Button from "$lib/components/buttons/Button.svelte";
   import { Trash2 } from "@lucide/svelte";
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
 </script>
 
 <svelte:head><title>Modal — UI — My Components</title></svelte:head>

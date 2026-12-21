@@ -1,10 +1,10 @@
 <script lang="ts">
-  import ComponentPreview from "$lib/ComponentPreview.svelte";
+  import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
   import Navbar from "$lib/components/layout/Navbar.svelte";
   import NavbarMobile from "$lib/components/layout/NavbarMobile.svelte";
   import ButtonActionItem from "$lib/components/ui/ButtonActionItem.svelte";
   import { Home, Search, Bell, User, Settings, HelpCircle, LogOut } from "@lucide/svelte";
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
 
   const links = [
     { label: "Accueil", href: "/" },

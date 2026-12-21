@@ -1,8 +1,8 @@
 <script lang="ts">
-	import ComponentPreview from '$lib/ComponentPreview.svelte';
+	import ComponentPreview from '$lib/showroom/ComponentPreview.svelte';
 	import Button from '$lib/components/buttons/Button.svelte';
 	import { Mail, ArrowRight, Trash2, Plus, Download } from '@lucide/svelte';
-	import '$lib/styles/demo-page.css';
+	import '$lib/showroom/demo-page.css';
 </script>
 
 <svelte:head>

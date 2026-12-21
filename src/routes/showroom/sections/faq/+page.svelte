@@ -1,6 +1,6 @@
 <script lang="ts">
   import FAQSection from '$lib/components/sections/FAQSection.svelte';
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
 </script>
 
 <svelte:head>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import MagneticButton from '$lib/components/ui/MagneticButton.svelte';
   import { Zap, Star, ArrowRight } from '@lucide/svelte';
 </script>

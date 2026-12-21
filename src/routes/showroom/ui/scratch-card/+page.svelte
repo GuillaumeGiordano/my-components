@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import ScratchCard from '$lib/components/ui/ScratchCard.svelte';
 
   let revealed1 = $state(false);

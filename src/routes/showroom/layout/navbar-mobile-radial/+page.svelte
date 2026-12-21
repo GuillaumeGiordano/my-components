@@ -1,5 +1,5 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
   import NavbarMobileRadial from "$lib/components/layout/NavbarMobileRadial.svelte";
   import {
     LayoutDashboard,
@@ -11,7 +11,7 @@
     Bookmark,
     ShoppingCart,
   } from "@lucide/svelte";
-  import FloatingGroup from "$lib/FloatingGroup.svelte";
+  import FloatingGroup from "$lib/components/layout/FloatingGroup.svelte";
 
   let activeHref = $state("/dashboard");
 </script>

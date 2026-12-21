@@ -1,7 +1,7 @@
 <script lang="ts">
-  import ComponentPreview from "$lib/ComponentPreview.svelte";
+  import ComponentPreview from "$lib/showroom/ComponentPreview.svelte";
   import Collapse from "$lib/components/ui/Collapse.svelte";
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
 </script>
 
 <svelte:head><title>Collapse — UI — My Components</title></svelte:head>

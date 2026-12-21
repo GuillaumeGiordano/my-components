@@ -1,5 +1,5 @@
 <script lang="ts">
-  import "$lib/styles/demo-page.css";
+  import "$lib/showroom/demo-page.css";
   import ProcessTimelineSection from "$lib/components/sections/ProcessTimelineSection.svelte";
   import { CalendarCheck, FileText, Sparkles, Rocket, Settings } from "@lucide/svelte";
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import Error404Section from '$lib/components/sections/Error404Section.svelte';
 </script>
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '$lib/styles/demo-page.css';
+  import '$lib/showroom/demo-page.css';
   import AnnouncementBar from '$lib/components/sections/AnnouncementBar.svelte';
   import { Megaphone, AlertTriangle, CheckCircle, Sparkles } from '@lucide/svelte';
 </script>
