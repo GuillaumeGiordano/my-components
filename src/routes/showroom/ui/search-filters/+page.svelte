@@ -138,6 +138,23 @@
     </div>
   </section>
 
+  <!-- ─── Mode volet ───────────────────────────────────────────────────── -->
+  <section class="variant">
+    <h2>Mode volet — <code>drawer</code></h2>
+    <p>La barre ouvre les champs dans un panneau à droite (plein écran sur mobile) ; « Filtrer » le referme.</p>
+    <SearchFilters
+      drawer
+      loading={cbLoading}
+      onSearch={handleSearch}
+      onReset={handleReset}
+      title="Rechercher"
+    >
+      <FormInput name="nom"    label="Nom"    placeholder="Rechercher…" />
+      <Select    name="statut" label="Statut" options={statusOptions} />
+      <Select    name="role"   label="Rôle"   options={roleOptions} />
+    </SearchFilters>
+  </section>
+
   <!-- ─── Mode callback ────────────────────────────────────────────────── -->
   <section class="variant">
     <h2>Mode callback — <code>onSearch</code> / <code>onReset</code></h2>

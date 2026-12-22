@@ -18,6 +18,7 @@
     title = "Filtres",
     urlDriven = false,
     expanded = $bindable(false),
+    drawer = false,
   }: {
     children: Snippet;
     onSearch?: (values: Record<string, string | string[]>) => void;
@@ -29,9 +30,21 @@
     /** Encode les filtres dans l'URL et remet page=1 à chaque recherche */
     urlDriven?: boolean;
     expanded?: boolean;
+    /** Les champs s'ouvrent dans un volet latéral à droite (plein écran sur mobile) au lieu de se
+     *  déplier sous la barre — `collapsible` / `expanded` sont alors ignorés. */
+    drawer?: boolean;
   } = $props();
 
-  let formEl: HTMLFormElement | null = null;
+  let formEl: HTMLFormElement | null = $state(null);
+  let dialogEl: HTMLDialogElement | null = $state(null);
+
+  function openDrawer() {
+    dialogEl?.showModal();
+  }
+
+  function closeDrawer() {
+    dialogEl?.close();
+  }
   let activeCount = $state(0);
 
   // ── Mode URL : pré-remplir les champs + compter les filtres actifs ────
@@ -90,9 +103,11 @@
         }
       }
       params.set("page", "1"); // reset pagination
+      closeDrawer();
       await goto(`?${params.toString()}`);
       onSearch?.(values); // callback optionnel (analytics, etc.)
     } else {
+      closeDrawer();
       onSearch?.(values);
     }
   }
@@ -100,6 +115,7 @@
   async function handleReset() {
     formEl?.reset();
     activeCount = 0;
+    closeDrawer();
 
     if (urlDriven) {
       // Garder uniquement perPage, effacer les filtres, revenir page 1
@@ -115,88 +131,132 @@
   }
 </script>
 
-<div class="sf">
-  <form bind:this={formEl} onsubmit={handleSubmit} novalidate>
-    <!-- ── Header ─────────────────────────────────────────────────────── -->
-    <div class="sf-header">
-      <span class="sf-title">
+{#snippet badge()}
+  {#if activeCount > 0}
+    <span class="sf-badge">{activeCount}</span>
+  {/if}
+{/snippet}
+
+{#snippet quickReset()}
+  {#if activeCount > 0}
+    <!-- Quick reset visible même quand réduit -->
+    <button
+      type="button"
+      class="sf-btn-ghost"
+      onclick={handleReset}
+      disabled={loading}
+      aria-label="Réinitialiser les filtres"
+    >
+      <X size={13} />
+      Réinitialiser
+    </button>
+  {/if}
+{/snippet}
+
+<!-- Champs + boutons : restent dans le DOM (valeurs préservées), dépliés ou dans le volet. -->
+{#snippet body(fieldColumns: number)}
+  <!-- Grille de champs configurable -->
+  <div class="sf-fields" style="--cols:{fieldColumns}">
+    {@render children()}
+  </div>
+
+  <!-- Footer avec boutons -->
+  <div class="sf-footer">
+    {#if activeCount === 0 || drawer}
+      <button type="button" class="sf-btn-ghost" onclick={handleReset} disabled={loading}>
+        <X size={13} />
+        Réinitialiser
+      </button>
+    {/if}
+
+    <button type="submit" class="sf-btn-primary" disabled={loading} aria-busy={loading}>
+      {#if loading}
+        <span class="sf-spinner" aria-hidden="true"></span>
+      {:else}
+        <Search size={14} />
+      {/if}
+      Filtrer
+    </button>
+  </div>
+{/snippet}
+
+{#if drawer}
+  <!-- ── Mode volet : la barre ouvre les champs dans un panneau à droite ── -->
+  <div class="sf">
+    <div class="sf-header sf-header--bar">
+      <button type="button" class="sf-open" onclick={openDrawer} aria-haspopup="dialog">
         <SlidersHorizontal size={15} />
         {title}
-        {#if activeCount > 0}
-          <span class="sf-badge">{activeCount}</span>
-        {/if}
-      </span>
-
+        {@render badge()}
+      </button>
       <div class="sf-header-actions">
-        {#if activeCount > 0}
-          <!-- Quick reset visible même quand réduit -->
-          <button
-            type="button"
-            class="sf-btn-ghost"
-            onclick={handleReset}
-            disabled={loading}
-            aria-label="Réinitialiser les filtres"
-          >
-            <X size={13} />
-            Réinitialiser
-          </button>
-        {/if}
-
-        {#if collapsible}
-          <button
-            type="button"
-            class="sf-toggle"
-            class:sf-toggle--open={expanded}
-            onclick={() => (expanded = !expanded)}
-            aria-expanded={expanded}
-            aria-label={expanded ? "Réduire les filtres" : "Afficher les filtres"}
-          >
-            <ChevronDown size={15} />
-          </button>
-        {/if}
+        {@render quickReset()}
       </div>
     </div>
+  </div>
 
-    <!-- ── Champs + footer — restent dans le DOM (valeurs préservées) ── -->
-    <div class="sf-body" class:sf-body--collapsed={!expanded}>
-      <div class="sf-body-inner">
-        <!-- Grille de champs configurable -->
-        <div class="sf-fields" style="--cols:{columns}">
-          {@render children()}
-        </div>
+  <dialog
+    class="sf-dialog"
+    bind:this={dialogEl}
+    aria-label={title}
+    onclick={(e) => {
+      // Un clic sur le fond (hors du panneau) ferme le volet.
+      if (e.target === e.currentTarget) closeDrawer();
+    }}
+  >
+    <form class="sf-panel" bind:this={formEl} onsubmit={handleSubmit} novalidate>
+      <div class="sf-header">
+        <span class="sf-title">
+          <SlidersHorizontal size={15} />
+          {title}
+          {@render badge()}
+        </span>
+        <button type="button" class="sf-toggle" onclick={closeDrawer} aria-label="Fermer les filtres">
+          <X size={15} />
+        </button>
+      </div>
+      <div class="sf-panel-body">
+        {@render body(1)}
+      </div>
+    </form>
+  </dialog>
+{:else}
+  <div class="sf">
+    <form bind:this={formEl} onsubmit={handleSubmit} novalidate>
+      <!-- ── Header ─────────────────────────────────────────────────────── -->
+      <div class="sf-header">
+        <span class="sf-title">
+          <SlidersHorizontal size={15} />
+          {title}
+          {@render badge()}
+        </span>
 
-        <!-- Footer avec boutons -->
-        <div class="sf-footer">
-          {#if activeCount === 0}
+        <div class="sf-header-actions">
+          {@render quickReset()}
+
+          {#if collapsible}
             <button
               type="button"
-              class="sf-btn-ghost"
-              onclick={handleReset}
-              disabled={loading}
+              class="sf-toggle"
+              class:sf-toggle--open={expanded}
+              onclick={() => (expanded = !expanded)}
+              aria-expanded={expanded}
+              aria-label={expanded ? "Réduire les filtres" : "Afficher les filtres"}
             >
-              <X size={13} />
-              Réinitialiser
+              <ChevronDown size={15} />
             </button>
           {/if}
-
-          <button
-            type="submit"
-            class="sf-btn-primary"
-            disabled={loading}
-            aria-busy={loading}
-          >
-            {#if loading}
-              <span class="sf-spinner" aria-hidden="true"></span>
-            {:else}
-              <Search size={14} />
-            {/if}
-            Filtrer
-          </button>
         </div>
       </div>
-    </div>
-  </form>
-</div>
+
+      <div class="sf-body" class:sf-body--collapsed={!expanded}>
+        <div class="sf-body-inner">
+          {@render body(columns)}
+        </div>
+      </div>
+    </form>
+  </div>
+{/if}
 
 <style>
   /* ── Wrapper ── */
@@ -393,6 +453,79 @@
   @keyframes sf-spin {
     to {
       transform: rotate(360deg);
+    }
+  }
+
+  /* ── Mode volet ── */
+  .sf-header--bar {
+    border-bottom: none;
+  }
+
+  /* Toute la barre ouvre le volet. */
+  .sf-open {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    color: var(--text-heading);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .sf-dialog {
+    margin: 0 0 0 auto;
+    padding: 0;
+    width: min(420px, 100dvw);
+    max-width: 100dvw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: none;
+    border-left: 1px solid var(--border);
+    background: var(--bg-base);
+    color: var(--text-base);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sf-dialog[open] {
+    animation: sf-drawer-in 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .sf-dialog::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+
+  .sf-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  /* Les champs défilent, les boutons restent en bas du volet. */
+  .sf-panel-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .sf-panel-body .sf-fields {
+    flex: 1;
+    align-content: start;
+    overflow-y: auto;
+  }
+
+  @keyframes sf-drawer-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: none;
     }
   }
 

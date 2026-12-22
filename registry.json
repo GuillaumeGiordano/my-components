@@ -2350,7 +2350,7 @@
 			"name": "search-filters",
 			"type": "registry:ui",
 			"title": "Search Filters",
-			"description": "Barre de filtres collapsible au-dessus d'un tableau ou d'une grille — champs libres via slot, grille configurable, badge filtres actifs",
+			"description": "Barre de filtres au-dessus d'un tableau ou d'une grille, dépliable ou en volet latéral (drawer) — champs libres via slot, grille configurable, badge filtres actifs",
 			"categories": [
 				"ui"
 			],
