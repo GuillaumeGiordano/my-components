@@ -12,6 +12,7 @@
     icon: Icon,
     addClass = "",
     items,
+    trigger,
   }: {
     label: string;
     variant?: Variant;
@@ -19,6 +20,9 @@
     icon?: Component;
     addClass?: string;
     items: Snippet<[() => void]>;
+    /** Custom trigger content (e.g. an avatar + name), given whether the menu is open. Replaces the
+     *  icon / label + chevron; `label` stays the accessible name. */
+    trigger?: Snippet<[boolean]>;
   } = $props();
 
   const iconSizes: Record<Size, number> = { sm: 14, md: 15, lg: 17, "icon-only": 15 };
@@ -64,8 +68,11 @@
   onclick={openMenu}
   aria-haspopup="menu"
   aria-expanded={isOpen}
+  aria-label={trigger || Icon ? label : undefined}
 >
-  {#if Icon}
+  {#if trigger}
+    {@render trigger(isOpen)}
+  {:else if Icon}
     <Icon size={iconSizes[size]} />
   {:else}
     <span>{label}</span>
