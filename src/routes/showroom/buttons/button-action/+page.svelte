@@ -1,7 +1,8 @@
 <script lang="ts">
   import ButtonAction from "$lib/components/ui/button-action/ButtonAction.svelte";
   import ButtonActionItem from "$lib/components/ui/button-action/ButtonActionItem.svelte";
-  import { Edit, Trash2, Copy, Download, Share2, MoreHorizontal } from "@lucide/svelte";
+  import Avatar from "$lib/components/ui/avatar/Avatar.svelte";
+  import { Edit, Trash2, Copy, Download, Share2, MoreHorizontal, ChevronsUpDown, LogOut } from "@lucide/svelte";
   import "$lib/showroom/demo-page.css";
 </script>
 
@@ -32,6 +33,28 @@
             variant="danger"
             onclick={close}
           />
+        {/snippet}
+      </ButtonAction>
+    </div>
+  </section>
+
+  <!-- CUSTOM TRIGGER -->
+  <section class="variant">
+    <h2>Déclencheur personnalisé</h2>
+    <p>Le snippet <code>trigger(open)</code> remplace le libellé : ici un menu de compte avec avatar.</p>
+    <div class="demo-row">
+      <ButtonAction label="Mon compte" variant="ghost">
+        {#snippet trigger()}
+          <Avatar name="Jeanne Dupont" size="sm" />
+          <span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.2">
+            <strong>Jeanne Dupont</strong>
+            <small>jeanne@example.com</small>
+          </span>
+          <ChevronsUpDown size={15} />
+        {/snippet}
+        {#snippet items(close)}
+          <ButtonActionItem label="Modifier le profil" icon={Edit} onclick={close} />
+          <ButtonActionItem label="Déconnexion" icon={LogOut} variant="danger" onclick={close} />
         {/snippet}
       </ButtonAction>
     </div>
