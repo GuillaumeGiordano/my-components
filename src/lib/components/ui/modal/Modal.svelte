@@ -176,6 +176,14 @@
     max-height: 100dvh;
     width: min(440px, 92dvw);
   }
+  /* Phones: the drawer takes the whole screen (a 92% panel leaves a useless strip). */
+  @media (max-width: 640px) {
+    .modal-root.drawer .panel {
+      width: 100dvw;
+      border-radius: 0;
+      border: none;
+    }
+  }
   .modal-root.drawer[open] .panel {
     animation: drawer-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
