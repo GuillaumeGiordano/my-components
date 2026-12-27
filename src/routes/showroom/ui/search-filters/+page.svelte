@@ -288,7 +288,7 @@ export const load: PageLoad = ({ url }) => {
         ['title',       'string',   '"Filtres"', 'Titre du header'],
         ['drawer',      'boolean',  'false',     'Champs dans un volet à droite, ouvert depuis la barre'],
         ['search',      '{ name, placeholder? }', '—', 'Volet : champ libre dans la barre (400 ms / Entrée), hors du volet'],
-        ['toggle',      '{ name, label, value? }', '—', 'Volet : interrupteur rapide à droite (name=value, défaut « 1 »)'],
+        ['toggle',      '{ name, label, value?, off? }', '—', 'Volet : interrupteur rapide à droite (name=value, défaut « 1 ») ; avec off : coché par défaut, décoché = name=off'],
       ] as [prop, type, def, desc]}
         <div class="props-row">
           <code>{prop}</code>

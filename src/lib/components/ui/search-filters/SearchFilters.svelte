@@ -41,14 +41,28 @@
      *  Entrée — à ne pas répéter dans le volet. `name` = son paramètre d'URL. */
     search?: { name: string; placeholder?: string };
     /** Mode volet : interrupteur rapide à droite de la barre (« Actifs »…) : coché, il pose
-     *  `name=value` (défaut « 1 ») dans l'URL ; décoché, il l'enlève. */
-    toggle?: { name: string; label: string; value?: string };
+     *  `name=value` (défaut « 1 ») dans l'URL ; décoché, il l'enlève. Avec `off`, il est coché
+     *  par défaut (paramètre absent = filtre du serveur par défaut) et décoché pose `name=off`. */
+    toggle?: { name: string; label: string; value?: string; off?: string };
   } = $props();
 
   // Bar fields (drawer mode): outside the drawer's form, merged into what is applied. Writable
   // $derived: they follow the URL (back button, reset) and the user overrides them locally.
   let searchValue = $derived((search && page.url.searchParams.get(search.name)) ?? "");
-  let toggleOn = $derived(!!toggle && page.url.searchParams.get(toggle.name) === (toggle.value ?? "1"));
+  let toggleOn = $derived(toggleChecked(toggle ? page.url.searchParams.get(toggle.name) : null));
+
+  function toggleChecked(param: string | null): boolean {
+    if (!toggle) return false;
+    const on = toggle.value ?? "1";
+    return toggle.off !== undefined ? param === null || param === "" || param === on : param === on;
+  }
+
+  /** The param the switch posts: with `off`, checked = absent (the default). */
+  function toggleParam(on: boolean): string {
+    if (!toggle) return "";
+    if (toggle.off !== undefined) return on ? "" : toggle.off;
+    return on ? (toggle.value ?? "1") : "";
+  }
   let searchTimer: ReturnType<typeof setTimeout> | undefined;
 
   let formEl: HTMLFormElement | null = $state(null);
@@ -85,7 +99,11 @@
   });
 
   /** Anything applied at all (drawer criteria, search or switch): shows the quick reset. */
-  const anyActive = $derived(activeCount > 0 || searchValue.trim() !== "" || toggleOn);
+  const anyActive = $derived(
+    activeCount > 0 ||
+      searchValue.trim() !== "" ||
+      (!!toggle && (toggle.off !== undefined ? !toggleOn : toggleOn)),
+  );
 
   /** Apply one bar value at once (URL mode: that param only, back to page 1). */
   async function applyBar(name: string, value: string) {
@@ -113,7 +131,7 @@
 
   function setToggle(on: boolean) {
     toggleOn = on;
-    if (toggle) applyBar(toggle.name, on ? (toggle.value ?? "1") : "");
+    if (toggle) applyBar(toggle.name, toggleParam(on));
   }
 
   function collect(): Record<string, string | string[]> {
@@ -125,7 +143,7 @@
       result[key] = vals.length === 1 ? vals[0] : vals;
     }
     if (search) result[search.name] = searchValue.trim();
-    if (toggle) result[toggle.name] = toggleOn ? (toggle.value ?? "1") : "";
+    if (toggle) result[toggle.name] = toggleParam(toggleOn);
     return result;
   }
 
@@ -171,7 +189,7 @@
     formEl?.reset();
     clearTimeout(searchTimer);
     searchValue = "";
-    toggleOn = false;
+    toggleOn = toggle?.off !== undefined;
     activeCount = 0;
     closeDrawer();
 
