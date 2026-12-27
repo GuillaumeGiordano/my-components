@@ -24,7 +24,8 @@
     search,
     toggle,
   }: {
-    children: Snippet;
+    /** Les critères (champs `name=`). Facultatif en mode volet avec `search` : la barre seule. */
+    children?: Snippet;
     onSearch?: (values: Record<string, string | string[]>) => void;
     onReset?: () => void;
     loading?: boolean;
@@ -233,7 +234,7 @@
 {#snippet body(fieldColumns: number)}
   <!-- Grille de champs configurable -->
   <div class="sf-fields" style="--cols:{fieldColumns}">
-    {@render children()}
+    {@render children?.()}
   </div>
 
   <!-- Footer avec boutons -->
@@ -286,7 +287,7 @@
             bind:checked={() => toggleOn, (on) => setToggle(on)}
           />
         {/if}
-        {#if search}
+        {#if search && children}
           <button type="button" class="sf-btn-ghost" onclick={openDrawer} aria-haspopup="dialog">
             <SlidersHorizontal size={14} />
             Filtres
