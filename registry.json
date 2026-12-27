@@ -58,6 +58,22 @@
 			]
 		},
 		{
+			"name": "active-path",
+			"type": "registry:lib",
+			"title": "active-path",
+			"description": "Shared helper: utils/active-path.ts.",
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [],
+			"files": [
+				{
+					"path": "src/lib/utils/active-path.ts",
+					"type": "registry:lib",
+					"target": "~/src/lib/utils/active-path.ts"
+				}
+			]
+		},
+		{
 			"name": "theme",
 			"type": "registry:lib",
 			"title": "theme",
@@ -536,6 +552,33 @@
 				},
 				{
 					"path": "src/lib/components/ui/alert/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "app-shell",
+			"type": "registry:ui",
+			"title": "App Shell",
+			"description": "Cadre d’application : sidebar sur grand écran, barre d’onglets en bas sur mobile, zones sûres du téléphone gérées",
+			"categories": [
+				"layout"
+			],
+			"dependencies": [],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:active-path",
+				"local:navbar-mobile",
+				"local:sidebar",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/app-shell/AppShell.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/app-shell/index.ts",
 					"type": "registry:ui"
 				}
 			]
@@ -1710,6 +1753,7 @@
 			],
 			"devDependencies": [],
 			"registryDependencies": [
+				"local:active-path",
 				"local:tokens"
 			],
 			"files": [
@@ -1972,6 +2016,33 @@
 				},
 				{
 					"path": "src/lib/components/ui/otp-input/index.ts",
+					"type": "registry:ui"
+				}
+			]
+		},
+		{
+			"name": "page-header",
+			"type": "registry:ui",
+			"title": "Page Header",
+			"description": "En-tête de page collant : titre, bouton retour, actions — sous la barre d’état d’un téléphone",
+			"categories": [
+				"layout"
+			],
+			"dependencies": [
+				"@lucide/svelte"
+			],
+			"devDependencies": [],
+			"registryDependencies": [
+				"local:button",
+				"local:tokens"
+			],
+			"files": [
+				{
+					"path": "src/lib/components/ui/page-header/PageHeader.svelte",
+					"type": "registry:ui"
+				},
+				{
+					"path": "src/lib/components/ui/page-header/index.ts",
 					"type": "registry:ui"
 				}
 			]
@@ -2350,7 +2421,7 @@
 			"name": "search-filters",
 			"type": "registry:ui",
 			"title": "Search Filters",
-			"description": "Barre de filtres au-dessus d'un tableau ou d'une grille, dépliable ou en volet latéral (drawer) — champs libres via slot, grille configurable, badge filtres actifs",
+			"description": "Barre de filtres collapsible au-dessus d'un tableau ou d'une grille — champs libres via slot, grille configurable, badge filtres actifs",
 			"categories": [
 				"ui"
 			],
@@ -2359,6 +2430,8 @@
 			],
 			"devDependencies": [],
 			"registryDependencies": [
+				"local:input",
+				"local:switch",
 				"local:tokens"
 			],
 			"files": [

@@ -121,6 +121,8 @@ Dark mode: overridden via `.dark` class on `<html>`. Applied automatically by `t
 | `<Footer>` | Page footer |
 | `<Grid>` + `<GridItem>` | Responsive layout grid (dashboards…), responsive on the GRID's width (container queries). `Grid` props: `cols` (number or per tier, default `{ base: 1, md: 2, lg: 5 }`), `gap` (`'20px'`), `rowHeight` (min row height = unit of `rows`, `'180px'`, `'auto'` to disable), `dense` (`true`), `class`. `GridItem` props: `span`, `rows`, `col`, `row` (number or per tier, clamped to the tier's column count; `rows` ignored on 1-column tiers), `fill` (child takes the cell height, `true`), `hideBelow` (`'sm'\|'md'\|'lg'\|'xl'`), `class`. Tiers (grid width, fixed): `sm` 480 · `md` 640 · `lg` 1000 · `xl` 1280px; a missing tier inherits the one below. |
 | `<StandardLayout>` | Full page layout wrapper |
+| `<AppShell>` | App frame for SPAs / Capacitor apps. Props: `items: AppShellItem[]` (`{label, href, icon, badge?}`, one list for both navs), `groupLabel`, `fill` (`true` = 100dvh; `false` in a preview), snippets `brand`, `sidebarFooter`, `children`. Sidebar when the shell is ≥ 1000px wide (container query), bottom tab bar (`NavbarMobile`) below. Handles every `safe-area-inset-*`: do not pad `body` for them. Active link = current page or a sub-page (`isActivePath`). |
+| `<PageHeader>` | Sticky screen header. Props: `title`, `back` (href string, or `true` = `history.back()`), `backLabel` (`'Retour'`), `sticky` (`true`, sits under the status bar), snippet `actions`. |
 
 ---
 

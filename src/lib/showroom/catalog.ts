@@ -406,6 +406,8 @@ export const categories: ComponentCategory[] = [
 			{ slug: 'footer', label: 'Footer', description: 'Pied de page avec colonnes de liens' },
 			{ slug: 'grid', label: 'Grid', description: 'Grille responsive (container queries) — chaque item choisit sa largeur, sa hauteur et sa position' },
 			{ slug: 'standard-layout', label: 'Standard Layout', description: 'Combinaison Navbar + Sidebar + Main + Footer' },
+			{ slug: 'app-shell', label: 'App Shell', description: 'Cadre d’application : sidebar sur grand écran, barre d’onglets en bas sur mobile, zones sûres du téléphone gérées' },
+			{ slug: 'page-header', label: 'Page Header', description: 'En-tête de page collant : titre, bouton retour, actions — sous la barre d’état d’un téléphone' },
 			{ slug: 'navbar-mobile', label: 'Navbar Mobile', description: 'Barre de navigation pour les appareils mobiles' },
 			{ slug: 'navbar-mobile-radial', label: 'Navbar Mobile Radial', description: 'Bouton flottant en bas à droite — menu radial en arc avec animation staggerée' },
 			{ slug: 'navbar-mobile-radial-scroll', label: 'Radial Défilant', description: 'FAB radial avec 4 items visibles — glisser pour faire défiler les items en arc' },
