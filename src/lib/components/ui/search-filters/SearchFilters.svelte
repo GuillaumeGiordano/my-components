@@ -4,6 +4,8 @@
   const browser = typeof window !== "undefined";
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
+  import Input from "$lib/components/ui/input/Input.svelte";
+  import Switch from "$lib/components/ui/switch/Switch.svelte";
 
   // Params ignorés dans le comptage des filtres actifs
   const PAGINATION_PARAMS = new Set(["page", "perPage"]);
@@ -19,6 +21,8 @@
     urlDriven = false,
     expanded = $bindable(false),
     drawer = false,
+    search,
+    toggle,
   }: {
     children: Snippet;
     onSearch?: (values: Record<string, string | string[]>) => void;
@@ -33,7 +37,19 @@
     /** Les champs s'ouvrent dans un volet latéral à droite (plein écran sur mobile) au lieu de se
      *  déplier sous la barre — `collapsible` / `expanded` sont alors ignorés. */
     drawer?: boolean;
+    /** Mode volet : champ libre DANS la barre (à gauche), appliqué en tapant (400 ms) ou sur
+     *  Entrée — à ne pas répéter dans le volet. `name` = son paramètre d'URL. */
+    search?: { name: string; placeholder?: string };
+    /** Mode volet : interrupteur rapide à droite de la barre (« Actifs »…) : coché, il pose
+     *  `name=value` (défaut « 1 ») dans l'URL ; décoché, il l'enlève. */
+    toggle?: { name: string; label: string; value?: string };
   } = $props();
+
+  // Bar fields (drawer mode): outside the drawer's form, merged into what is applied. Writable
+  // $derived: they follow the URL (back button, reset) and the user overrides them locally.
+  let searchValue = $derived((search && page.url.searchParams.get(search.name)) ?? "");
+  let toggleOn = $derived(!!toggle && page.url.searchParams.get(toggle.name) === (toggle.value ?? "1"));
+  let searchTimer: ReturnType<typeof setTimeout> | undefined;
 
   let formEl: HTMLFormElement | null = $state(null);
   let dialogEl: HTMLDialogElement | null = $state(null);
@@ -61,10 +77,44 @@
       if (val !== null) input.value = val;
     }
 
+    // The badge counts the drawer's criteria; the bar's search and switch show themselves.
+    const barNames = new Set([search?.name, toggle?.name].filter(Boolean));
     activeCount = [...params.entries()].filter(
-      ([k, v]) => !PAGINATION_PARAMS.has(k) && v !== "",
+      ([k, v]) => !PAGINATION_PARAMS.has(k) && !barNames.has(k) && v !== "",
     ).length;
   });
+
+  /** Anything applied at all (drawer criteria, search or switch): shows the quick reset. */
+  const anyActive = $derived(activeCount > 0 || searchValue.trim() !== "" || toggleOn);
+
+  /** Apply one bar value at once (URL mode: that param only, back to page 1). */
+  async function applyBar(name: string, value: string) {
+    if (urlDriven) {
+      const params = new URLSearchParams(page.url.search);
+      if (value) params.set(name, value);
+      else params.delete(name);
+      params.set("page", "1");
+      await goto(`?${params.toString()}`, { keepFocus: true, noScroll: true, replaceState: true });
+    }
+    onSearch?.(collect());
+  }
+
+  function onSearchInput() {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => search && applyBar(search.name, searchValue), 400);
+  }
+
+  function onSearchKeydown(e: KeyboardEvent) {
+    if (e.key !== "Enter" || !search) return;
+    e.preventDefault();
+    clearTimeout(searchTimer);
+    applyBar(search.name, searchValue);
+  }
+
+  function setToggle(on: boolean) {
+    toggleOn = on;
+    if (toggle) applyBar(toggle.name, on ? (toggle.value ?? "1") : "");
+  }
 
   function collect(): Record<string, string | string[]> {
     if (!formEl) return {};
@@ -74,6 +124,8 @@
       const vals = fd.getAll(key) as string[];
       result[key] = vals.length === 1 ? vals[0] : vals;
     }
+    if (search) result[search.name] = searchValue.trim();
+    if (toggle) result[toggle.name] = toggleOn ? (toggle.value ?? "1") : "";
     return result;
   }
 
@@ -86,7 +138,10 @@
   async function handleSubmit(e: SubmitEvent) {
     e.preventDefault();
     const values = collect();
-    activeCount = countActive(values);
+    const barNames = new Set([search?.name, toggle?.name].filter(Boolean));
+    activeCount = countActive(
+      Object.fromEntries(Object.entries(values).filter(([k]) => !barNames.has(k))),
+    );
 
     if (urlDriven) {
       // Construire les nouveaux params en partant des params actuels (préserve perPage)
@@ -114,6 +169,9 @@
 
   async function handleReset() {
     formEl?.reset();
+    clearTimeout(searchTimer);
+    searchValue = "";
+    toggleOn = false;
     activeCount = 0;
     closeDrawer();
 
@@ -184,13 +242,51 @@
   <!-- ── Mode volet : la barre ouvre les champs dans un panneau à droite ── -->
   <div class="sf">
     <div class="sf-header sf-header--bar">
-      <button type="button" class="sf-open" onclick={openDrawer} aria-haspopup="dialog">
-        <SlidersHorizontal size={15} />
-        {title}
-        {@render badge()}
-      </button>
+      {#if search}
+        <!-- svelte-ignore a11y_no_static_element_interactions -->
+        <div class="sf-search" oninput={onSearchInput} onkeydown={onSearchKeydown}>
+          <Input
+            name={`sf-bar-${search.name}`}
+            type="search"
+            icon={Search}
+            placeholder={search.placeholder ?? "Rechercher…"}
+            bind:value={searchValue}
+          />
+        </div>
+      {:else}
+        <button type="button" class="sf-open" onclick={openDrawer} aria-haspopup="dialog">
+          <SlidersHorizontal size={15} />
+          {title}
+          {@render badge()}
+        </button>
+      {/if}
       <div class="sf-header-actions">
-        {@render quickReset()}
+        {#if toggle}
+          <Switch
+            label={toggle.label}
+            labelPosition="left"
+            bind:checked={() => toggleOn, (on) => setToggle(on)}
+          />
+        {/if}
+        {#if search}
+          <button type="button" class="sf-btn-ghost" onclick={openDrawer} aria-haspopup="dialog">
+            <SlidersHorizontal size={14} />
+            Filtres
+            {@render badge()}
+          </button>
+        {/if}
+        {#if anyActive}
+          <button
+            type="button"
+            class="sf-btn-ghost sf-btn-icon"
+            onclick={handleReset}
+            disabled={loading}
+            aria-label="Effacer les filtres"
+            title="Effacer les filtres"
+          >
+            <X size={14} />
+          </button>
+        {/if}
       </div>
     </div>
   </div>
@@ -459,6 +555,27 @@
   /* ── Mode volet ── */
   .sf-header--bar {
     border-bottom: none;
+  }
+
+  /* Champ libre de la barre : prend la place restante. */
+  .sf-search {
+    flex: 1;
+    min-width: 0;
+    max-width: 520px;
+  }
+
+  .sf-btn-icon {
+    padding: 7px 9px;
+  }
+
+  @media (max-width: 640px) {
+    .sf-header--bar {
+      flex-wrap: wrap;
+    }
+    .sf-search {
+      flex-basis: 100%;
+      max-width: none;
+    }
   }
 
   /* Toute la barre ouvre le volet. */
