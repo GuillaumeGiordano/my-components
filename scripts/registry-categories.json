@@ -1,5 +1,6 @@
 {
 	"alert": "ui",
+	"app-shell": "layout",
 	"aurora-background": "backgrounds",
 	"avatar": "ui",
 	"badge": "ui",
@@ -57,6 +58,7 @@
 	"number-input": "forms",
 	"ocean-background": "backgrounds",
 	"otp-input": "forms",
+	"page-header": "layout",
 	"pagination": "ui",
 	"parallax-section": "ui",
 	"particle-background": "backgrounds",

@@ -28,6 +28,7 @@ const categories: Record<string, string> = JSON.parse(
 const LIB_ITEMS: { name: string; files: string[] }[] = [
 	{ name: 'id', files: ['utils/id.ts'] },
 	{ name: 'calendar', files: ['utils/calendar.ts'] },
+	{ name: 'active-path', files: ['utils/active-path.ts'] },
 	{ name: 'theme', files: ['theme.svelte.ts'] },
 	{ name: 'theme-studio', files: ['themes/studio.svelte.ts', 'themes/palettes.ts', 'themes/styles.ts'] },
 	{ name: 'toast', files: ['stores/toast.svelte.ts'] }

@@ -2,6 +2,7 @@
   import type { Snippet, Component } from "svelte";
   import { MoreHorizontal } from "@lucide/svelte";
   import { page } from "$app/state";
+  import { isActivePath } from "$lib/utils/active-path.js";
 
   type NavItem = {
     icon: Component;
@@ -56,8 +57,8 @@
 </script>
 
 <nav class="mobile-nav" class:fixed aria-label="Navigation mobile">
-  {#each items as item}
-    {@const active = page.url.pathname === item.href}
+  {#each items as item (item.href)}
+    {@const active = isActivePath(page.url.pathname, item.href)}
     <a
       href={item.href}
       class="nav-item"
@@ -104,7 +105,8 @@
     align-items: stretch;
     background: var(--bg-base);
     border-top: 1px solid var(--border);
-    padding-bottom: env(safe-area-inset-bottom);
+    /* Gesture bar, and the notch when the phone is held sideways */
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     z-index: 100;
     bottom: 0;
     left: 0;

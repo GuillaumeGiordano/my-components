@@ -152,6 +152,10 @@
     top: 0;
     height: 100dvh;
     min-height: 0;
+    /* Edge-to-edge apps: keep the nav out of the status bar, notch and gesture bar */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
   }
 
   /* ── Toggle button ── */
