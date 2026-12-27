@@ -155,6 +155,27 @@
     </SearchFilters>
   </section>
 
+  <!-- ─── Mode volet + barre ─────────────────────────────────────────── -->
+  <section class="variant">
+    <h2>Volet + barre — <code>search</code> / <code>toggle</code></h2>
+    <p>
+      Champ libre dans la barre (appliqué en tapant ou sur Entrée), interrupteur rapide, bouton
+      « Filtres » qui ouvre le volet (le badge compte ses critères) et croix qui efface tout.
+    </p>
+    <SearchFilters
+      drawer
+      loading={cbLoading}
+      onSearch={handleSearch}
+      onReset={handleReset}
+      title="Rechercher"
+      search={{ name: 'nom', placeholder: 'Rechercher un nom…' }}
+      toggle={{ name: 'statut', label: 'Actifs', value: 'actif' }}
+    >
+      <Select name="role" label="Rôle" options={roleOptions} />
+    </SearchFilters>
+    <p class="muted">{cbResults.length} résultat(s) : {cbResults.map((r) => r.nom).join(', ')}</p>
+  </section>
+
   <!-- ─── Mode callback ────────────────────────────────────────────────── -->
   <section class="variant">
     <h2>Mode callback — <code>onSearch</code> / <code>onReset</code></h2>
@@ -265,6 +286,9 @@ export const load: PageLoad = ({ url }) => {
         ['collapsible', 'boolean',  'false',     'Active le toggle collapse/expand'],
         ['columns',     'number',   '3',         'Colonnes de la grille de champs'],
         ['title',       'string',   '"Filtres"', 'Titre du header'],
+        ['drawer',      'boolean',  'false',     'Champs dans un volet à droite, ouvert depuis la barre'],
+        ['search',      '{ name, placeholder? }', '—', 'Volet : champ libre dans la barre (400 ms / Entrée), hors du volet'],
+        ['toggle',      '{ name, label, value?, off? }', '—', 'Volet : interrupteur rapide à droite (name=value, défaut « 1 ») ; avec off : coché par défaut, décoché = name=off'],
       ] as [prop, type, def, desc]}
         <div class="props-row">
           <code>{prop}</code>

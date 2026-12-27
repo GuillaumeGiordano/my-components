@@ -272,8 +272,8 @@ says where it was hit and the workaround used there, so the workaround can be re
   Idea: an `href` prop rendering the card as an `<a>` (like `Button`).
 - **`Button` as a card tile** (a whole image tile that opens a menu) needs overrides
   (`addClass="h-auto! w-full flex-col! items-stretch! p-1!"`). Idea: an `unstyled` / `variant="bare"`.
-- **`SearchFilters` applies on submit only** (« Filtrer » button) — no live mode for small lists
-  filtered in the browser. Idea: an `instant` prop calling `onSearch` on every change.
+- **`SearchFilters` applies on submit only** (« Filtrer » button), except the drawer bar's `search`
+  field (applied while typing, 400 ms) and `toggle` switch (at once).
 - **`Tabs` and the URL** — keeping the active tab in the URL with `replaceState` needs local state:
   `page.url` is not updated by shallow routing, so the active tab must not be derived from it.
   Idea: a `param` prop (e.g. `param="onglet"`) handling the URL sync inside `Tabs`.
