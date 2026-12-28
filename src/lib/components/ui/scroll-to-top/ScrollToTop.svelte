@@ -21,7 +21,7 @@
 </script>
 
 {#if visible}
-  <button class="scroll-top" onclick={scrollTop} aria-label="Retour en haut de page">
+  <button type="button" class="scroll-top" onclick={scrollTop} aria-label="Retour en haut de page">
     <ArrowUp size={18} />
   </button>
 {/if}

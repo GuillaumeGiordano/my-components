@@ -161,6 +161,7 @@
   {#each sections as section, i}
     {@const top = dotPx[i] ?? 0}
     <button
+      type="button"
       class="ssb-dot"
       class:active={activeIndex === i}
       class:hovered={hoveredIndex === i}

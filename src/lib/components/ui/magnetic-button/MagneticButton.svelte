@@ -45,6 +45,7 @@
 </script>
 
 <button
+	type="button"
 	class="mb {cls}"
 	class:mb--active={active}
 	bind:this={btnEl}

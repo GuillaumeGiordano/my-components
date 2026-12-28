@@ -121,7 +121,7 @@
   }
 </script>
 
-<button class="cfb" bind:this={btnEl} onclick={launch}>
+<button type="button" class="cfb" bind:this={btnEl} onclick={launch}>
   {#if children}{@render children()}{/if}
 </button>
 

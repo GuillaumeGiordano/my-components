@@ -16,7 +16,7 @@
   } = $props();
 </script>
 
-<button class="item variant-{variant}" {disabled} role="menuitem" {onclick}>
+<button type="button" class="item variant-{variant}" {disabled} role="menuitem" {onclick}>
   {#if Icon}
     <span class="icon"><Icon size={15} /></span>
   {/if}

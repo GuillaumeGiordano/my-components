@@ -154,6 +154,7 @@
       <!-- Burger: opens the pages menu -->
       <li>
         <button
+          type="button"
           class="dock-item dock-burger"
           class:open={menuOpen}
           onclick={() => (menuOpen = !menuOpen)}
@@ -175,6 +176,7 @@
       {#each sections as s, i (s.href)}
         <li>
           <button
+            type="button"
             class="dock-item"
             class:targeted={dragging && targetIndex === i}
             onclick={() => goSection(s.href)}

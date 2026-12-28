@@ -64,6 +64,7 @@
       {#each sections as sec}
         <li>
           <button
+            type="button"
             class="sp-dot"
             class:sp-dot--active={sec.id === activeSec}
             onclick={() => scrollTo(sec.id)}
