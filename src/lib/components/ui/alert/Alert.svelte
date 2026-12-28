@@ -62,7 +62,7 @@
 		</div>
 
 		{#if dismissible}
-			<button class="alert__close" onclick={dismiss} aria-label="Fermer">
+			<button type="button" class="alert__close" onclick={dismiss} aria-label="Fermer">
 				<X size={16} />
 			</button>
 		{/if}

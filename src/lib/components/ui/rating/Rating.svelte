@@ -37,6 +37,7 @@
 		{@const star = i + 1}
 		{@const filled = star <= (hovered || value)}
 		<button
+			type="button"
 			class="star"
 			class:star--filled={filled}
 			onclick={() => set(star)}

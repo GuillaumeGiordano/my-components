@@ -60,6 +60,7 @@
     {#each sections as section, i (section.href)}
       <li>
         <button
+          type="button"
           class="rail-item"
           class:active={activeIndex === i}
           onclick={() => go(section)}

@@ -95,6 +95,7 @@
 <div class="chatbot-root" class:left={side === "left"}>
   <!-- Floating toggle button -->
   <button
+    type="button"
     class="toggle-btn"
     onclick={() => (open = !open)}
     aria-label={open ? "Fermer le chat" : "Ouvrir le chat"}
@@ -116,7 +117,7 @@
           <span class="bot-icon"><Bot size={16} /></span>
           <span class="panel-title">{title}</span>
         </div>
-        <button class="close-btn" onclick={() => (open = false)} aria-label="Fermer">
+        <button type="button" class="close-btn" onclick={() => (open = false)} aria-label="Fermer">
           <X size={16} />
         </button>
       </div>
@@ -164,6 +165,7 @@
           aria-label="Message"
         ></textarea>
         <button
+          type="button"
           class="send-btn"
           onclick={send}
           disabled={!input.trim() || loading}

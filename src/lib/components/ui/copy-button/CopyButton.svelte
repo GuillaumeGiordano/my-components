@@ -25,6 +25,7 @@
 </script>
 
 <button
+	type="button"
 	class="copy-btn copy-btn--{size} copy-btn--{variant}"
 	class:copy-btn--done={copied}
 	onclick={copy}

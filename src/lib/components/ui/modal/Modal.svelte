@@ -62,6 +62,7 @@
       {/if}
 
       <button
+        type="button"
         class="close-btn"
         onclick={closeWithAnimation}
         aria-label="Fermer la fenêtre"

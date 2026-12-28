@@ -57,6 +57,7 @@
 	<!-- Boutons de navigation -->
 	<nav class="pagination" aria-label="Pagination">
 		<button
+			type="button"
 			class="page-btn page-btn--nav"
 			onclick={() => go(page - 1)}
 			disabled={page === 1}
@@ -70,6 +71,7 @@
 				<span class="page-dots">…</span>
 			{:else}
 				<button
+					type="button"
 					class="page-btn"
 					class:page-btn--active={p === page}
 					onclick={() => go(p)}
@@ -82,6 +84,7 @@
 		{/each}
 
 		<button
+			type="button"
 			class="page-btn page-btn--nav"
 			onclick={() => go(page + 1)}
 			disabled={page === total}

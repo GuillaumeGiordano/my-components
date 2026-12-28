@@ -71,6 +71,7 @@
 <aside class="sidebar" class:collapsed class:fill>
   {#if collapsible}
     <button
+      type="button"
       class="collapse-btn"
       aria-label="{collapsed ? 'Ouvrir' : 'Réduire'} le menu{shortkey
         ? ` (${shortkey})`

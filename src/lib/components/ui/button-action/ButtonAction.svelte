@@ -61,6 +61,7 @@
 </script>
 
 <button
+  type="button"
   class="trigger btn-{variant} size-{size} {addClass}"
   class:open={isOpen}
   bind:this={triggerEl}

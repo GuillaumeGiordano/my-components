@@ -98,6 +98,7 @@
   <!-- Arrows -->
   {#if showArrows && count > 1}
     <button
+      type="button"
       class="arrow arrow-prev"
       onclick={prev}
       disabled={!canPrev}
@@ -106,6 +107,7 @@
       <ChevronLeft size={20} />
     </button>
     <button
+      type="button"
       class="arrow arrow-next"
       onclick={next}
       disabled={!canNext}
@@ -120,6 +122,7 @@
     <div class="dots" role="tablist" aria-label="Diapositives">
       {#each items as _, i}
         <button
+          type="button"
           class="dot"
           class:active={i === current}
           onclick={() => (current = i)}

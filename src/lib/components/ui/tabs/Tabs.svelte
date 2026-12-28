@@ -40,6 +40,7 @@
   <div class="tab-list" role="tablist">
     {#each tabs as tab, i}
       <button
+        type="button"
         bind:this={buttonRefs[i]}
         id={tabId(tab.id)}
         role="tab"

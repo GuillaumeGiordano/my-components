@@ -235,6 +235,7 @@
       {#each items as section, i (section.href)}
         <li>
           <button
+            type="button"
             class="dock-item"
             class:active={activeIndex === i}
             class:targeted={dragging && targetIndex === i}

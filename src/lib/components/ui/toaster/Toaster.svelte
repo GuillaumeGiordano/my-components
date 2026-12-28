@@ -61,7 +61,7 @@
 				{/if}
 				<p class="toast__message">{t.message}</p>
 			</div>
-			<button class="toast__close" onclick={() => dismiss(t)} aria-label="Fermer">
+			<button type="button" class="toast__close" onclick={() => dismiss(t)} aria-label="Fermer">
 				<X size={15} />
 			</button>
 		</div>

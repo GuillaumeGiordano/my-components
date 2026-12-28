@@ -101,7 +101,7 @@
   function onItemTouchEnd() {
     if (fabTouchActive) return;
     hoveredIndex = -1;
-    // Navigation is handled by the browser's synthetic click on the <a> / <button>
+    // Navigation is handled by the browser's synthetic click on the <a> / <button type="button">
   }
 
   function onItemTouchCancel() {

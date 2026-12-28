@@ -72,6 +72,7 @@
 
   {#if moreItems}
     <button
+      type="button"
       class="nav-item"
       class:active={isMoreOpen}
       bind:this={moreTriggerEl}

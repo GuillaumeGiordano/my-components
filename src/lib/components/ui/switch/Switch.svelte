@@ -35,7 +35,7 @@
 <div class="field" class:has-error={!!error} class:is-disabled={disabled}>
 	<div class="switch-row" class:label-left={labelPosition === 'left'}>
 		<!--
-			Utilise un <button role="switch"> pour couvrir le pattern ARIA switch.
+			Utilise un <button type="button" role="switch"> pour couvrir le pattern ARIA switch.
 			Un <input type="checkbox"> stylisé est une alternative valide,
 			mais role="switch" est plus sémantique pour un toggle.
 		-->

@@ -71,6 +71,7 @@
     </a>
   {:else}
     <button
+      type="button"
       class="item"
       class:active
       class:open

@@ -69,6 +69,7 @@
 				{tag}
 				{#if !disabled}
 					<button
+						type="button"
 						class="tag-remove"
 						onclick={(e) => { e.stopPropagation(); removeTag(tag); }}
 						aria-label="Supprimer {tag}"
